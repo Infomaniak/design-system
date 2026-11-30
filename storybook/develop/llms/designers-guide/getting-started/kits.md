@@ -65,11 +65,14 @@ limitations](../android/android-technical-limitations.md)**
 **[Figma file](https://www.figma.com/design/eOY97TGxMkMx9ub9zt8e6v/Edelweiss---Shadcn-Kit?m=auto&t=M0yu9R498lNZs4eD-6)**
 | **[How to use](../web/shadcn-kit.md)**
 
-## 🧰 Helpers
+## 🧰 Components
 
-- **[Creating a custom
-  component](../helpers/creating-a-custom-component.md)** — build a
-  component the DS team has approved, ready to be integrated into its kit without rework.
+- **[Creating component for native
+  kits](../components/creating-component-for-native-kits.md)** — build
+  a component the DS team has approved, ready to be integrated into its kit without rework.
+- **[Creating component for Token
+  Core](../components/creating-component-for-token-core.md)** — add
+  variations to a component and keep the tokens behind them consistent between Figma and code.
 
 ## 💻 Which kit for which project?
 
@@ -101,7 +104,7 @@ Use the Figma Linter plugin (currently in progress) on your frame to guide you.
 <Collapsible summary="The Infomaniak Sans font is missing in Figma?">
 
 Install the font locally by following the
-[Install the Font](../install-the-font.md) guide.
+[Install the Font](install-the-font.md) guide.
 
 </Collapsible>
 

@@ -26,7 +26,7 @@ It is available in different font weights.
 </table>
 
 > Installing the font locally to use it in Figma or another desktop app? Follow the
-> [Install the Font](designers-guide/install-the-font.md) guide.
+> [Install the Font](designers-guide/getting-started/install-the-font.md) guide.
 
 ### Usage
 

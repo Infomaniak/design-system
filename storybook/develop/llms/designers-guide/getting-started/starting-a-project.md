@@ -5,7 +5,7 @@
 ## 🚀 Getting started
 
 1. Copy the template **[Product name - Platform (Template)](https://www.figma.com/design/pESXZo4fDQrSgsbJtX5IOR/Project-template?node-id=3-39&p=f&t=zkSBoFIGqLnNjhvp-0)** to your workspace and rename it (see File naming).
-2. Install the Infomaniak Sans font in your Figma workspace by following **[Install the Font](../install-the-font.md)**.
+2. Install the Infomaniak Sans font in your Figma workspace by following **[Install the Font](install-the-font.md)**.
 3. Annotate specs with the **[ESDS Team - Specs](https://www.figma.com/design/5RDtCKiVTN9MiknaODVe32/ESDS-Team---Specs?t=OawvpF8JsEzKWSWQ-0)** kit.
 4. Use **[Calendar](https://www.figma.com/design/9a0Wo7ySCwmVUFELxvnIDy/Calendar-App---iOS?t=yTGobXKbImvVrIAD-0)** as a reference project.
 
@@ -60,7 +60,7 @@ Reusable helper components, stored in Components / Presets:
 
 ## 🧰 Custom components
 
-Only when no native component covers the need, and after design system team approval. See **[Creating a custom component](../helpers/creating-a-custom-component.md)**.
+Only when no native component covers the need, and after design system team approval. See **[Creating component for native kits](../components/creating-component-for-native-kits.md)**.
 
 ## 📐 Screen design
 

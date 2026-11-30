@@ -1258,270 +1258,7 @@ surface.
 
 ---
 
-# Designers Guide/Figma Plugins
-
-> Infomaniak's design system Figma plugins are distributed as zip files built automatically by CI on every merge to `de...
-
-Infomaniak's design system Figma plugins are distributed as zip files built automatically by CI on
-every merge to `develop`. They are installed locally in Figma Desktop as development plugins and
-are not published to the Figma Community.
-
-- **ESDS icons** — generates multi-size variants (16, 20, 24, 32, 40 px) of a 24×24px system icon.
-
----
-
-## ESDS icons
-
-The **ESDS icons** plugin generates multi-size variants of a 24×24px system icon (16, 20, 24, 32,
-40 px). It is distributed as a zip file built automatically by CI on every merge to `develop` —
-install it locally in Figma Desktop as a development plugin.
-
-### 1. Download the plugin
-
-Open the
-[plugin releases page](https://github.com/Infomaniak/design-system/releases?q=figma-plugin-icons)
-and download the `esds-icons.zip` asset of the newest release.
-
-### 2. Install it in Figma
-
-Unzip the archive, then in Figma Desktop: **Plugins → Development → Import plugin from
-manifest…** and select the unzipped `esds-icons/manifest.json`.
-
-The plugin appears under **Plugins → Development → ESDS icons**. To generate the icon variants, follow the steps in the [icon contribution guide](llms/icons/icon-contribution.md#4-select-icon-and-run-esds-icons-plugin).
-
-### Update the plugin
-
-Download the latest zip, unzip it over the previous folder and reload the plugin in Figma
-(**Plugins → Development → ESDS icons → Reload**).
-
----
-
-# Designers Guide/Getting Started/Kits
-
-> Infomaniak's design system for designers. This page points you to the right kit for your project and how to use it.
-
-Infomaniak's design system for designers. This page points you to the right kit for your project
-and how to use it.
-
-## 🚀 Kits list
-
-### 1. Token Core 🏠
-
-- Tokens
-- Components (_in progress_)
-
-**[Figma file](https://www.figma.com/design/OgklXBGhUgpzlYPnVusMpw/Edelweiss---Token-Core?node-id=2-260&t=U8dJUATnrl0en4i0-11)**
-
----
-
-### 2. Iconography ✳️
-
-- System icons
-- Logos (_in progress_)
-- Illustrations (_in progress_)
-
-**[Figma file](https://www.figma.com/design/nbEPxwoIzXfZVquwR4NfYg/Edelweiss---Iconography?node-id=154-62&t=bDV6omlv3M0yWEzD-11)**
-
-#### System icons - Contribution
-
-- System icons contribution file
-
-**[Figma file](https://www.figma.com/design/GiBEx5gisOnNe3cikN0z1U/ESDS-Team---System-icons---Contribution?node-id=2-8276&p=f&t=T3CL24pct9LcIv0K-0)**
-| **[How to use](llms/icons/icon-contribution.md)**
-
----
-
-### 3. iOS/iPadOS kit 🍎
-
-- Native components (tokens linked to Token Core)
-- System icons embedded within native components
-
-**[Figma file](https://www.figma.com/design/OFCRdaeYW6GWhyq3ocHSOc/Edelweiss---iOS---iPadOS-Kit?m=auto&t=6Praqzvd4yFcNUmT-6)**
-| **[How to use](llms/designers-guide/ios/ios-ipados-kit.md)** | **[Technical
-limitations](llms/designers-guide/ios/ios-technical-limitations.md)**
-
----
-
-### 4. Material kit 🤖
-
-- Material Tokens
-- Native components
-- System icons embedded within native components
-
-**[Figma file](https://www.figma.com/design/r4D2DKWIyzVoigyiTh16Hh/Edelweiss---Material-Kit?m=auto&t=6Praqzvd4yFcNUmT-6)**
-| **[How to use](llms/designers-guide/android/material-kit.md)** | **[Tokens
-export](llms/designers-guide/android/exporting-token-updates.md)** | **[Technical
-limitations](llms/designers-guide/android/android-technical-limitations.md)**
-
----
-
-### 5. Shadcn kit ⬛️
-
-- Native components (tokens linked to Token Core)
-- System icons embedded within native components
-
-**[Figma file](https://www.figma.com/design/eOY97TGxMkMx9ub9zt8e6v/Edelweiss---Shadcn-Kit?m=auto&t=M0yu9R498lNZs4eD-6)**
-| **[How to use](llms/designers-guide/web/shadcn-kit.md)**
-
-## 🧰 Helpers
-
-- **[Creating a custom
-  component](llms/designers-guide/helpers/creating-a-custom-component.md)** — build a
-  component the DS team has approved, ready to be integrated into its kit without rework.
-
-## 💻 Which kit for which project?
-
-<img
-  src={WhichKitForWhichProject}
-  alt="Which kit for which project"
-/>
-
-## 🛟 FAQ
-
-<Collapsible summary="Where can I report a bug in a component?">
-
-Reach out to the Design team directly.
-
-</Collapsible>
-
-<Collapsible summary="How can I request a new property or token for a component?">
-
-Submit your request to the Design team directly.
-
-</Collapsible>
-
-<Collapsible summary="Which token should I apply to this element?">
-
-Use the Figma Linter plugin (currently in progress) on your frame to guide you.
-
-</Collapsible>
-
-<Collapsible summary="The Infomaniak Sans font is missing in Figma?">
-
-Install the font locally by following the
-[Install the Font](llms/designers-guide/install-the-font.md) guide.
-
-</Collapsible>
-
-<Collapsible summary="How can I follow the project updates?">
-
-Read the [Designer's Handbook](https://handbook.design-ik.ch/tag/design-system/) (internal).
-
-</Collapsible>
-
----
-
-# Designers Guide/Getting Started/Starting a project
-
-> 1. Copy the template **[Product name - Platform (Template)](https://www.figma.com/design/pESXZo4fDQrSgsbJtX5IOR/Proje...
-
-## 🚀 Getting started
-
-1. Copy the template **[Product name - Platform (Template)](https://www.figma.com/design/pESXZo4fDQrSgsbJtX5IOR/Project-template?node-id=3-39&p=f&t=zkSBoFIGqLnNjhvp-0)** to your workspace and rename it (see File naming).
-2. Install the Infomaniak Sans font in your Figma workspace by following **[Install the Font](llms/designers-guide/install-the-font.md)**.
-3. Annotate specs with the **[ESDS Team - Specs](https://www.figma.com/design/5RDtCKiVTN9MiknaODVe32/ESDS-Team---Specs?t=OawvpF8JsEzKWSWQ-0)** kit.
-4. Use **[Calendar](https://www.figma.com/design/9a0Wo7ySCwmVUFELxvnIDy/Calendar-App---iOS?t=yTGobXKbImvVrIAD-0)** as a reference project.
-
-## 🗂️ Project file structure
-
-### Naming
-
-`Product - Platform` (e.g. `Calendar - iOS/iPadOS`)
-
-### Cover
-
-- Use the **icon** that matches your product and apply the layout for your **platform**.
-- Add your **product name only**, without the platform or any other detail, since these are handled by the tag below.
-
-<img
-  src={StartProjectCover}
-  alt="Project cover with the thumbnail component properties: type, variant, archive, file name and logo"
-/>
-
-### Pages
-
-Don't rename, move, or delete the fixed pages:
-
-- **Get started**: team and linked files.
-- **Components / Presets**: approved custom components and presets.
-- **Lab**: temporary research. Once done, delete it or move it to the archive file.
-
-Below them, create your screens:
-
-- **Module**: `✏️ Module name`
-- **Sub-module**: `↪ Sub-module`, including a spec block with the month and year it was created
-
-Name pages after the PM's sprints. Screens are in French; annotations in French or English.
-
-## 🧩 Presets
-
-Reusable helper components, stored in Components / Presets:
-
-- **Content presets**: pre-written content reused across the product (alert, empty state, action item whose icon and label change with the action).
-- **Structure presets**: a ready-made layout (page, list, form, grid), filled with components or content presets.
-
-**Golden rules**
-
-- One preset per need; use variants for variations.
-- A structure preset can contain content presets. Nothing else is nested.
-- System components and tokens only.
-- Never modify a preset in a screen: modify the parent preset in Components / Presets instead.
-- Validate texts before creating: they propagate everywhere (see **[Designer's Handbook glossary](https://handbook.design-ik.ch/tag/knowledge-base/)**).
-- Only create a preset if it's reused.
-
-**Naming**: `Preset / Name` (e.g. `Preset / Settings`, `Preset / Events`)
-
-## 🧰 Custom components
-
-Only when no native component covers the need, and after design system team approval. See **[Creating a custom component](llms/designers-guide/helpers/creating-a-custom-component.md)**.
-
-## 📐 Screen design
-
-- Only design new views and complex features; refer to existing screens for known patterns.
-- No duplicates: one reference screen, linked from elsewhere.
-- One screen if mobile and tablet behave the same, one per size otherwise.
-- Annotate behavior with **[ESDS Team - Specs](https://www.figma.com/design/5RDtCKiVTN9MiknaODVe32/ESDS-Team---Specs?t=OawvpF8JsEzKWSWQ-0)**.
-
-## 🤝 Working with developers
-
-- Share screens early.
-- Mark each screen and preset as draft, in review, approved, or outdated.
-- Notify the team when an approved screen or preset changes.
-
-## ✅ Before considering a screen ready
-
-- Right module, designed in French.
-- Only system components, tokens, and presets, none detached.
-- No duplicate, complex behavior annotated, reviewed by someone else.
-
-## 📦 Archive file structure
-
-When the project is complete, create an Archive file containing the lab section and any other iterations.
-
-### Naming
-
-`Archive / Product - Platform` (e.g. `Archive / Calendar - iOS/iPadOS`)
-
-### Cover
-
-You can reuse the project cover by simply enabling the "Archive" setting in the properties.
-
-<img
-  src={StartProjectArchiveCover}
-  alt="Archive cover with the archive property enabled in the thumbnail component"
-/>
-
-### Pages
-
-Don't rename, move, or delete the fixed pages:
-
-- **Get started**
-- **Lab**
-- **Sub-module**: `↪ mm.yyyy : Sub-module` (archived sub-modules, one page per feature updates named as in the project file)
-
----
-
-# Designers Guide/Helpers/Creating a custom component
+# Designers Guide/Components/Creating component for native kits
 
 > Use this guide only when no native component covers the need, even with its properties or slots. Before you start, go...
 
@@ -1654,7 +1391,95 @@ When native components cover part of the design, assemble them in a custom conta
 
 ---
 
-# Designers Guide/Install the Font
+# Designers Guide/Components/Creating component for Token Core
+
+> A variant component is one component with several variations — sizes, colors, states… Figma and code express variants...
+
+## Component with variants
+
+A variant component is one component with several variations — sizes, colors, states… Figma and
+code express variants differently, so tokens are applied differently on each side. Follow the rules
+below to keep the two in sync.
+
+> 👑 **Golden rule**: on Figma, a property that changes with the variant points to a `t2` token; an
+> invariant property points to the component's own `t3` token.
+
+### Example - `kbd` 📐
+
+<img
+  src={VariantComponentExample}
+  alt="A .kbd component set with large and medium variants, with the size variant property visible in the Figma properties panel"
+/>
+
+### Variants in Figma vs code 🔀
+
+- **UX side**: Figma groups the variations into one component through its **variant** feature: the
+  variations live in a single component set and are picked from a select. A variant is chosen
+  explicitly — it is never inherited from context.
+- **Dev side**: code has no variant property. Variations are expressed as **modifiers** (e.g.
+  `kbd-size="large"` → `kbd.font = { body.sm.font.emphasized }`, `kbd-size="medium"` →
+  `kbd.font = { body.xs.font.emphasized }`), applied and inherited by context. Components consume
+  only `t3` tokens (e.g. `kbd.border.width`).
+
+### Which token for which property? 🏷️
+
+#### It changes with the variant (e.g. the `kbd` font size)
+
+Point to a **`t2` token** — or a `t3` not owned by the component, like a heading/body typography
+token. The token holds the value to put inside the modifier, so devs read it directly on Figma.
+
+#### It doesn't change with the variant (e.g. the `kbd` background)
+
+Point to the **component's own `t3` token** (e.g. `kbd.background.color`). One update fixes every
+variant at once.
+
+### Checklist ✅
+
+- A property that changes with the variant points to a `t2` token, or to a shared typography `t3`
+- An invariant property points to the component's own `t3` token
+- A component with no variants consumes only its own `t3` tokens
+
+---
+
+# Designers Guide/Figma Plugins
+
+> Infomaniak's design system Figma plugins are distributed as zip files built automatically by CI on every merge to `de...
+
+Infomaniak's design system Figma plugins are distributed as zip files built automatically by CI on
+every merge to `develop`. They are installed locally in Figma Desktop as development plugins and
+are not published to the Figma Community.
+
+- **ESDS icons** — generates multi-size variants (16, 20, 24, 32, 40 px) of a 24×24px system icon.
+
+---
+
+## ESDS icons
+
+The **ESDS icons** plugin generates multi-size variants of a 24×24px system icon (16, 20, 24, 32,
+40 px). It is distributed as a zip file built automatically by CI on every merge to `develop` —
+install it locally in Figma Desktop as a development plugin.
+
+### 1. Download the plugin
+
+Open the
+[plugin releases page](https://github.com/Infomaniak/design-system/releases?q=figma-plugin-icons)
+and download the `esds-icons.zip` asset of the newest release.
+
+### 2. Install it in Figma
+
+Unzip the archive, then in Figma Desktop: **Plugins → Development → Import plugin from
+manifest…** and select the unzipped `esds-icons/manifest.json`.
+
+The plugin appears under **Plugins → Development → ESDS icons**. To generate the icon variants, follow the steps in the [icon contribution guide](llms/icons/icon-contribution.md#4-select-icon-and-run-esds-icons-plugin).
+
+### Update the plugin
+
+Download the latest zip, unzip it over the previous folder and reload the plugin in Figma
+(**Plugins → Development → ESDS icons → Reload**).
+
+---
+
+# Designers Guide/Getting Started/Install the Font
 
 > Figma shows a warning when inspecting a text element that uses **Infomaniak Sans** if the font is not installed on yo...
 
@@ -1680,6 +1505,234 @@ If Figma was open, restart it. **Infomaniak Sans** now appears in the font picke
 ## Using the font on the web?
 
 The web usage (CSS/HTML) is documented on the [Typography](llms/typography.md) page.
+
+---
+
+# Designers Guide/Getting Started/Kits
+
+> Infomaniak's design system for designers. This page points you to the right kit for your project and how to use it.
+
+Infomaniak's design system for designers. This page points you to the right kit for your project
+and how to use it.
+
+## 🚀 Kits list
+
+### 1. Token Core 🏠
+
+- Tokens
+- Components (_in progress_)
+
+**[Figma file](https://www.figma.com/design/OgklXBGhUgpzlYPnVusMpw/Edelweiss---Token-Core?node-id=2-260&t=U8dJUATnrl0en4i0-11)**
+
+---
+
+### 2. Iconography ✳️
+
+- System icons
+- Logos (_in progress_)
+- Illustrations (_in progress_)
+
+**[Figma file](https://www.figma.com/design/nbEPxwoIzXfZVquwR4NfYg/Edelweiss---Iconography?node-id=154-62&t=bDV6omlv3M0yWEzD-11)**
+
+#### System icons - Contribution
+
+- System icons contribution file
+
+**[Figma file](https://www.figma.com/design/GiBEx5gisOnNe3cikN0z1U/ESDS-Team---System-icons---Contribution?node-id=2-8276&p=f&t=T3CL24pct9LcIv0K-0)**
+| **[How to use](llms/icons/icon-contribution.md)**
+
+---
+
+### 3. iOS/iPadOS kit 🍎
+
+- Native components (tokens linked to Token Core)
+- System icons embedded within native components
+
+**[Figma file](https://www.figma.com/design/OFCRdaeYW6GWhyq3ocHSOc/Edelweiss---iOS---iPadOS-Kit?m=auto&t=6Praqzvd4yFcNUmT-6)**
+| **[How to use](llms/designers-guide/ios/ios-ipados-kit.md)** | **[Technical
+limitations](llms/designers-guide/ios/ios-technical-limitations.md)**
+
+---
+
+### 4. Material kit 🤖
+
+- Material Tokens
+- Native components
+- System icons embedded within native components
+
+**[Figma file](https://www.figma.com/design/r4D2DKWIyzVoigyiTh16Hh/Edelweiss---Material-Kit?m=auto&t=6Praqzvd4yFcNUmT-6)**
+| **[How to use](llms/designers-guide/android/material-kit.md)** | **[Tokens
+export](llms/designers-guide/android/exporting-token-updates.md)** | **[Technical
+limitations](llms/designers-guide/android/android-technical-limitations.md)**
+
+---
+
+### 5. Shadcn kit ⬛️
+
+- Native components (tokens linked to Token Core)
+- System icons embedded within native components
+
+**[Figma file](https://www.figma.com/design/eOY97TGxMkMx9ub9zt8e6v/Edelweiss---Shadcn-Kit?m=auto&t=M0yu9R498lNZs4eD-6)**
+| **[How to use](llms/designers-guide/web/shadcn-kit.md)**
+
+## 🧰 Components
+
+- **[Creating component for native
+  kits](llms/designers-guide/components/creating-component-for-native-kits.md)** — build
+  a component the DS team has approved, ready to be integrated into its kit without rework.
+- **[Creating component for Token
+  Core](llms/designers-guide/components/creating-component-for-token-core.md)** — add
+  variations to a component and keep the tokens behind them consistent between Figma and code.
+
+## 💻 Which kit for which project?
+
+<img
+  src={WhichKitForWhichProject}
+  alt="Which kit for which project"
+/>
+
+## 🛟 FAQ
+
+<Collapsible summary="Where can I report a bug in a component?">
+
+Reach out to the Design team directly.
+
+</Collapsible>
+
+<Collapsible summary="How can I request a new property or token for a component?">
+
+Submit your request to the Design team directly.
+
+</Collapsible>
+
+<Collapsible summary="Which token should I apply to this element?">
+
+Use the Figma Linter plugin (currently in progress) on your frame to guide you.
+
+</Collapsible>
+
+<Collapsible summary="The Infomaniak Sans font is missing in Figma?">
+
+Install the font locally by following the
+[Install the Font](llms/designers-guide/getting-started/install-the-font.md) guide.
+
+</Collapsible>
+
+<Collapsible summary="How can I follow the project updates?">
+
+Read the [Designer's Handbook](https://handbook.design-ik.ch/tag/design-system/) (internal).
+
+</Collapsible>
+
+---
+
+# Designers Guide/Getting Started/Starting a project
+
+> 1. Copy the template **[Product name - Platform (Template)](https://www.figma.com/design/pESXZo4fDQrSgsbJtX5IOR/Proje...
+
+## 🚀 Getting started
+
+1. Copy the template **[Product name - Platform (Template)](https://www.figma.com/design/pESXZo4fDQrSgsbJtX5IOR/Project-template?node-id=3-39&p=f&t=zkSBoFIGqLnNjhvp-0)** to your workspace and rename it (see File naming).
+2. Install the Infomaniak Sans font in your Figma workspace by following **[Install the Font](llms/designers-guide/getting-started/install-the-font.md)**.
+3. Annotate specs with the **[ESDS Team - Specs](https://www.figma.com/design/5RDtCKiVTN9MiknaODVe32/ESDS-Team---Specs?t=OawvpF8JsEzKWSWQ-0)** kit.
+4. Use **[Calendar](https://www.figma.com/design/9a0Wo7ySCwmVUFELxvnIDy/Calendar-App---iOS?t=yTGobXKbImvVrIAD-0)** as a reference project.
+
+## 🗂️ Project file structure
+
+### Naming
+
+`Product - Platform` (e.g. `Calendar - iOS/iPadOS`)
+
+### Cover
+
+- Use the **icon** that matches your product and apply the layout for your **platform**.
+- Add your **product name only**, without the platform or any other detail, since these are handled by the tag below.
+
+<img
+  src={StartProjectCover}
+  alt="Project cover with the thumbnail component properties: type, variant, archive, file name and logo"
+/>
+
+### Pages
+
+Don't rename, move, or delete the fixed pages:
+
+- **Get started**: team and linked files.
+- **Components / Presets**: approved custom components and presets.
+- **Lab**: temporary research. Once done, delete it or move it to the archive file.
+
+Below them, create your screens:
+
+- **Module**: `✏️ Module name`
+- **Sub-module**: `↪ Sub-module`, including a spec block with the month and year it was created
+
+Name pages after the PM's sprints. Screens are in French; annotations in French or English.
+
+## 🧩 Presets
+
+Reusable helper components, stored in Components / Presets:
+
+- **Content presets**: pre-written content reused across the product (alert, empty state, action item whose icon and label change with the action).
+- **Structure presets**: a ready-made layout (page, list, form, grid), filled with components or content presets.
+
+**Golden rules**
+
+- One preset per need; use variants for variations.
+- A structure preset can contain content presets. Nothing else is nested.
+- System components and tokens only.
+- Never modify a preset in a screen: modify the parent preset in Components / Presets instead.
+- Validate texts before creating: they propagate everywhere (see **[Designer's Handbook glossary](https://handbook.design-ik.ch/tag/knowledge-base/)**).
+- Only create a preset if it's reused.
+
+**Naming**: `Preset / Name` (e.g. `Preset / Settings`, `Preset / Events`)
+
+## 🧰 Custom components
+
+Only when no native component covers the need, and after design system team approval. See **[Creating component for native kits](llms/designers-guide/components/creating-component-for-native-kits.md)**.
+
+## 📐 Screen design
+
+- Only design new views and complex features; refer to existing screens for known patterns.
+- No duplicates: one reference screen, linked from elsewhere.
+- One screen if mobile and tablet behave the same, one per size otherwise.
+- Annotate behavior with **[ESDS Team - Specs](https://www.figma.com/design/5RDtCKiVTN9MiknaODVe32/ESDS-Team---Specs?t=OawvpF8JsEzKWSWQ-0)**.
+
+## 🤝 Working with developers
+
+- Share screens early.
+- Mark each screen and preset as draft, in review, approved, or outdated.
+- Notify the team when an approved screen or preset changes.
+
+## ✅ Before considering a screen ready
+
+- Right module, designed in French.
+- Only system components, tokens, and presets, none detached.
+- No duplicate, complex behavior annotated, reviewed by someone else.
+
+## 📦 Archive file structure
+
+When the project is complete, create an Archive file containing the lab section and any other iterations.
+
+### Naming
+
+`Archive / Product - Platform` (e.g. `Archive / Calendar - iOS/iPadOS`)
+
+### Cover
+
+You can reuse the project cover by simply enabling the "Archive" setting in the properties.
+
+<img
+  src={StartProjectArchiveCover}
+  alt="Archive cover with the archive property enabled in the thumbnail component"
+/>
+
+### Pages
+
+Don't rename, move, or delete the fixed pages:
+
+- **Get started**
+- **Lab**
+- **Sub-module**: `↪ mm.yyyy : Sub-module` (archived sub-modules, one page per feature updates named as in the project file)
 
 ---
 
@@ -15015,6 +15068,49 @@ All icons follow the `<prefix>:<name>` format (e.g., `esds:home`).
 
 > For detailed naming guidelines, see the [internal icons documentation](https://infomaniak.pages.infomaniak.com/handbook/activites/frontend/convention-nommage-icones/).
 
+## Icon Server & API
+
+All icons are served by our self-hosted Iconify API:
+
+<Table
+  headers={['Environment', 'URL', 'Usage']}
+  rows={[
+    [
+      'Production',
+      <code>https://iconify.infomaniak.com</code>,
+      'Default for esds-icon and production Storybook builds',
+    ],
+    [
+      'Preprod',
+      <code>https://iconify.preprod.dev.infomaniak.ch</code>,
+      'Local dev and Storybook builds on PRs (via VITE_ICONIFY_API_URL)',
+    ],
+  ]}
+/>
+
+### API cheat sheet
+
+<Table
+  headers={['Endpoint', 'Description']}
+  rows={[
+    [
+      <code>{'GET /esds/<name>.svg'}</code>,
+      <>
+        Direct SVG of an icon, e.g.{' '}
+        <a href="https://iconify.infomaniak.com/esds/paper-plane.svg">/esds/paper-plane.svg</a>
+      </>,
+    ],
+    [<code>{'GET /collection?prefix=esds'}</code>, 'Complete icon list with tags/categories'],
+    [<code>{'GET /collections'}</code>, 'Available icon sets: esds, esds-legacy-global'],
+    [
+      <code>{'GET /search?query=<q>&prefix=esds'}</code>,
+      'Search icons (matches names and aliases only)',
+    ],
+  ]}
+/>
+
+> **Note:** the search endpoint indexes icon names and aliases only — tags are not searchable. Use `/collection?prefix=esds` to browse by tag.
+
 ## Web
 
 ### Optical Sizing
@@ -15341,7 +15437,7 @@ It is available in different font weights.
 </table>
 
 > Installing the font locally to use it in Figma or another desktop app? Follow the
-> [Install the Font](llms/designers-guide/install-the-font.md) guide.
+> [Install the Font](llms/designers-guide/getting-started/install-the-font.md) guide.
 
 ### Usage
 
@@ -16696,6 +16792,8 @@ You may set the icon size using the tailwind `text-icon-{size}` class:
 ## Configuration (Optional)
 
 If you need custom icon resources (e.g., a specific icon server), set the `InjectionContext`:
+
+By default, the component fetches icons from the production server `https://iconify.infomaniak.com`. The configuration below is only required to target the preprod server or a custom one.
 
 ```ts
 import { ICONIFY_API, InjectionContext, IconifyApi } from '@infomaniak-design-system/components';
