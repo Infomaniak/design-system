@@ -15066,6 +15066,49 @@ All icons follow the `<prefix>:<name>` format (e.g., `esds:home`).
 
 > For detailed naming guidelines, see the [internal icons documentation](https://infomaniak.pages.infomaniak.com/handbook/activites/frontend/convention-nommage-icones/).
 
+## Icon Server & API
+
+All icons are served by our self-hosted Iconify API:
+
+<Table
+  headers={['Environment', 'URL', 'Usage']}
+  rows={[
+    [
+      'Production',
+      <code>https://iconify.infomaniak.com</code>,
+      'Default for esds-icon and production Storybook builds',
+    ],
+    [
+      'Preprod',
+      <code>https://iconify.preprod.dev.infomaniak.ch</code>,
+      'Local dev and Storybook builds on PRs (via VITE_ICONIFY_API_URL)',
+    ],
+  ]}
+/>
+
+### API cheat sheet
+
+<Table
+  headers={['Endpoint', 'Description']}
+  rows={[
+    [
+      <code>{'GET /esds/<name>.svg'}</code>,
+      <>
+        Direct SVG of an icon, e.g.{' '}
+        <a href="https://iconify.infomaniak.com/esds/paper-plane.svg">/esds/paper-plane.svg</a>
+      </>,
+    ],
+    [<code>{'GET /collection?prefix=esds'}</code>, 'Complete icon list with tags/categories'],
+    [<code>{'GET /collections'}</code>, 'Available icon sets: esds, esds-legacy-global'],
+    [
+      <code>{'GET /search?query=<q>&prefix=esds'}</code>,
+      'Search icons (matches names and aliases only)',
+    ],
+  ]}
+/>
+
+> **Note:** the search endpoint indexes icon names and aliases only — tags are not searchable. Use `/collection?prefix=esds` to browse by tag.
+
 ## Web
 
 ### Optical Sizing
@@ -16748,6 +16791,8 @@ You may set the icon size using the tailwind `text-icon-{size}` class:
 
 If you need custom icon resources (e.g., a specific icon server), set the `InjectionContext`:
 
+By default, the component fetches icons from the production server `https://iconify.infomaniak.com`. The configuration below is only required to target the preprod server or a custom one.
+
 ```ts
 import { ICONIFY_API, InjectionContext, IconifyApi } from '@infomaniak-design-system/components';
 
@@ -16761,6 +16806,18 @@ InjectionContext.root = new InjectionContext([
 ```
 
 > `InjectionContext` is only required when the default icon resources are insufficient.
+
+## Content Security Policy (Optional)
+
+Most Infomaniak applications enforce a strict Content Security Policy (CSP). Since icons are fetched at runtime, add the API host to the `connect-src` directive:
+
+```txt
+connect-src 'self' https://iconify.infomaniak.com;
+```
+
+If your application uses the shared `docker/default.conf` template, add the host to the `$CSP_CONNECT` variable.
+
+> If you configured a custom icon resource (see Configuration above), allow its host instead of the default one.
 
 ## Demo
 

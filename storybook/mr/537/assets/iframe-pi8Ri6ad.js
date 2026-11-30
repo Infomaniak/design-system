@@ -1,0 +1,1 @@
+import{t as e}from"./iframe-BNB18vxx.js";e();
