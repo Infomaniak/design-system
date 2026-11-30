@@ -60,7 +60,7 @@ Reusable helper components, stored in Components / Presets:
 
 ## 🧰 Custom components
 
-Only when no native component covers the need, and after design system team approval. See **[Creating a custom component](../components/creating-a-custom-component.md)**.
+Only when no native component covers the need, and after design system team approval. See **[Creating component for native kits](../components/creating-component-for-native-kits.md)**.
 
 ## 📐 Screen design
 

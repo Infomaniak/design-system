@@ -67,12 +67,12 @@ limitations](../android/android-technical-limitations.md)**
 
 ## 🧰 Components
 
-- **[Creating a custom
-  component](../components/creating-a-custom-component.md)** — build a
-  component the DS team has approved, ready to be integrated into its kit without rework.
-- **[Creating a component with
-  variants](../components/creating-a-component-with-variants.md)** —
-  add variations to a component and keep the tokens behind them consistent between Figma and code.
+- **[Creating component for native
+  kits](../components/creating-component-for-native-kits.md)** — build
+  a component the DS team has approved, ready to be integrated into its kit without rework.
+- **[Creating component for Token
+  Core](../components/creating-component-for-token-core.md)** — add
+  variations to a component and keep the tokens behind them consistent between Figma and code.
 
 ## 💻 Which kit for which project?
 
