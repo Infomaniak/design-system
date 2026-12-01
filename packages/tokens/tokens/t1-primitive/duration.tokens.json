@@ -3,7 +3,7 @@
   "duration": {
     "150": {
       "$value": {
-        "value": 0,
+        "value": 150,
         "unit": "ms"
       },
       "$extensions": {
