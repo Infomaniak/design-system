@@ -9,6 +9,7 @@ declare module '*.css' {
 interface ImportMetaEnv {
   readonly VITE_ICONIFY_API_URL?: string;
   readonly VITE_FONTS_CSS_URL?: string;
+  readonly VITE_FONTS_CSS_URL_MONO?: string;
 }
 interface ImportMeta {
   readonly env: ImportMetaEnv;

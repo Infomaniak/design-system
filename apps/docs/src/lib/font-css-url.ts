@@ -7,3 +7,6 @@
  */
 export const FONTS_CSS_URL_DEFAULT: string =
   'https://fonts.storage.infomaniak.com/design-system/dev/infomaniak-sans.min.css';
+
+export const FONTS_CSS_URL_MONO: string =
+  'https://fonts.storage.infomaniak.com/design-system/dev/infomaniak-mono.min.css';

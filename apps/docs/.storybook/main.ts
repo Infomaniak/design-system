@@ -3,7 +3,7 @@ import { dirname } from 'path';
 import { fileURLToPath } from 'url';
 import { type InlineConfig, mergeConfig } from 'vite';
 import { viteTc39DecoratorsPlugin } from '../../../plugins/vite-tc39-decorators-plugin.ts';
-import { FONTS_CSS_URL_DEFAULT } from '../src/lib/font-css-url.ts';
+import { FONTS_CSS_URL_DEFAULT, FONTS_CSS_URL_MONO } from '../src/lib/font-css-url.ts';
 import { webComponentAutoReload } from './vite-web-component-autoreload.ts';
 
 /**
@@ -49,7 +49,8 @@ const config: StorybookConfig = {
    */
   managerHead: (head: string): string => {
     const fontsCssUrl: string = process.env.VITE_FONTS_CSS_URL ?? FONTS_CSS_URL_DEFAULT;
-    return `${head}<link rel="stylesheet" href="${fontsCssUrl}">`;
+    const fontsCssUrlMono: string = process.env.VITE_FONTS_CSS_URL_MONO ?? FONTS_CSS_URL_MONO;
+    return `${head}<link rel="stylesheet" href="${fontsCssUrl}"><link rel="stylesheet" href="${fontsCssUrlMono}">`;
   },
 };
 export default config;
