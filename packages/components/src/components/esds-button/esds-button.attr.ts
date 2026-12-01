@@ -17,6 +17,9 @@ export interface EsdsButtonAttrDefineOptions {
 /**
  * A custom attribute for styling buttons while preserving native anchor behavior.
  *
+ * The element's native semantics are never overridden: no `role` is set (an `<a href>`
+ * keeps its implicit `link` role), and an author-defined accessible name is preserved.
+ *
  * @summary Button attribute
  * @element esds-button
  * @attr disabled - Disables the button
@@ -42,19 +45,6 @@ export class EsdsButtonAttr extends CustomAttribute implements CustomAttributeDe
     super(attr);
 
     const element: HTMLElement = this.ownerElement! as HTMLElement;
-
-    if (isAnchorElement(element)) {
-      element.role = 'button';
-
-      element.addEventListener('keypress', (event: KeyboardEvent): void => {
-        if (event.code === 'Space') {
-          if (isElementDisabledOrLoading(element)) {
-            return;
-          }
-          element.click();
-        }
-      });
-    }
 
     makeElementInertOnDownUpEvent(element, 'pointer');
     makeElementInertOnDownUpEvent(element, 'key');
