@@ -17,7 +17,7 @@ It is available in different font weights.
   <tr>
     <td>
       <FontPreview
-        fontFamily={'var(--esds-font-family-base)'}
+        fontFamily={'var(--esds-font-family-base), sans-serif'}
         fontWeight={'var(--esds-font-weight-regular)'}
       ></FontPreview>
     </td>
@@ -27,31 +27,11 @@ It is available in different font weights.
   <tr>
     <td>
       <FontPreview
-        fontFamily={'var(--esds-font-family-base)'}
+        fontFamily={'var(--esds-font-family-base), sans-serif'}
         fontWeight={'var(--esds-font-weight-medium)'}
       ></FontPreview>
     </td>
     <td>font.family.base</td>
-    <td>font.weight.medium</td>
-  </tr>
-  <tr>
-    <td>
-      <FontPreview
-        fontFamily={'var(--esds-font-family-mono)'}
-        fontWeight={'var(--esds-font-weight-regular)'}
-      ></FontPreview>
-    </td>
-    <td>font.family.mono</td>
-    <td>font.weight.regular</td>
-  </tr>
-  <tr>
-    <td>
-      <FontPreview
-        fontFamily={'var(--esds-font-family-mono)'}
-        fontWeight={'var(--esds-font-weight-medium)'}
-      ></FontPreview>
-    </td>
-    <td>font.family.mono</td>
     <td>font.weight.medium</td>
   </tr>
 </table>
@@ -314,8 +294,45 @@ Here's an example of how to apply raw styles:
 ]}
 />
 
-## Monospaced font
+## Monospace font
+
+The monospace font family is "**Infomaniak Mono**".
+
+It is available in different font weights.
+
+<table>
+  <tr>
+    <td>
+      <FontPreview
+        fontFamily={'var(--esds-font-family-mono)'}
+        fontWeight={'var(--esds-font-weight-regular), monospace'}
+      ></FontPreview>
+    </td>
+    <td>font.family.mono</td>
+    <td>font.weight.regular</td>
+  </tr>
+  <tr>
+    <td>
+      <FontPreview
+        fontFamily={'var(--esds-font-family-mono)'}
+        fontWeight={'var(--esds-font-weight-medium), monospace'}
+      ></FontPreview>
+    </td>
+    <td>font.family.mono</td>
+    <td>font.weight.medium</td>
+  </tr>
+</table>
 
 ### Usage
 
 The fonts are distributed by our S3 server: `https://fonts.storage.infomaniak.com/design-system/latest/infomaniak-mono.min.css`.
+
+### Applying the font
+
+Use the CSS variable `--esds-font-family-mono` to apply the font an element:
+
+```css
+.monospace {
+  font-family: var(--esds-font-family-mono), monospace;
+}
+```
