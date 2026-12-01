@@ -1585,7 +1585,7 @@ __metadata:
     lit: "npm:^3.3.3"
     plop: "npm:^4.0.5"
     sass-embedded: "npm:^1.108.2"
-    signal-polyfill: "npm:^0.2.3"
+    signal-polyfill: "npm:^0.2.2"
     signal-utils: "npm:^0.21.1"
     storybook: "npm:^10.6.8"
     typescript: "npm:~7.0.2"
@@ -9112,7 +9112,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"signal-polyfill@npm:^0.2.2, signal-polyfill@npm:^0.2.3":
+"signal-polyfill@npm:^0.2.2":
   version: 0.2.3
   resolution: "signal-polyfill@npm:0.2.3"
   checksum: 10c0/474ddd2ed8c8661c3106436bc580ff27c55e4902a5aa93c59243ddbc452cddfdd0cdedf2879b3989dea031698617dd1c656abab32d109054f990bea10aa498b1
