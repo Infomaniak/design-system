@@ -36,6 +36,12 @@ const HEADER = `/**
  * their JSX typings are generated here from the \`@host\` and \`@attr\` JSDoc tags of their classes,
  * mirroring the runtime validation performed by each custom attribute.
  *
+ * NOTE: React 19 drops boolean-valued unknown attributes (unless \`data-\`/\`aria-\` prefixed), so
+ * presence attributes are typed as \`'' | undefined\`: pass them as empty strings in JSX (e.g.
+ * \`esds-button=""\`). Attributes natively typed as booleans by React (e.g. \`disabled\` on
+ * \`<button>\`) keep their boolean typing, widened with the empty-string form for the hosts where
+ * it is not natively boolean (e.g. \`disabled=""\` on anchors).
+ *
  * NOTE: only React is covered for now. The file is part of the public API, so the module
  * augmentations are applied to any consumer importing \`@infomaniak-design-system/components\`.
  */
@@ -190,18 +196,50 @@ function collectReactInterfaceExtensions(
 }
 
 /**
+ * Maps a scanned attribute type to its React surface type:
+ *
+ * - presence attributes (no documented type) are typed as the empty string, because React 19 drops
+ *   boolean-valued unknown attributes (see the generated file header note);
+ * - attributes documented as `boolean` are native boolean attributes: the native typing is
+ *   preserved and widened with the empty-string form for the hosts where the attribute is not
+ *   natively boolean (e.g. `disabled=""` on anchors).
+ */
+function toReactAttributeType(type: string | undefined): string {
+  if (type === undefined) {
+    return "''";
+  }
+
+  return type === 'boolean' ? "boolean | ''" : type;
+}
+
+/**
+ * Builds the JSDoc comment of a rendered attribute member, appending the JSX idiom to presence
+ * attributes so the empty-string form is discoverable on hover.
+ */
+function renderAttributeMemberDoc(description: string, name: string, isPresence: boolean): string {
+  const escapedDescription: string = escapeJsDoc(description);
+  const presenceHint: string = isPresence
+    ? ` Presence attribute: pass an empty string in JSX (\`${name}=""\`).`
+    : '';
+
+  return `  /** ${escapedDescription}${presenceHint} */`;
+}
+
+/**
  * Renders the attributes surface section of a custom attribute (its interface).
  */
 function renderAttributeInterface(source: CustomAttributeSource): string {
   const members: readonly string[] = [
-    `  /** Applies the \`${source.tagName}\` custom attribute. */`,
-    `  '${source.tagName}'?: boolean | undefined;`,
-    ...source.attributes.flatMap((attribute: CustomAttributeSourceAttribute): readonly string[] => {
-      const description: string = escapeJsDoc(attribute.description);
-      const type: string = attribute.type ?? 'boolean';
-
-      return [`  /** ${description} */`, `  '${attribute.name}'?: ${type} | undefined;`];
-    }),
+    renderAttributeMemberDoc(
+      `Applies the \`${source.tagName}\` custom attribute.`,
+      source.tagName,
+      true,
+    ),
+    `  '${source.tagName}'?: ${toReactAttributeType(undefined)} | undefined;`,
+    ...source.attributes.flatMap((attribute: CustomAttributeSourceAttribute): readonly string[] => [
+      renderAttributeMemberDoc(attribute.description, attribute.name, attribute.type === undefined),
+      `  '${attribute.name}'?: ${toReactAttributeType(attribute.type)} | undefined;`,
+    ]),
   ];
 
   return [

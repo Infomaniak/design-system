@@ -39,6 +39,7 @@ describe('generate-custom-attributes-jsx', () => {
           tagName: 'esds-foo',
           attributes: [
             { name: 'bar', type: 'boolean', description: 'Enables bar' },
+            { name: 'baz', type: undefined, description: 'Bazzes the foo' },
             {
               name: 'data-esds-foo-flavor',
               type: "'sweet' | 'salty'",
@@ -49,10 +50,16 @@ describe('generate-custom-attributes-jsx', () => {
       ]);
 
       expect(content).toContain('export interface EsdsFooAttributes {');
-      expect(content).toContain('  /** Applies the `esds-foo` custom attribute. */');
-      expect(content).toContain("  'esds-foo'?: boolean | undefined;");
+      expect(content).toContain(
+        '  /** Applies the `esds-foo` custom attribute. Presence attribute: pass an empty string in JSX (`esds-foo=""`). */',
+      );
+      expect(content).toContain("  'esds-foo'?: '' | undefined;");
       expect(content).toContain('  /** Enables bar */');
-      expect(content).toContain("  'bar'?: boolean | undefined;");
+      expect(content).toContain("  'bar'?: boolean | '' | undefined;");
+      expect(content).toContain(
+        '  /** Bazzes the foo Presence attribute: pass an empty string in JSX (`baz=""`). */',
+      );
+      expect(content).toContain("  'baz'?: '' | undefined;");
       expect(content).toContain('  /** Flavors the foo */');
       expect(content).toContain("  'data-esds-foo-flavor'?: 'sweet' | 'salty' | undefined;");
     });
@@ -174,7 +181,7 @@ describe('generate-custom-attributes-jsx', () => {
       const generatedContent: string = await generateCustomAttributesJsx();
 
       for (const { tagName } of scanCustomAttributeSources()) {
-        expect(generatedContent).toContain(`'${tagName}'?: boolean | undefined;`);
+        expect(generatedContent).toContain(`'${tagName}'?: '' | undefined;`);
       }
     });
   });

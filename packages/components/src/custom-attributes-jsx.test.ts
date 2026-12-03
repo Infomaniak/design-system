@@ -7,18 +7,23 @@ describe('custom attributes JSX typings', () => {
     type ButtonProps = ComponentProps<'button'>;
     type AnchorProps = ComponentProps<'a'>;
 
-    expectTypeOf<ButtonProps>().toHaveProperty('esds-button');
-    expectTypeOf<ButtonProps['square']>().toEqualTypeOf<boolean | undefined>();
+    // Presence attributes: React 19 drops boolean-valued unknown attributes, so the surface only
+    // accepts the empty string.
+    expectTypeOf<ButtonProps['esds-button']>().toEqualTypeOf<'' | undefined>();
+    expectTypeOf<ButtonProps['square']>().toEqualTypeOf<'' | undefined>();
+    expectTypeOf<ButtonProps['loading']>().toEqualTypeOf<'' | undefined>();
     expectTypeOf<ButtonProps['data-esds-button-type']>().toEqualTypeOf<
       EsdsButtonType | undefined
     >();
     expectTypeOf<ButtonProps['data-esds-button-size']>().toEqualTypeOf<
       EsdsButtonSize | undefined
     >();
-    expectTypeOf<ButtonProps['loading']>().toEqualTypeOf<boolean | undefined>();
 
-    expectTypeOf<AnchorProps>().toHaveProperty('esds-button');
-    expectTypeOf<AnchorProps['disabled']>().toEqualTypeOf<boolean | undefined>();
+    expectTypeOf<AnchorProps['esds-button']>().toEqualTypeOf<'' | undefined>();
+    // `disabled` is natively boolean on <button> and widened with the presence form for hosts
+    // where it is not (e.g. <a>).
+    expectTypeOf<ButtonProps['disabled']>().toEqualTypeOf<boolean | undefined>();
+    expectTypeOf<AnchorProps['disabled']>().toEqualTypeOf<boolean | '' | undefined>();
   });
 
   it('types the other custom attributes on their host elements', () => {
@@ -36,19 +41,49 @@ describe('custom attributes JSX typings', () => {
     expectTypeOf<ComponentProps<'button'>>().not.toHaveProperty('esds-text-link');
   });
 
-  it('rejects invalid attribute values', () => {
+  it('accepts the presence idiom and rejects the React 19 boolean shorthand', () => {
     const validButton: ComponentProps<'button'> = {
+      'esds-button': '',
+      square: '',
+      loading: '',
+      disabled: true,
       'data-esds-button-type': 'primary',
       'data-esds-button-size': 'medium',
     };
+    const validAnchor: ComponentProps<'a'> = {
+      'esds-button': '',
+      'esds-text-link': '',
+      disabled: '',
+      href: '#',
+    };
 
+    // @ts-expect-error - React 19 drops boolean-valued unknown attributes: the JSX shorthand would never reach the DOM
+    const shorthandFlag: ComponentProps<'button'> = { 'esds-button': true };
+    // @ts-expect-error - boolean-valued modifiers are dropped by React 19 as well
+    const shorthandSquare: ComponentProps<'button'> = { square: true };
+    // @ts-expect-error - `loading` has no native boolean form on buttons or anchors
+    const booleanLoading: ComponentProps<'button'> = { loading: true };
     // @ts-expect-error - 'banana' is not a valid button type
     const invalidType: ComponentProps<'button'> = { 'data-esds-button-type': 'banana' };
     // @ts-expect-error - 'huge' is not a valid button size
     const invalidSize: ComponentProps<'button'> = { 'data-esds-button-size': 'huge' };
 
     void validButton;
+    void validAnchor;
+    void shorthandFlag;
+    void shorthandSquare;
+    void booleanLoading;
     void invalidType;
     void invalidSize;
+  });
+
+  it('keeps the native attribute typings untouched', () => {
+    expectTypeOf<ComponentProps<'button'>['type']>().toEqualTypeOf<
+      'submit' | 'reset' | 'button' | undefined
+    >();
+
+    // The native boolean form of `disabled` on <button> is still accepted.
+    const nativeDisabled: ComponentProps<'button'> = { disabled: true };
+    void nativeDisabled;
   });
 });

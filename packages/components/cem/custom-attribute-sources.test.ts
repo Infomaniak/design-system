@@ -72,12 +72,12 @@ describe('custom-attribute-sources', () => {
           { name: 'disabled', type: 'boolean', description: 'Disables the button' },
           {
             name: 'loading',
-            type: 'boolean',
+            type: undefined,
             description: 'Displays a loading state on the button',
           },
           {
             name: 'square',
-            type: 'boolean',
+            type: undefined,
             description: 'Removes the padding and forces a square icon-only button',
           },
           {

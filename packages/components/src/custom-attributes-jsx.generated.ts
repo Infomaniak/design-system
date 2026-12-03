@@ -10,6 +10,12 @@
  * their JSX typings are generated here from the `@host` and `@attr` JSDoc tags of their classes,
  * mirroring the runtime validation performed by each custom attribute.
  *
+ * NOTE: React 19 drops boolean-valued unknown attributes (unless `data-`/`aria-` prefixed), so
+ * presence attributes are typed as `'' | undefined`: pass them as empty strings in JSX (e.g.
+ * `esds-button=""`). Attributes natively typed as booleans by React (e.g. `disabled` on
+ * `<button>`) keep their boolean typing, widened with the empty-string form for the hosts where
+ * it is not natively boolean (e.g. `disabled=""` on anchors).
+ *
  * NOTE: only React is covered for now. The file is part of the public API, so the module
  * augmentations are applied to any consumer importing `@infomaniak-design-system/components`.
  */
@@ -40,34 +46,34 @@ export type EsdsButtonType =
  * Attributes contributed by the `esds-avatar-button` custom attribute, accepted by `<a>` and `<button>` elements.
  */
 export interface EsdsAvatarButtonAttributes {
-  /** Applies the `esds-avatar-button` custom attribute. */
-  'esds-avatar-button'?: boolean | undefined;
+  /** Applies the `esds-avatar-button` custom attribute. Presence attribute: pass an empty string in JSX (`esds-avatar-button=""`). */
+  'esds-avatar-button'?: '' | undefined;
   /** Disables the button */
-  disabled?: boolean | undefined;
-  /** No loading state */
-  loading?: boolean | undefined;
+  disabled?: boolean | '' | undefined;
+  /** Displays a loading state on the button Presence attribute: pass an empty string in JSX (`loading=""`). */
+  loading?: '' | undefined;
 }
 
 /**
  * Attributes contributed by the `esds-body` custom attribute, accepted by any element.
  */
 export interface EsdsBodyAttributes {
-  /** Applies the `esds-body` custom attribute. */
-  'esds-body'?: boolean | undefined;
+  /** Applies the `esds-body` custom attribute. Presence attribute: pass an empty string in JSX (`esds-body=""`). */
+  'esds-body'?: '' | undefined;
 }
 
 /**
  * Attributes contributed by the `esds-button` custom attribute, accepted by `<a>` and `<button>` elements.
  */
 export interface EsdsButtonAttributes {
-  /** Applies the `esds-button` custom attribute. */
-  'esds-button'?: boolean | undefined;
+  /** Applies the `esds-button` custom attribute. Presence attribute: pass an empty string in JSX (`esds-button=""`). */
+  'esds-button'?: '' | undefined;
   /** Disables the button */
-  disabled?: boolean | undefined;
-  /** Displays a loading state on the button */
-  loading?: boolean | undefined;
-  /** Removes the padding and forces a square icon-only button */
-  square?: boolean | undefined;
+  disabled?: boolean | '' | undefined;
+  /** Displays a loading state on the button Presence attribute: pass an empty string in JSX (`loading=""`). */
+  loading?: '' | undefined;
+  /** Removes the padding and forces a square icon-only button Presence attribute: pass an empty string in JSX (`square=""`). */
+  square?: '' | undefined;
   /** Applies a button type (`primary`, `secondary`, `ghost-*`, …) */
   'data-esds-button-type'?:
     | 'primary'
@@ -86,24 +92,24 @@ export interface EsdsButtonAttributes {
  * Attributes contributed by the `esds-heading` custom attribute, accepted by any element.
  */
 export interface EsdsHeadingAttributes {
-  /** Applies the `esds-heading` custom attribute. */
-  'esds-heading'?: boolean | undefined;
+  /** Applies the `esds-heading` custom attribute. Presence attribute: pass an empty string in JSX (`esds-heading=""`). */
+  'esds-heading'?: '' | undefined;
 }
 
 /**
  * Attributes contributed by the `esds-kbd` custom attribute, accepted by `<kbd>` element.
  */
 export interface EsdsKbdAttributes {
-  /** Applies the `esds-kbd` custom attribute. */
-  'esds-kbd'?: boolean | undefined;
+  /** Applies the `esds-kbd` custom attribute. Presence attribute: pass an empty string in JSX (`esds-kbd=""`). */
+  'esds-kbd'?: '' | undefined;
 }
 
 /**
  * Attributes contributed by the `esds-text-link` custom attribute, accepted by `<a>` element.
  */
 export interface EsdsTextLinkAttributes {
-  /** Applies the `esds-text-link` custom attribute. */
-  'esds-text-link'?: boolean | undefined;
+  /** Applies the `esds-text-link` custom attribute. Presence attribute: pass an empty string in JSX (`esds-text-link=""`). */
+  'esds-text-link'?: '' | undefined;
 }
 
 /* REACT AUGMENTATION */
