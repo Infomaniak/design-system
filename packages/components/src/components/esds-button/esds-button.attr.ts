@@ -19,8 +19,12 @@ export interface EsdsButtonAttrDefineOptions {
  *
  * @summary Button attribute
  * @element esds-button
- * @attr disabled - Disables the button
+ * @host button, a
+ * @attr {boolean} disabled - Disables the button
  * @attr loading - Displays a loading state on the button
+ * @attr square - Removes the padding and forces a square icon-only button
+ * @attr {'primary' | 'primary-destructive' | 'secondary' | 'secondary-destructive' | 'ghost-primary' | 'ghost-secondary' | 'ghost-destructive'} data-esds-button-type - Applies a button type (`primary`, `secondary`, `ghost-*`, …)
+ * @attr {'small' | 'medium' | 'large'} data-esds-button-size - Applies a button size (`small`, `medium`, `large`)
  */
 export class EsdsButtonAttr extends CustomAttribute implements CustomAttributeDefinition {
   static define({ registry = AttributeRegistry.root }: EsdsButtonAttrDefineOptions = {}): void {
