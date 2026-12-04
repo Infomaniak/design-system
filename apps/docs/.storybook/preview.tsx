@@ -17,7 +17,7 @@ import DocsLink from '../src/components/docs-link.tsx';
 import FontPreview from '../src/components/FontPreview.tsx';
 import Table from '../src/components/Table.tsx';
 import { FONT_BASE } from '../src/lib/font-stack.ts';
-import { loadFontsCss } from '../src/lib/fonts-css.ts';
+import { loadFontsCss, loadFontsCssMono } from '../src/lib/fonts-css.ts';
 import { iconifyApi } from '../src/lib/iconify-api.ts';
 
 setCustomElementsManifest(customElements);
@@ -43,8 +43,8 @@ import '../src/styles/fonts.css';
 // Import base CSS tokens
 import '@infomaniak-design-system/tokens/dist/web/css/tokens.root.css';
 
-// Import fonts dynamically from remote storage (URL configurable via VITE_FONTS_CSS_URL)
-loadFontsCss().catch((error: unknown): void => {
+// Import fonts dynamically from remote storage (URL configurable via VITE_FONTS_CSS_URL and VITE_FONTS_CSS_URL_MONO)
+Promise.all([loadFontsCss(), loadFontsCssMono()]).catch((error: unknown): void => {
   console.error(error);
 });
 

@@ -82,6 +82,13 @@
         "$extensions": {
           "scopes": []
         }
+      },
+      "mono": {
+        "$value": "{font.family.infomaniak-mono}",
+        "$description": "Monospaced font family used across the design system.",
+        "$extensions": {
+          "scopes": []
+        }
       }
     },
     "line-height": {
