@@ -14,8 +14,9 @@ import {
  * `src/custom-attributes-jsx.generated.ts`, from the sources scanned by
  * `scanCustomAttributeSources` (see `cem/custom-attribute-sources.ts`).
  *
- * The generated file is committed: a unit test regenerates it in memory and compares it to keep it
- * from drifting.
+ * The generated file is a build-time artifact: it is gitignored, regenerated on install and
+ * build (see the `generate:sources` and `build:manual` scripts), and exported by the generated
+ * `src/public-api.ts`, so it ships in the published types without ever being committed.
  */
 
 const TOOLING_DIR: string = dirname(fileURLToPath(import.meta.url));
@@ -28,7 +29,7 @@ const HEADER = `/**
  * JSX typings of the custom attributes shipped by the design system.
  *
  * AUTO-GENERATED from the \`*.attr.ts\` sources — do not edit by hand. Regenerate with
- * \`yarn generate:custom-attributes-jsx\` (runs as part of \`yarn build\`).
+ * \`yarn generate:custom-attributes-jsx\` (runs on install and build).
  *
  * Custom attributes (classes extending \`CustomAttribute\`) are HTML attributes applied to native
  * elements (e.g. \`<button esds-button>\`), not custom element tags. As the custom elements manifest

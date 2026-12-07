@@ -16,7 +16,7 @@
   "scripts": {
     "=== BUILD ===": "",
     "build": "node --no-warnings=ExperimentalWarning scripts/scripts/build-components/build-components.script.ts && yarn copy:changelog",
-    "build:manual": "yarn generate:custom-attributes-jsx && yarn generate:public-api && yarn build:ts:vite && yarn build:ts:definitions && yarn analyze:cem",
+    "build:manual": "yarn generate:sources && yarn build:ts:vite && yarn build:ts:definitions && yarn analyze:cem",
     "build:ts:vite": "vite build",
     "build:ts:definitions": "tsc -p tsconfig.build.json",
     "analyze:cem": "cem analyze --config ./custom-elements-manifest.config.mjs",
@@ -26,7 +26,8 @@
     "=== GENERATE ===": "",
     "generate": "plop",
     "generate:public-api": "yarn generate public-api",
-    "generate:custom-attributes-jsx": "node --no-warnings=ExperimentalWarning tooling/generate-custom-attributes-jsx.ts"
+    "generate:custom-attributes-jsx": "node --no-warnings=ExperimentalWarning tooling/generate-custom-attributes-jsx.ts",
+    "generate:sources": "yarn generate:custom-attributes-jsx && yarn generate:public-api"
   },
   "description": "Infomaniak's Design System - Components",
   "keywords": [

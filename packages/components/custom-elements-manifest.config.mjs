@@ -23,8 +23,8 @@ export default {
     //
     // Custom attributes (e.g. `esds-button`) are excluded: they are HTML attributes on native
     // elements (e.g. `<button esds-button>`), not custom element tags. Their JSX typings are
-    // generated in `src/custom-attributes-jsx.generated.ts` from their `@host` / `@attr` JSDoc
-    // tags (see `tooling/generate-custom-attributes-jsx.ts`).
+    // generated at build time in `src/custom-attributes-jsx.generated.ts` (gitignored) from their
+    // `@host` / `@attr` JSDoc tags (see `tooling/generate-custom-attributes-jsx.ts`).
     jsxTypesPlugin({
       outdir: './dist',
       fileName: 'generated-jsx-types.d.ts',

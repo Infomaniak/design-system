@@ -1,6 +1,3 @@
-import { readFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import {
   scanCustomAttributeSources,
@@ -10,9 +7,6 @@ import {
   generateCustomAttributesJsx,
   renderCustomAttributesJsx,
 } from './generate-custom-attributes-jsx.ts';
-
-const TOOLING_DIR: string = dirname(fileURLToPath(import.meta.url));
-const OUTPUT_FILE: string = join(TOOLING_DIR, '../src/custom-attributes-jsx.generated.ts');
 
 function createSource(overrides: Partial<CustomAttributeSource> = {}): CustomAttributeSource {
   const source: CustomAttributeSource = {
@@ -170,13 +164,6 @@ describe('generate-custom-attributes-jsx', () => {
   });
 
   describe('generateCustomAttributesJsx', () => {
-    it('keeps the committed file from drifting', async () => {
-      const generatedContent: string = await generateCustomAttributesJsx();
-      const committedContent: string = readFileSync(OUTPUT_FILE, 'utf8');
-
-      expect(generatedContent).toBe(committedContent);
-    });
-
     it('generates the typings of every scanned custom attribute', async () => {
       const generatedContent: string = await generateCustomAttributesJsx();
 
