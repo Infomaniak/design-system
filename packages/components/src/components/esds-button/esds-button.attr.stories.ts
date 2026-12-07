@@ -2,10 +2,6 @@ import { EsdsIconComponent, EsdsKbdAttr } from '@infomaniak-design-system/compon
 import type { Meta, StoryObj } from '@storybook/web-components-vite';
 import { html } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
-import {
-  storybookInteractiveControls,
-  type StoryPropertyConfigLike,
-} from '../../../../../apps/docs/src/helpers/storybook-interactive-controls.ts';
 import { htmlElementRef } from '../../helpers/.private/component/html-element-ref.ts';
 import { AttributeRegistry } from '../../helpers/custom-attribute/custom-attribute.ts';
 import documentation from './esds-button.attr.md?raw';
@@ -42,17 +38,6 @@ interface ExtraControls {
   loading: boolean;
 }
 
-const extraControls: Record<string, StoryPropertyConfigLike> = {
-  disabled: {
-    value: false,
-    type: 'boolean',
-  },
-  loading: {
-    value: false,
-    type: 'boolean',
-  },
-};
-
 const BUTTON_TYPES = [
   'primary',
   'primary-destructive',
@@ -85,20 +70,28 @@ export const Button: StoryObj<
       size: (typeof BUTTON_SIZES)[number];
     }
 > = {
-  ...storybookInteractiveControls({
-    ...extraControls,
+  args: {
+    disabled: false,
+    loading: false,
     content: 'Text content',
+    buttonType: 'primary',
+    size: 'medium',
+  },
+  argTypes: {
+    disabled: { control: 'boolean', table: { category: 'Interactive Controls' } },
+    loading: { control: 'boolean', table: { category: 'Interactive Controls' } },
+    content: { table: { category: 'Interactive Controls' } },
     buttonType: {
-      value: 'primary',
-      type: 'select',
+      control: 'select',
       options: BUTTON_TYPES,
+      table: { category: 'Interactive Controls' },
     },
     size: {
-      value: 'medium',
-      type: 'select',
+      control: 'select',
       options: BUTTON_SIZES,
+      table: { category: 'Interactive Controls' },
     },
-  }),
+  },
   render: (args) =>
     html`<button
       ${defineEsdsButtonAttr}
@@ -122,11 +115,18 @@ export const Link: StoryObj<
       content: string;
     }
 > = {
-  ...storybookInteractiveControls({
-    ...extraControls,
+  args: {
+    disabled: false,
+    loading: false,
     content: 'Link content',
     href: 'https://infomaniak.com',
-  }),
+  },
+  argTypes: {
+    disabled: { control: 'boolean', table: { category: 'Interactive Controls' } },
+    loading: { control: 'boolean', table: { category: 'Interactive Controls' } },
+    content: { table: { category: 'Interactive Controls' } },
+    href: { table: { category: 'Interactive Controls' } },
+  },
   render: (args) =>
     html`<a
       ${defineEsdsButtonAttr}
@@ -148,10 +148,16 @@ export const TextOnly: StoryObj<
       content: string;
     }
 > = {
-  ...storybookInteractiveControls({
-    ...extraControls,
+  args: {
+    disabled: false,
+    loading: false,
     content: 'Text content',
-  }),
+  },
+  argTypes: {
+    disabled: { control: 'boolean', table: { category: 'Interactive Controls' } },
+    loading: { control: 'boolean', table: { category: 'Interactive Controls' } },
+    content: { table: { category: 'Interactive Controls' } },
+  },
   render: (args) =>
     html`<button
       ${defineEsdsButtonAttr}
@@ -164,7 +170,14 @@ export const TextOnly: StoryObj<
 };
 
 export const Types: StoryObj<EsdsButtonAttr & HTMLButtonElement & ExtraControls> = {
-  ...storybookInteractiveControls(extraControls),
+  args: {
+    disabled: false,
+    loading: false,
+  },
+  argTypes: {
+    disabled: { control: 'boolean', table: { category: 'Interactive Controls' } },
+    loading: { control: 'boolean', table: { category: 'Interactive Controls' } },
+  },
   render: (args) => html`
     ${BUTTON_GRID_STYLES}
     <div class="buttons-container">
@@ -198,7 +211,14 @@ export const Types: StoryObj<EsdsButtonAttr & HTMLButtonElement & ExtraControls>
 };
 
 export const Sizes: StoryObj<EsdsButtonAttr & HTMLButtonElement & ExtraControls> = {
-  ...storybookInteractiveControls(extraControls),
+  args: {
+    disabled: false,
+    loading: false,
+  },
+  argTypes: {
+    disabled: { control: 'boolean', table: { category: 'Interactive Controls' } },
+    loading: { control: 'boolean', table: { category: 'Interactive Controls' } },
+  },
   render: (args) => html`
     ${BUTTON_GRID_STYLES}
     <div class="buttons-container">

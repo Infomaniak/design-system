@@ -1,6 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/web-components-vite';
 import { html } from 'lit';
-import { storybookInteractiveControls } from '../../../../../apps/docs/src/helpers/storybook-interactive-controls.ts';
 import { htmlElementRef } from '../../helpers/.private/component/html-element-ref.ts';
 import { AttributeRegistry } from '../../helpers/custom-attribute/custom-attribute.ts';
 import documentation from './esds-kbd.attr.md?raw';
@@ -38,10 +37,18 @@ type Story = StoryObj<
 >;
 
 export const Default: Story = {
-  ...storybookInteractiveControls({
+  args: {
     text: '/',
-    size: { value: 'medium', type: 'select', options: KBD_SIZES },
-  }),
+    size: 'medium',
+  },
+  argTypes: {
+    text: { table: { category: 'Interactive Controls' } },
+    size: {
+      control: 'select',
+      options: KBD_SIZES,
+      table: { category: 'Interactive Controls' },
+    },
+  },
   render: (args) =>
     html`<p>
       Press

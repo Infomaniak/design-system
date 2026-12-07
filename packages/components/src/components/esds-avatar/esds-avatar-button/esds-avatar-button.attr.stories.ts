@@ -1,15 +1,12 @@
 import type { Meta, StoryObj } from '@storybook/web-components-vite';
 import { html } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
-import {
-  storybookInteractiveControls,
-  type StoryPropertyConfigLike,
-} from '../../../../../../apps/docs/src/helpers/storybook-interactive-controls.ts';
 import { htmlElementRef } from '../../../helpers/.private/component/html-element-ref.ts';
 import { AttributeRegistry } from '../../../helpers/custom-attribute/custom-attribute.ts';
 import {
+  AVATAR_SHAPES,
+  AVATAR_SIZES,
   AVATAR_STORY_IMAGE,
-  avatarStoryExtraControls,
   type AvatarStoryExtraControls,
 } from '../esds-avatar.component.stories.shared.ts';
 import { EsdsAvatarComponent } from '../esds-avatar.component.ts';
@@ -24,6 +21,13 @@ const defineEsdsAvatarButtonAttr = htmlElementRef((element: Element) => {
   });
 });
 
+interface AvatarButtonExtraControls extends AvatarStoryExtraControls {
+  disabled: boolean;
+  image: string;
+  icon: string;
+  initials: string;
+}
+
 const meta = {
   title: 'Components/Avatar/Avatar Button',
   component: 'esds-avatar-button',
@@ -35,34 +39,37 @@ const meta = {
       },
     },
   },
-} satisfies Meta<EsdsAvatarButtonAttr>;
+  args: {
+    shape: 'circle',
+    size: 'extra-large',
+    disabled: false,
+    image: AVATAR_STORY_IMAGE,
+    icon: '',
+    initials: '',
+  },
+  argTypes: {
+    shape: {
+      control: 'select',
+      options: AVATAR_SHAPES,
+      table: { category: 'Interactive Controls' },
+    },
+    size: {
+      control: 'select',
+      options: AVATAR_SIZES,
+      table: { category: 'Interactive Controls' },
+    },
+    disabled: { control: 'boolean', table: { category: 'Interactive Controls' } },
+    image: { table: { category: 'Interactive Controls' } },
+    icon: { table: { category: 'Interactive Controls' } },
+    initials: { table: { category: 'Interactive Controls' } },
+  },
+} satisfies Meta<EsdsAvatarButtonAttr & AvatarButtonExtraControls>;
 
 export default meta;
-
-interface AvatarButtonExtraControls extends AvatarStoryExtraControls {
-  disabled: boolean;
-  image: string;
-  icon: string;
-  initials: string;
-}
-
-const avatarButtonExtraControls: Record<string, StoryPropertyConfigLike> = {
-  ...avatarStoryExtraControls,
-  disabled: {
-    value: false,
-    type: 'boolean',
-  },
-  image: AVATAR_STORY_IMAGE,
-  icon: '',
-  initials: '',
-};
 
 export const Default: StoryObj<
   EsdsAvatarButtonAttr & EsdsAvatarComponent & AvatarButtonExtraControls
 > = {
-  ...storybookInteractiveControls({
-    ...avatarButtonExtraControls,
-  }),
   render: (args) => html`
     <button
       ${defineEsdsAvatarButtonAttr}
@@ -83,9 +90,6 @@ export const Default: StoryObj<
 export const WithImage: StoryObj<
   EsdsAvatarButtonAttr & EsdsAvatarComponent & AvatarButtonExtraControls
 > = {
-  ...storybookInteractiveControls({
-    ...avatarButtonExtraControls,
-  }),
   render: (args) => html`
     <button
       ${defineEsdsAvatarButtonAttr}
@@ -104,9 +108,6 @@ export const WithImage: StoryObj<
 export const WithInitials: StoryObj<
   EsdsAvatarButtonAttr & EsdsAvatarComponent & AvatarButtonExtraControls
 > = {
-  ...storybookInteractiveControls({
-    ...avatarButtonExtraControls,
-  }),
   render: (args) => html`
     <button
       ${defineEsdsAvatarButtonAttr}
@@ -125,9 +126,6 @@ export const WithInitials: StoryObj<
 export const WithIcon: StoryObj<
   EsdsAvatarButtonAttr & EsdsAvatarComponent & AvatarButtonExtraControls
 > = {
-  ...storybookInteractiveControls({
-    ...avatarButtonExtraControls,
-  }),
   render: (args) => html`
     <button
       ${defineEsdsAvatarButtonAttr}

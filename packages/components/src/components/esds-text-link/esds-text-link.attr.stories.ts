@@ -1,7 +1,6 @@
 import { EsdsIconComponent } from '@infomaniak-design-system/components';
 import type { Meta, StoryObj } from '@storybook/web-components-vite';
 import { html } from 'lit';
-import { storybookInteractiveControls } from '../../../../../apps/docs/src/helpers/storybook-interactive-controls.ts';
 import { htmlElementRef } from '../../helpers/.private/component/html-element-ref.ts';
 import { AttributeRegistry } from '../../helpers/custom-attribute/custom-attribute.ts';
 import documentation from './esds-text-link.attr.md?raw';
@@ -33,9 +32,12 @@ export default meta;
 type Story = StoryObj<EsdsTextLinkAttr & HTMLAnchorElement>;
 
 export const Default: Story = {
-  ...storybookInteractiveControls({
+  args: {
     href: 'https://infomaniak.com',
-  }),
+  },
+  argTypes: {
+    href: { table: { category: 'Interactive Controls' } },
+  },
   render: (args) =>
     html`<a
       ${defineEsdsLinkAttr}
@@ -46,11 +48,16 @@ export const Default: Story = {
 };
 
 export const External: Story = {
-  ...storybookInteractiveControls({
+  args: {
     href: 'https://infomaniak.com',
     target: '_blank',
     rel: 'noopener noreferrer nofollow',
-  }),
+  },
+  argTypes: {
+    href: { table: { category: 'Interactive Controls' } },
+    target: { table: { category: 'Interactive Controls' } },
+    rel: { table: { category: 'Interactive Controls' } },
+  },
   render: (args) => html`
     <a
       ${defineEsdsLinkAttr}
@@ -64,10 +71,14 @@ export const External: Story = {
 };
 
 export const Download: Story = {
-  ...storybookInteractiveControls({
+  args: {
     href: '/some-file.pdf',
     download: 'my-file.pdf',
-  }),
+  },
+  argTypes: {
+    href: { table: { category: 'Interactive Controls' } },
+    download: { table: { category: 'Interactive Controls' } },
+  },
   render: (args) => html`
     <a
       ${defineEsdsLinkAttr}
@@ -98,9 +109,12 @@ export const WithIcon: Story = {
 };
 
 export const Underline: Story = {
-  ...storybookInteractiveControls({
+  args: {
     href: 'https://infomaniak.com',
-  }),
+  },
+  argTypes: {
+    href: { table: { category: 'Interactive Controls' } },
+  },
   parameters: {
     docs: {
       description: {

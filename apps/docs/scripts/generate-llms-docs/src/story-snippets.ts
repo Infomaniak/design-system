@@ -30,13 +30,11 @@ export interface ParsedStory {
   exportName: string;
   jsdoc: string | null;
   args: ArgsRecord | null;
-  interactiveArgs: ArgsRecord | null;
   renderTemplate: string | null;
 }
 
 export interface ParsedMeta {
   args: ArgsRecord | null;
-  interactiveArgs: ArgsRecord | null;
   renderTemplate: string | null;
   componentTag: string | null;
 }
@@ -184,90 +182,6 @@ function scanBracedLiteral(source: string, openIndex: number): number {
   return -1;
 }
 
-function scanParenthesized(source: string, openIndex: number): number {
-  let depth = 0;
-  let inTemplate = false;
-  let templateExpressionDepth = 0;
-  let quote: string | null = null;
-  for (let i = openIndex; i < source.length; i++) {
-    const char = source[i];
-    if (quote !== null) {
-      if (char === '\\') i++;
-      else if (char === quote) quote = null;
-      continue;
-    }
-    if (inTemplate) {
-      if (char === '\\') i++;
-      else if (char === '$' && source[i + 1] === '{') {
-        inTemplate = false;
-        templateExpressionDepth = 1;
-        i++;
-      } else if (char === '`') inTemplate = false;
-      continue;
-    }
-    if (templateExpressionDepth > 0) {
-      if (char === '{') templateExpressionDepth++;
-      else if (char === '}') {
-        templateExpressionDepth--;
-        if (templateExpressionDepth === 0) inTemplate = true;
-      } else if (char === "'" || char === '"') quote = char;
-      else if (char === '`') inTemplate = true;
-      continue;
-    }
-    if (char === '(') {
-      depth++;
-      continue;
-    }
-    if (char === ')') {
-      depth--;
-      if (depth === 0) return i + 1;
-      continue;
-    }
-    if (char === "'" || char === '"') quote = char;
-    else if (char === '`') inTemplate = true;
-  }
-  return -1;
-}
-
-function findTopLevelComma(source: string, start: number): number {
-  let depth = 0;
-  let inTemplate = false;
-  let templateExpressionDepth = 0;
-  let quote: string | null = null;
-  for (let i = start; i < source.length; i++) {
-    const char = source[i];
-    if (quote !== null) {
-      if (char === '\\') i++;
-      else if (char === quote) quote = null;
-      continue;
-    }
-    if (inTemplate) {
-      if (char === '\\') i++;
-      else if (char === '$' && source[i + 1] === '{') {
-        inTemplate = false;
-        templateExpressionDepth = 1;
-        i++;
-      } else if (char === '`') inTemplate = false;
-      continue;
-    }
-    if (templateExpressionDepth > 0) {
-      if (char === '{') templateExpressionDepth++;
-      else if (char === '}') {
-        templateExpressionDepth--;
-        if (templateExpressionDepth === 0) inTemplate = true;
-      } else if (char === "'" || char === '"') quote = char;
-      else if (char === '`') inTemplate = true;
-      continue;
-    }
-    if (char === ',' && depth === 0) return i;
-    if (char === '{' || char === '(' || char === '[') depth++;
-    else if (char === '}' || char === ')' || char === ']') depth--;
-    else if (char === "'" || char === '"') quote = char;
-    else if (char === '`') inTemplate = true;
-  }
-  return -1;
-}
-
 function skipValueExpression(source: string, index: number): number {
   const commaIndex = findTopLevelComma(source, index);
   if (commaIndex < 0) return source.length;
@@ -353,21 +267,6 @@ function parsePropertyArgs(body: string): ArgsRecord | null {
   return parseArgsLiteral(body.slice(valueStart + 1, end - 1));
 }
 
-function extractInteractiveArgs(body: string): ArgsRecord | null {
-  const marker = 'storybookInteractiveControls(';
-  const markerIndex = body.indexOf(marker);
-  if (markerIndex < 0) return null;
-  const openParen = markerIndex + marker.length - 1;
-  const closeParen = scanParenthesized(body, openParen);
-  if (closeParen < 0) return null;
-  const callBody = body.slice(openParen + 1, closeParen - 1);
-  const openBrace = callBody.indexOf('{');
-  if (openBrace < 0) return null;
-  const braceEnd = scanBracedLiteral(callBody, openBrace);
-  if (braceEnd < 0) return null;
-  return parseArgsLiteral(callBody.slice(openBrace + 1, braceEnd - 1));
-}
-
 function extractRenderTemplate(body: string): string | null {
   const match = RENDER_PATTERN.exec(body);
   if (match === null) return null;
@@ -440,7 +339,6 @@ export function parseStoriesFile(source: string): ParsedStoriesFile {
   const meta: ParsedMeta = {
     componentTag: metaBody === null ? null : matchQuotedProperty(metaBody, 'component'),
     args: metaBody === null ? null : parsePropertyArgs(metaBody),
-    interactiveArgs: metaBody === null ? null : extractInteractiveArgs(metaBody),
     renderTemplate: metaBody === null ? null : extractRenderTemplate(metaBody),
   };
   const stories: ParsedStory[] = [];
@@ -453,7 +351,6 @@ export function parseStoriesFile(source: string): ParsedStoriesFile {
         exportName: storyMatch[1],
         jsdoc: extractBlockCommentBefore(source, storyMatch.index),
         args: parsePropertyArgs(body),
-        interactiveArgs: extractInteractiveArgs(body),
         renderTemplate: extractRenderTemplate(body),
       });
     }
@@ -785,19 +682,8 @@ export function buildStorySnippets(input: {
 }): StorySnippet[] {
   const snippets: StorySnippet[] = [];
   for (const story of input.stories) {
-    const merged = mergeArgs(
-      input.cemDefaults,
-      input.meta.args,
-      input.meta.interactiveArgs,
-      story.args,
-      story.interactiveArgs,
-    );
-    const explicit = mergeArgs(
-      input.meta.args,
-      input.meta.interactiveArgs,
-      story.args,
-      story.interactiveArgs,
-    );
+    const merged = mergeArgs(input.cemDefaults, input.meta.args, story.args);
+    const explicit = mergeArgs(input.meta.args, story.args);
     const template = story.renderTemplate ?? input.meta.renderTemplate;
     const cleaned = template === null ? null : cleanRenderTemplate(template, merged, input.context);
     const code =

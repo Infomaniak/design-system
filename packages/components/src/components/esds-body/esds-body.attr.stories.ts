@@ -1,6 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/web-components-vite';
 import { html } from 'lit';
-import { storybookInteractiveControls } from '../../../../../apps/docs/src/helpers/storybook-interactive-controls.ts';
 import { htmlElementRef } from '../../helpers/.private/component/html-element-ref.ts';
 import { AttributeRegistry } from '../../helpers/custom-attribute/custom-attribute.ts';
 import documentation from './esds-body.attr.md?raw';
@@ -37,18 +36,23 @@ export const Default: StoryObj<
       emphasized: boolean;
     }
 > = {
-  ...storybookInteractiveControls({
+  args: {
     text: 'This is a body example',
+    size: 'md',
+    emphasized: false,
+  },
+  argTypes: {
+    text: { table: { category: 'Interactive Controls' } },
     size: {
-      value: 'md',
-      type: 'select',
+      control: 'select',
       options: BODY_SIZES,
+      table: { category: 'Interactive Controls' },
     },
     emphasized: {
-      value: false,
-      type: 'boolean',
+      control: 'boolean',
+      table: { category: 'Interactive Controls' },
     },
-  }),
+  },
   render: (args) =>
     html`<p
       ${defineEsdsBodyAttr}
@@ -65,13 +69,16 @@ export const WithStrongContent: StoryObj<
       size: (typeof BODY_SIZES)[number];
     }
 > = {
-  ...storybookInteractiveControls({
+  args: {
+    size: 'md',
+  },
+  argTypes: {
     size: {
-      value: 'md',
-      type: 'select',
+      control: 'select',
       options: BODY_SIZES,
+      table: { category: 'Interactive Controls' },
     },
-  }),
+  },
   render: (args) =>
     html`<p
       ${defineEsdsBodyAttr}
@@ -88,13 +95,17 @@ export const AllSizes: StoryObj<
       emphasized: boolean;
     }
 > = {
-  ...storybookInteractiveControls({
+  args: {
     text: 'This is a body example',
+    emphasized: false,
+  },
+  argTypes: {
+    text: { table: { category: 'Interactive Controls' } },
     emphasized: {
-      value: false,
-      type: 'boolean',
+      control: 'boolean',
+      table: { category: 'Interactive Controls' },
     },
-  }),
+  },
   render: (args) => html`
     ${BODY_SIZES.map((size) => {
       return html`<p

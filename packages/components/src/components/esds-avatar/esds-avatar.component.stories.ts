@@ -1,12 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/web-components-vite';
 import { html } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
-import { storybookInteractiveControls } from '../../../../../apps/docs/src/helpers/storybook-interactive-controls.ts';
 import documentation from './esds-avatar.component.md?raw';
 import {
+  AVATAR_SHAPES,
   AVATAR_SIZES,
   AVATAR_STORY_IMAGE,
-  avatarStoryExtraControls,
   type AvatarStoryExtraControls,
 } from './esds-avatar.component.stories.shared.ts';
 import { EsdsAvatarComponent } from './esds-avatar.component.ts';
@@ -24,14 +23,27 @@ const meta = {
       },
     },
   },
-} satisfies Meta<EsdsAvatarComponent>;
+  args: {
+    shape: 'circle',
+    size: 'extra-large',
+  },
+  argTypes: {
+    shape: {
+      control: 'select',
+      options: AVATAR_SHAPES,
+      table: { category: 'Interactive Controls' },
+    },
+    size: {
+      control: 'select',
+      options: AVATAR_SIZES,
+      table: { category: 'Interactive Controls' },
+    },
+  },
+} satisfies Meta<EsdsAvatarComponent & AvatarStoryExtraControls>;
 
 export default meta;
 
 export const Default: StoryObj<EsdsAvatarComponent & AvatarStoryExtraControls> = {
-  ...storybookInteractiveControls({
-    ...avatarStoryExtraControls,
-  }),
   args: {
     image: AVATAR_STORY_IMAGE,
   },
@@ -46,9 +58,6 @@ export const Default: StoryObj<EsdsAvatarComponent & AvatarStoryExtraControls> =
 };
 
 export const WithImage: StoryObj<EsdsAvatarComponent & AvatarStoryExtraControls> = {
-  ...storybookInteractiveControls({
-    ...avatarStoryExtraControls,
-  }),
   render: (args) =>
     html`<esds-avatar
       data-esds-avatar-size=${ifDefined(args.size)}
@@ -58,9 +67,6 @@ export const WithImage: StoryObj<EsdsAvatarComponent & AvatarStoryExtraControls>
 };
 
 export const WithInitials: StoryObj<EsdsAvatarComponent & AvatarStoryExtraControls> = {
-  ...storybookInteractiveControls({
-    ...avatarStoryExtraControls,
-  }),
   render: (args) =>
     html`<esds-avatar
       data-esds-avatar-size=${ifDefined(args.size)}
@@ -70,9 +76,6 @@ export const WithInitials: StoryObj<EsdsAvatarComponent & AvatarStoryExtraContro
 };
 
 export const WithIcon: StoryObj<EsdsAvatarComponent & AvatarStoryExtraControls> = {
-  ...storybookInteractiveControls({
-    ...avatarStoryExtraControls,
-  }),
   render: (args) =>
     html`<esds-avatar
       data-esds-avatar-size=${ifDefined(args.size)}
@@ -82,9 +85,6 @@ export const WithIcon: StoryObj<EsdsAvatarComponent & AvatarStoryExtraControls> 
 };
 
 export const ImageFallback: StoryObj<EsdsAvatarComponent & AvatarStoryExtraControls> = {
-  ...storybookInteractiveControls({
-    ...avatarStoryExtraControls,
-  }),
   render: (args) => html`
     <style>
       .avatars-container {
@@ -120,9 +120,6 @@ export const ImageFallback: StoryObj<EsdsAvatarComponent & AvatarStoryExtraContr
 };
 
 export const AllSizes: StoryObj<EsdsAvatarComponent & AvatarStoryExtraControls> = {
-  ...storybookInteractiveControls({
-    ...avatarStoryExtraControls,
-  }),
   render: (args) => html`
     <style>
       .avatars-container {
