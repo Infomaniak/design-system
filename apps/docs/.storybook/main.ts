@@ -51,5 +51,35 @@ const config: StorybookConfig = {
     const fontsCssUrl: string = process.env.VITE_FONTS_CSS_URL ?? FONTS_CSS_URL_DEFAULT;
     return `${head}<link rel="stylesheet" href="${fontsCssUrl}">`;
   },
+  storySorts: [
+    {
+      order: [
+        'Welcome',
+        'Playground',
+        'Designers Guide',
+        [
+          'Getting Started',
+          ['Starting a project', 'Kits', 'Install the Font'],
+          'Figma Plugins',
+          'Components',
+        ],
+        'Design Tokens',
+        [
+          'Getting Started',
+          ['Definition & Architecture', 'Web', ['CSS', 'Tailwind (v4)'], 'iOS', 'AI & LLMs'],
+          '*',
+          'CHANGELOG',
+        ],
+        'Icons',
+        ['Getting Started', '*'],
+        'Typography',
+        ['*'],
+        'AI & LLMs',
+        'Components',
+        ['Getting Started', '*', 'CHANGELOG'],
+        '*',
+      ],
+    },
+  ],
 };
 export default config;

@@ -281,6 +281,10 @@ const CustomDocsContainer = (props: DocsContainerProps) => {
 };
 
 const preview: Preview = {
+  initialGlobals: {
+    product: 'infomaniak',
+    theme: 'light',
+  },
   parameters: {
     controls: {
       // 'todo' - show a11y violations in the test UI only
@@ -302,36 +306,6 @@ const preview: Preview = {
       // 'error' - fail CI on a11y violations
       // 'off' - skip a11y checks entirely
       test: 'todo',
-    },
-    options: {
-      storySort: {
-        order: [
-          'Welcome',
-          'Playground',
-          'Designers Guide',
-          [
-            'Getting Started',
-            ['Starting a project', 'Kits', 'Install the Font'],
-            'Figma Plugins',
-            'Components',
-          ],
-          'Design Tokens',
-          [
-            'Getting Started',
-            ['Definition & Architecture', 'Web', ['CSS', 'Tailwind (v4)'], 'iOS', 'AI & LLMs'],
-            '*',
-            'CHANGELOG',
-          ],
-          'Icons',
-          ['Getting Started', '*'],
-          'Typography',
-          ['*'],
-          'AI & LLMs',
-          'Components',
-          ['Getting Started', '*', 'CHANGELOG'],
-          '*',
-        ],
-      },
     },
   },
   decorators: [
@@ -356,7 +330,6 @@ export const globalTypes = {
   product: {
     name: 'Product',
     description: 'Product selector',
-    defaultValue: 'infomaniak',
     toolbar: {
       icon: 'box',
       items: [
@@ -378,7 +351,6 @@ export const globalTypes = {
   theme: {
     name: 'Theme',
     description: 'Theme selector',
-    defaultValue: 'light',
     toolbar: {
       icon: 'eye',
       items: [
