@@ -42,11 +42,12 @@ design-system/
 │   │   ├── scripts/             # Token build/validation scripts
 │   │   ├── demo/                # Live demo app for tokens
 │   │   └── dist/                # Output: CSS, JSON, Markdown
-│   ├── assets/images/svg/       # SVG assets (icons, illustrations) — private package
+│   ├── assets/images/icons/     # Icon assets — private package
 │   │   ├── assets/svg/          # Committed SVGs + figma/outlines/ (feed SF Symbols)
 │   │   └── scripts/
-│   │       ├── scripts/         # import-svgs, build/publish-sf-symbols, build/publish-android-icons, build-legacy-svgs
+│   │       ├── scripts/         # import-icons, build/publish-sf-symbols, build/publish-android-icons, build-legacy-svgs
 │   │       └── shared/          # sf-symbols/ (template engine, xcassets builder), android-icons/ (SVGO + Valkyrie → Compose ImageVectors, needs Java 21), svg/ helpers
+│   ├── assets/images/shared/    # Shared code for the assets/images packages (import pull request, future logos/illustrations)
 │   ├── figma/                   # Figma plugins (packages/figma/<full-plugin-name>/, each with its own tsconfig)
 │   │   └── figma-plugin-icons/  # "ESDS icons" Figma plugin (multi-size icon generator) — private package, released as GitHub Release asset
 │   │   ├── src/                 # Sandbox code (TS, bundled to dist/code.js)
@@ -139,7 +140,7 @@ design-system/
   1. `@infomaniak-design-system/tokens`
   2. `@infomaniak-design-system/tokens/demo`
   3. `@infomaniak-design-system/components`
-  4. `@infomaniak-design-system/svg-assets`
+  4. `@infomaniak-design-system/icons`
   5. `@infomaniak-design-system/fonts`
   6. `@infomaniak-design-system/figma-plugin-icons`
   7. `@infomaniak-design-system/docs`
@@ -215,7 +216,7 @@ const meta = {
 - **Purpose:** Collect structured change descriptions, automate version bumps, and generate `CHANGELOG.md` files. Changesets do **not** handle publishing — `ci:publish` remains the publish mechanism.
 - **Config:** `.changeset/config.json` with `baseBranch: "develop"`, `access: "public"`, ignores non-publishable packages.
 - **Versioning:** Automated via `.github/workflows/publish.yml`.
-- **Only packages with a `publish` script are versioned:** `@infomaniak-design-system/tokens` and `@infomaniak-design-system/components` (published to npm), plus `@infomaniak-design-system/fonts`, `@infomaniak-design-system/figma-plugin-icons` (published as GitHub Release assets — no npm), and `@infomaniak-design-system/svg-assets` (published directly on a server). Changesets are required for all of these packages, except `@infomaniak-design-system/svg-assets` (automatically bumped). PRs touching only docs/apps/scripts don't need a changeset.
+- **Only packages with a `publish` script are versioned:** `@infomaniak-design-system/tokens` and `@infomaniak-design-system/components` (published to npm), plus `@infomaniak-design-system/fonts`, `@infomaniak-design-system/figma-plugin-icons` (published as GitHub Release assets — no npm), and `@infomaniak-design-system/icons` (published directly on a server). Changesets are required for all of these packages, except `@infomaniak-design-system/icons` (automatically bumped). PRs touching only docs/apps/scripts don't need a changeset.
 - **Creating a changeset:** Use the `generate-changeset` skill (`.agents/skills/generate-changeset/SKILL.md`) — it runs `git diff develop...HEAD`, determines the semver bump, identifies affected packages, and writes a formatted `.changeset/*.md` file. Prefer this over the manual `yarn changeset` flow.
 
 ---
