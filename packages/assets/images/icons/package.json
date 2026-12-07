@@ -1,0 +1,24 @@
+{
+  "name": "@infomaniak-design-system/icons",
+  "version": "0.0.37",
+  "type": "module",
+  "description": "Infomaniak's Design System - icons",
+  "scripts": {
+    "=== IMPORT ===": "",
+    "import": "node --no-warnings=ExperimentalWarning scripts/scripts/import-icons/import-icons.script.ts",
+    "=== BUILD ===": "",
+    "build": "yarn build:sf-symbols && yarn build:android-icons",
+    "build:sf-symbols": "node --no-warnings=ExperimentalWarning scripts/scripts/build-sf-symbols/build-sf-symbols.script.ts",
+    "build:android-icons": "node --no-warnings=ExperimentalWarning scripts/scripts/build-android-icons/build-android-icons.script.ts",
+    "build:legacy-svgs": "node --no-warnings=ExperimentalWarning scripts/scripts/build-legacy-svgs/build-legacy-svgs.script.ts",
+    "=== PUBLISH ===": "",
+    "publish": "yarn publish:sf-symbols && yarn publish:android-icons",
+    "publish:sf-symbols": "node --no-warnings=ExperimentalWarning scripts/scripts/publish-sf-symbols/publish-sf-symbols.script.ts",
+    "publish:android-icons": "node --no-warnings=ExperimentalWarning scripts/scripts/publish-android-icons/publish-android-icons.script.ts"
+  },
+  "devDependencies": {
+    "@iconify/tools": "^5.0.14",
+    "@iconify/utils": "^3.1.7"
+  },
+  "private": true
+}
