@@ -197,8 +197,12 @@ function renderRelevantFiles({
       return `- \`${filePath}\``;
     });
 
+  const truncationWarning: string = `_⚠️ File list truncated at ${String(
+    GITHUB_API_PULL_REQUEST_FILES_LIMIT,
+  )} entries by the GitHub API: relevance detection may be incomplete._`;
+
   if (previewLines.length === 0) {
-    return '_none_';
+    return truncated ? `${truncationWarning}\n_none_` : '_none_';
   }
 
   const lines: string[] = [...previewLines];
@@ -209,11 +213,7 @@ function renderRelevantFiles({
 
   const rendered: string = lines.join('\n');
 
-  if (truncated) {
-    return `_⚠️ File list truncated at ${String(GITHUB_API_PULL_REQUEST_FILES_LIMIT)} entries by the GitHub API: relevance detection may be incomplete._\n${rendered}`;
-  }
-
-  return rendered;
+  return truncated ? `${truncationWarning}\n${rendered}` : rendered;
 }
 
 export function createStorybookPrCommentMessage({

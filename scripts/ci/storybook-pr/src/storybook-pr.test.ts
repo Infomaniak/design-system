@@ -362,6 +362,22 @@ describe('createStorybookPrCommentMessage (bounded relevant files)', () => {
     expect(message).toContain('truncated');
   });
 
+  it('warns when the file list is truncated and no relevant file was detected (fail-open)', () => {
+    const message = createStorybookPrCommentMessage({
+      changedFilesCount: 3200,
+      outcome: 'success',
+      reason: 'relevant-change',
+      relevantFilesCount: 0,
+      relevantFilesPreview: [],
+      relevantFilesTruncated: true,
+      runUrl: 'https://github.com/owner/repo/actions/runs/1234',
+    });
+
+    expect(message).toContain('truncated');
+    expect(message).toContain('_none_');
+    expect(message.indexOf('truncated')).toBeLessThan(message.indexOf('_none_'));
+  });
+
   it('does not warn when the file list is complete', () => {
     const message = createStorybookPrCommentMessage({
       changedFilesCount: 12,
