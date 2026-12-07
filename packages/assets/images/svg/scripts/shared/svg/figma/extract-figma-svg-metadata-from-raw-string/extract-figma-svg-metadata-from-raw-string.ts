@@ -4,21 +4,29 @@ const TAG_SYMBOL = '#';
 const CATEGORY_SYMBOL = '@';
 const ALIAS_SYMBOL = '!';
 
-const FLAGGED = new RegExp(
+const TOKENS_REGEXP = new RegExp(
   `(?:^|\\s+)(${[TAG_SYMBOL, CATEGORY_SYMBOL, ALIAS_SYMBOL].join('|')})(\\S+)`,
   'g',
 );
 
+/**
+ * Extracts the SVG metadata (tags, categories, aliases and description) from a raw Figma
+ * component description.
+ *
+ * The metadata tokens (`#tag`, `@category`, `!alias`) MUST all come before the description:
+ * the description is everything written after the last token, and anything written before the
+ * first token or between tokens is dropped.
+ */
 export function extractFigmaSvgMetadataFromRawString(input: string): FigmaSvgMetadata {
   let descriptionIndex: number = 0;
   const tags: string[] = [];
   const categories: string[] = [];
   const aliases: string[] = [];
 
-  FLAGGED.lastIndex = 0;
+  TOKENS_REGEXP.lastIndex = 0;
   let match: RegExpExecArray | null;
 
-  while ((match = FLAGGED.exec(input)) !== null) {
+  while ((match = TOKENS_REGEXP.exec(input)) !== null) {
     const [all, symbol, value] = match;
 
     descriptionIndex = Math.max(descriptionIndex, match.index + all.length);
@@ -33,7 +41,7 @@ export function extractFigmaSvgMetadataFromRawString(input: string): FigmaSvgMet
   }
 
   return {
-    description: input.slice(0, descriptionIndex).trim(),
+    description: input.slice(descriptionIndex).trim(),
     tags,
     categories,
     aliases,
