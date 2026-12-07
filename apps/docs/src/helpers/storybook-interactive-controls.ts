@@ -1,4 +1,4 @@
-import type { StoryHelpers } from '@wc-toolkit/storybook-helpers';
+import type { ArgTypes } from '@storybook/web-components-vite';
 
 export interface StoryPropertyConfig {
   readonly value: string | number | boolean;
@@ -31,13 +31,13 @@ function storyPropertyConfigLikeToStoryPropertyConfig(
 /**
  * Generates Storybook interactive controls configuration for a given set of properties.
  *
- * @template T - The type of the component being documented.
- * @param {Record<string, StoryPropertyConfigLike>} properties - An object where keys represent property names and values represent their configuration.
- * @return {Pick<StoryHelpers<T>, 'args' | 'argTypes'>} Returns an object containing `args` and `argTypes` for Storybook interactive controls.
+ * @param properties - An object where keys represent property names and values represent their configuration.
+ * @return Returns an object containing `args` and `argTypes` for Storybook interactive controls.
  */
-export function storybookInteractiveControls<T>(
-  properties: Record<string, StoryPropertyConfigLike>,
-): Pick<StoryHelpers<T>, 'args' | 'argTypes'> {
+export function storybookInteractiveControls(properties: Record<string, StoryPropertyConfigLike>): {
+  args: Record<string, unknown>;
+  argTypes: ArgTypes;
+} {
   return {
     args: Object.fromEntries(
       Object.entries(properties).map(
@@ -46,13 +46,10 @@ export function storybookInteractiveControls<T>(
           return [key, value];
         },
       ),
-    ) as StoryHelpers<T>['args'],
+    ),
     argTypes: Object.fromEntries(
       Object.entries(properties).map(
-        ([key, property]: [string, StoryPropertyConfigLike]): [
-          string,
-          StoryHelpers<unknown>['argTypes'][string],
-        ] => {
+        ([key, property]: [string, StoryPropertyConfigLike]): [string, ArgTypes[string]] => {
           const { type, options } = storyPropertyConfigLikeToStoryPropertyConfig(property);
           return [
             key,

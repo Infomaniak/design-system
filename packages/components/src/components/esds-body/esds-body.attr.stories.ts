@@ -1,5 +1,4 @@
 import type { Meta, StoryObj } from '@storybook/web-components-vite';
-import { getStorybookHelpers } from '@wc-toolkit/storybook-helpers';
 import { html } from 'lit';
 import { storybookInteractiveControls } from '../../../../../apps/docs/src/helpers/storybook-interactive-controls.ts';
 import { htmlElementRef } from '../../helpers/.private/component/html-element-ref.ts';
@@ -13,8 +12,6 @@ const defineEsdsBodyAttr = htmlElementRef((element: Element) => {
   });
 });
 
-const { args, argTypes } = getStorybookHelpers<EsdsBodyAttr>('esds-body');
-
 const meta = {
   title: 'Components/Body',
   component: 'esds-body',
@@ -26,8 +23,6 @@ const meta = {
       },
     },
   },
-  args,
-  argTypes,
 } satisfies Meta<EsdsBodyAttr>;
 
 export default meta;

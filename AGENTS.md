@@ -13,8 +13,8 @@ Infomaniak's Design System featuring design tokens based on DTCG standards and c
 - **Language:** TypeScript v5 (ESNext, NodeNext modules)
 - **Package Manager:** Yarn v4 (workspaces enabled)
 - **Build Tools:** Vite (Rolldown fork), Node.js scripts
-- **Testing:** Vitest v4 with Istanbul coverage, Playwright for visual regression and E2E tests
-- **Documentation:** Storybook v10
+- **Testing:** Vitest v5 with Istanbul coverage, Playwright for visual regression and E2E tests
+- **Documentation:** Storybook v11
 - **UI Framework:** React v19
 - **Styling:** Tailwind CSS v4
 - **Node Version:** v24 (use `nvm use`)

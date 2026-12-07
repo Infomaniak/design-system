@@ -1,5 +1,4 @@
 import type { Meta, StoryObj } from '@storybook/web-components-vite';
-import { getStorybookHelpers } from '@wc-toolkit/storybook-helpers';
 import { html } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
 import {
@@ -10,8 +9,6 @@ import documentation from './esds-badge.component.md?raw';
 import { EsdsBadgeComponent } from './esds-badge.component.ts';
 
 EsdsBadgeComponent.define();
-
-const { args, argTypes } = getStorybookHelpers<EsdsBadgeComponent>('esds-badge');
 
 const meta = {
   title: 'Components/Badge',
@@ -24,8 +21,6 @@ const meta = {
       },
     },
   },
-  args,
-  argTypes,
 } satisfies Meta<EsdsBadgeComponent>;
 
 export default meta;

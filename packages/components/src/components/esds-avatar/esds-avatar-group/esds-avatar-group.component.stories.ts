@@ -1,5 +1,4 @@
 import type { Meta, StoryObj } from '@storybook/web-components-vite';
-import { getStorybookHelpers } from '@wc-toolkit/storybook-helpers';
 import { html } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
 import { storybookInteractiveControls } from '../../../../../../apps/docs/src/helpers/storybook-interactive-controls.ts';
@@ -15,8 +14,6 @@ import { EsdsAvatarGroupComponent } from './esds-avatar-group.component.ts';
 EsdsAvatarGroupComponent.define();
 EsdsAvatarComponent.define();
 
-const { args, argTypes } = getStorybookHelpers<EsdsAvatarGroupComponent>('esds-avatar-group');
-
 const meta = {
   title: 'Components/Avatar/Avatar Group',
   component: 'esds-avatar-group',
@@ -28,8 +25,6 @@ const meta = {
       },
     },
   },
-  args,
-  argTypes,
 } satisfies Meta<EsdsAvatarGroupComponent>;
 
 export default meta;

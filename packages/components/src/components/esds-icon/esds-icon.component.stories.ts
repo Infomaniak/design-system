@@ -4,15 +4,12 @@ import {
   InjectionContext,
 } from '@infomaniak-design-system/components';
 import type { Meta, StoryObj } from '@storybook/web-components-vite';
-import { getStorybookHelpers } from '@wc-toolkit/storybook-helpers';
 import { html } from 'lit';
 import type { PartialStoryFn } from 'storybook/internal/csf';
 import { IconifyApi } from '../../iconify-api/iconify-api.ts';
 import documentation from './esds-icon.component.md?raw';
 
 EsdsIconComponent.define();
-
-const { args, argTypes, template } = getStorybookHelpers<EsdsIconComponent>('esds-icon');
 
 const meta = {
   title: 'Components/Icon',
@@ -25,9 +22,6 @@ const meta = {
       },
     },
   },
-  args,
-  argTypes,
-  render: (args) => template(args),
 } satisfies Meta<EsdsIconComponent>;
 
 export default meta;

@@ -1,5 +1,4 @@
 import type { Meta, StoryObj } from '@storybook/web-components-vite';
-import { getStorybookHelpers } from '@wc-toolkit/storybook-helpers';
 import { html } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
 import {
@@ -25,8 +24,6 @@ const defineEsdsAvatarButtonAttr = htmlElementRef((element: Element) => {
   });
 });
 
-const { args, argTypes } = getStorybookHelpers<EsdsAvatarButtonAttr>('esds-avatar-button');
-
 const meta = {
   title: 'Components/Avatar/Avatar Button',
   component: 'esds-avatar-button',
@@ -38,8 +35,6 @@ const meta = {
       },
     },
   },
-  args,
-  argTypes,
 } satisfies Meta<EsdsAvatarButtonAttr>;
 
 export default meta;
