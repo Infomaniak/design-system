@@ -16,6 +16,7 @@ import Table from '../src/components/Table.tsx';
 import { FONT_BASE } from '../src/lib/font-stack.ts';
 import { loadFontsCss } from '../src/lib/fonts-css.ts';
 import { iconifyApi } from '../src/lib/iconify-api.ts';
+import { sanitizeLitSnippet } from '../src/lib/snippet-transform.ts';
 
 import '../src/styles/data-preview-value.css';
 import '../src/styles/main.css';
@@ -278,6 +279,12 @@ const preview: Preview = {
     },
     docs: {
       container: CustomDocsContainer,
+      source: {
+        // All component stories render HTML, including the custom renders
+        // whose Lit template is sanitized down to plain HTML by the transform.
+        language: 'html',
+        transform: sanitizeLitSnippet,
+      },
       components: {
         Collapsible,
         Table,
