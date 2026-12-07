@@ -4,14 +4,11 @@ import {
   InjectionContext,
 } from '@infomaniak-design-system/components';
 import { DocsContainer, type DocsContainerProps } from '@storybook/addon-docs/blocks';
-import { setCustomElementsManifest } from '@storybook/web-components';
 import type { Preview } from '@storybook/web-components-vite';
-import { setStorybookHelpersConfig } from '@wc-toolkit/storybook-helpers';
 import { useEffect, useMemo, useState } from 'react';
 import { GLOBALS_UPDATED } from 'storybook/internal/core-events';
 import { Globals, GlobalsUpdatedPayload } from 'storybook/internal/types';
 import { create } from 'storybook/theming';
-import customElements from '../../../packages/components/custom-elements.json' with { type: 'json' };
 import Collapsible from '../src/components/Collapsible.tsx';
 import DocsLink from '../src/components/docs-link.tsx';
 import FontPreview from '../src/components/FontPreview.tsx';
@@ -19,19 +16,7 @@ import Table from '../src/components/Table.tsx';
 import { FONT_BASE } from '../src/lib/font-stack.ts';
 import { loadFontsCss } from '../src/lib/fonts-css.ts';
 import { iconifyApi } from '../src/lib/iconify-api.ts';
-
-setCustomElementsManifest(customElements);
-
-setStorybookHelpersConfig({
-  /** hides the `arg ref` label on each control */
-  hideArgRef: true,
-  /** sets the custom type reference in the Custom Elements Manifest */
-  typeRef: 'parsedType',
-  /** Adds a <script> tag where a `component` variable will reference the story's component */
-  setComponentVariable: false,
-  /** renders default values for attributes and CSS properties */
-  renderDefaultValues: false,
-});
+import { sanitizeLitSnippet } from '../src/lib/snippet-transform.ts';
 
 import '../src/styles/data-preview-value.css';
 import '../src/styles/main.css';
@@ -281,6 +266,10 @@ const CustomDocsContainer = (props: DocsContainerProps) => {
 };
 
 const preview: Preview = {
+  initialGlobals: {
+    product: 'infomaniak',
+    theme: 'light',
+  },
   parameters: {
     controls: {
       // 'todo' - show a11y violations in the test UI only
@@ -290,6 +279,12 @@ const preview: Preview = {
     },
     docs: {
       container: CustomDocsContainer,
+      source: {
+        // All component stories render HTML, including the custom renders
+        // whose Lit template is sanitized down to plain HTML by the transform.
+        language: 'html',
+        transform: sanitizeLitSnippet,
+      },
       components: {
         Collapsible,
         Table,
@@ -302,36 +297,6 @@ const preview: Preview = {
       // 'error' - fail CI on a11y violations
       // 'off' - skip a11y checks entirely
       test: 'todo',
-    },
-    options: {
-      storySort: {
-        order: [
-          'Welcome',
-          'Playground',
-          'Designers Guide',
-          [
-            'Getting Started',
-            ['Starting a project', 'Kits', 'Install the Font'],
-            'Figma Plugins',
-            'Components',
-          ],
-          'Design Tokens',
-          [
-            'Getting Started',
-            ['Definition & Architecture', 'Web', ['CSS', 'Tailwind (v4)'], 'iOS', 'AI & LLMs'],
-            '*',
-            'CHANGELOG',
-          ],
-          'Icons',
-          ['Getting Started', '*'],
-          'Typography',
-          ['*'],
-          'AI & LLMs',
-          'Components',
-          ['Getting Started', '*', 'CHANGELOG'],
-          '*',
-        ],
-      },
     },
   },
   decorators: [
@@ -356,7 +321,6 @@ export const globalTypes = {
   product: {
     name: 'Product',
     description: 'Product selector',
-    defaultValue: 'infomaniak',
     toolbar: {
       icon: 'box',
       items: [
@@ -378,7 +342,6 @@ export const globalTypes = {
   theme: {
     name: 'Theme',
     description: 'Theme selector',
-    defaultValue: 'light',
     toolbar: {
       icon: 'eye',
       items: [

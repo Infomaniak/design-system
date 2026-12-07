@@ -1,7 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/web-components-vite';
-import { getStorybookHelpers } from '@wc-toolkit/storybook-helpers';
 import { html } from 'lit';
-import { storybookInteractiveControls } from '../../../../../apps/docs/src/helpers/storybook-interactive-controls.ts';
 import { htmlElementRef } from '../../helpers/.private/component/html-element-ref.ts';
 import { AttributeRegistry } from '../../helpers/custom-attribute/custom-attribute.ts';
 import documentation from './esds-heading.attr.md?raw';
@@ -12,8 +10,6 @@ const defineEsdsHeadingAttr = htmlElementRef((element: Element) => {
     registry: AttributeRegistry.of(element.ownerDocument!),
   });
 });
-
-const { args, argTypes } = getStorybookHelpers<EsdsHeadingAttr>('esds-heading');
 
 const meta = {
   title: 'Components/Heading',
@@ -26,8 +22,6 @@ const meta = {
       },
     },
   },
-  args,
-  argTypes,
 } satisfies Meta<EsdsHeadingAttr>;
 
 export default meta;
@@ -42,18 +36,23 @@ export const Default: StoryObj<
       emphasized: boolean;
     }
 > = {
-  ...storybookInteractiveControls({
+  args: {
     text: 'This is a heading example',
+    size: 'md',
+    emphasized: false,
+  },
+  argTypes: {
+    text: { table: { category: 'Demo inputs' } },
     size: {
-      value: 'md',
-      type: 'select',
+      control: 'select',
       options: HEADER_SIZES,
+      table: { category: 'attributes' },
     },
     emphasized: {
-      value: false,
-      type: 'boolean',
+      control: 'boolean',
+      table: { category: 'attributes' },
     },
-  }),
+  },
   render: (args) =>
     html`<h1
       ${defineEsdsHeadingAttr}
@@ -70,13 +69,16 @@ export const WithStrongContent: StoryObj<
       size: (typeof HEADER_SIZES)[number];
     }
 > = {
-  ...storybookInteractiveControls({
+  args: {
+    size: 'md',
+  },
+  argTypes: {
     size: {
-      value: 'md',
-      type: 'select',
+      control: 'select',
       options: HEADER_SIZES,
+      table: { category: 'attributes' },
     },
-  }),
+  },
   render: (args) =>
     html`<h1
       ${defineEsdsHeadingAttr}
@@ -93,13 +95,17 @@ export const AllSizes: StoryObj<
       emphasized: boolean;
     }
 > = {
-  ...storybookInteractiveControls({
+  args: {
     text: 'This is a heading example',
+    emphasized: false,
+  },
+  argTypes: {
+    text: { table: { category: 'Demo inputs' } },
     emphasized: {
-      value: false,
-      type: 'boolean',
+      control: 'boolean',
+      table: { category: 'attributes' },
     },
-  }),
+  },
   render: (args) => html`
     <h1
       ${defineEsdsHeadingAttr}

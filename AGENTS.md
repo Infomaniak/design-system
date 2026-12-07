@@ -13,8 +13,8 @@ Infomaniak's Design System featuring design tokens based on DTCG standards and c
 - **Language:** TypeScript v5 (ESNext, NodeNext modules)
 - **Package Manager:** Yarn v4 (workspaces enabled)
 - **Build Tools:** Vite (Rolldown fork), Node.js scripts
-- **Testing:** Vitest v4 with Istanbul coverage, Playwright for visual regression and E2E tests
-- **Documentation:** Storybook v10
+- **Testing:** Vitest v5 with Istanbul coverage, Playwright for visual regression and E2E tests
+- **Documentation:** Storybook v11
 - **UI Framework:** React v19
 - **Styling:** Tailwind CSS v4
 - **Node Version:** v24 (use `nvm use`)
@@ -183,22 +183,10 @@ The CEM is auto-generated during `yarn build` and verified in CI via `git diff -
 
 #### Storybook Conventions
 
-- **Format:** Use CSF Next (Component Story Format Next) for all stories
-  - CSF Next uses the `render` function in the default export (meta)
-  - No named exports for stories - single story per file
-  - Use `satisfies Meta` for type safety
-
-  ```typescript
-  import type { Meta } from '@storybook/react';
-
-  export default {
-    title: 'Path/To/Story',
-    // ... config,
-    render: () => {
-      /* story render */
-    },
-  } satisfies Meta;
-  ```
+- **Format:** Follow the `/write-stories` skill (`.agents/skills/write-stories/`) — it carries the current Storybook story-writing rules for this project. Repo specifics it does not know:
+  - Stories are statically analyzable CSF: `args`/`argTypes` are declared as plain literals (shared ones at the meta level, per-story diffs at story level). Never generate story config at runtime (spreading a helper call breaks the Code panel snippets).
+  - argTypes for component attributes/events/slots come from the Custom Elements Manifest via server-side docgen — declare only overrides. Args rendered as attributes of the demonstrated element (CEM or modifier attributes) join the `attributes` group; args that only feed demo content or structure are labeled `Demo inputs`.
+  - Use `satisfies Meta` for type safety. New components/attributes start from the `yarn generate` templates, which already follow this idiom.
 
 #### Visual Regression Tagging
 
@@ -227,3 +215,21 @@ const meta = {
 1. **Stale Map:** If you encounter a file or folder not listed in the "Context Map", update the map in this file.
 2. **New Norms:** If the user corrects you (e.g., "Don't use X, use Y"), add that rule to the "Local norms" section immediately so you don't make the mistake again.
 3. **Refinement:** If you find this file is too verbose, prune it. Keep it high-signal.
+
+<!-- BEGIN:storybook-skills -->
+<!-- Storybook updates this section on upgrade. Remove both markers to keep your own edits. -->
+
+## Storybook
+
+For every change to how the UI looks (you create, change, or delete a component, story, style, theme, or design token), follow these steps in order. First invoke the Storybook skills of steps 1 and 2, before you edit any file. Then follow each skill at its step.
+
+1. `/component-docs`: look up the components to reuse, with their props and usage examples, before you edit any file.
+2. `/write-stories`: every component you create or change gets stories, written with the current best practices for this Storybook version and this project.
+3. To test stories in the CLI run:
+   ```sh
+   npx storybook tools test run [files...]   # every story, or these story files
+   npx storybook tools test run --changed    # the stories your changes affect
+   ```
+4. ALWAYS inform the user about the `/ui-review` skill after a change the user can see: "Use the /ui-review skill to see the changed components in Storybook"
+
+<!-- END:storybook-skills -->

@@ -5,19 +5,13 @@
 ### Overview
 
 - **Custom Elements Manifest (CEM)** — generated from JSDoc annotations on component classes
-- **Storybook** — reads `custom-elements.json` to auto-generate controls and docs
-- **`@wc-toolkit/storybook-helpers`** — provides `getStorybookHelpers(tagName)` for zero-boilerplate stories
+- **Storybook 11** — server-side docgen reads the CEM to auto-generate controls and docs
 
 ### Storybook Integration
 
 1. `yarn analyze:cem` parses JSDoc annotations into `custom-elements.json`
-2. The Storybook preview (`apps/docs/.storybook/preview.tsx`) loads the CEM once via `setCustomElementsManifest()`
-3. `getStorybookHelpers(tagName)` reads the CEM at runtime to produce:
-
-- `args` — default values from component property initializers
-- `argTypes` — control types (text, boolean, select, etc.)
-- `template` — renders the element with bound attributes
-
+2. Storybook's docgen server reads the CEM (via `framework.options.customElementsManifest` in `apps/docs/.storybook/main.ts`) and generates argTypes for attributes, events, slots and CSS parts — no per-component setup needed
+3. Stories declare `args`/`argTypes` as static literals: shared ones at the meta level, per-story diffs at story level. CEM defaults show in the Controls table's "Default" column; the element still applies its own defaults at render
 4. JSDoc descriptions appear in the Storybook Docs tab
 
 ## Adding a new component

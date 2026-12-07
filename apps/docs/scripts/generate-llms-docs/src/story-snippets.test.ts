@@ -47,10 +47,10 @@ const LINK_STORY = [
   'const meta = { component: "esds-button" } satisfies Meta;',
   '',
   'export const Link = {',
-  '  ...storybookInteractiveControls({',
+  '  args: {',
   "    href: 'https://infomaniak.com',",
   "    content: 'Link content',",
-  '  }),',
+  '  },',
   '  render: (args) => html`<a',
   '    ${defineComponentAttr}',
   '    esds-button',
@@ -141,10 +141,10 @@ describe('parseStoriesFile', () => {
     expect(parsed.stories[1]?.args).toEqual({ orientation: 'vertical' });
   });
 
-  it('extracts interactive args and render template from a custom-render story', () => {
+  it('extracts args and render template from a custom-render story', () => {
     const parsed = parseStoriesFile(LINK_STORY);
     expect(parsed.meta.componentTag).toBe('esds-button');
-    expect(parsed.stories[0]?.interactiveArgs).toEqual({
+    expect(parsed.stories[0]?.args).toEqual({
       href: 'https://infomaniak.com',
       content: 'Link content',
     });
@@ -589,8 +589,8 @@ describe('real component stories', () => {
   it('renders the real badge stories with slot content as children', () => {
     const snippets = buildFor('esds-badge/esds-badge.component.stories.ts', BADGE_CONTEXT, {});
     expect(snippets.map((snippet) => snippet.code)).toEqual([
-      '<esds-badge>3</esds-badge>',
-      '<esds-badge></esds-badge>',
+      '<esds-badge data-esds-badge-type="primary">3</esds-badge>',
+      '<esds-badge data-esds-badge-type="primary"></esds-badge>',
     ]);
   });
 

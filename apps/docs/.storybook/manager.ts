@@ -1,5 +1,6 @@
 import { addons } from 'storybook/manager-api';
-import { create, getPreferredColorScheme } from 'storybook/theming';
+import { create } from 'storybook/theming';
+import { getPreferredColorScheme } from 'storybook/theming/emotion';
 import { FONT_BASE } from '../src/lib/font-stack.ts';
 
 addons.setConfig({

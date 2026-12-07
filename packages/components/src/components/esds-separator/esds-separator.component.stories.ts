@@ -1,12 +1,9 @@
 import { EsdsSeparatorComponent } from '@infomaniak-design-system/components';
 import type { Meta, StoryObj } from '@storybook/web-components-vite';
-import { getStorybookHelpers } from '@wc-toolkit/storybook-helpers';
 import { html } from 'lit';
 import documentation from './esds-separator.component.md?raw';
 
 EsdsSeparatorComponent.define();
-
-const { args, argTypes, template } = getStorybookHelpers<EsdsSeparatorComponent>('esds-separator');
 
 const meta = {
   title: 'Components/Separator',
@@ -19,8 +16,6 @@ const meta = {
       },
     },
   },
-  args,
-  argTypes,
   render: (args) => html`
     <div
       style="display: flex; align-items: center; min-height: 3rem; flex-direction: ${
@@ -28,7 +23,10 @@ const meta = {
       }"
     >
       <span>before</span>
-      ${template(args)}
+      <esds-separator
+        .orientation=${args.orientation}
+        ?decorative=${args.decorative}
+      ></esds-separator>
       <span>after</span>
     </div>
   `,
@@ -36,7 +34,7 @@ const meta = {
 
 export default meta;
 
-type Story = StoryObj<typeof args>;
+type Story = StoryObj<EsdsSeparatorComponent>;
 
 export const Default: Story = {};
 

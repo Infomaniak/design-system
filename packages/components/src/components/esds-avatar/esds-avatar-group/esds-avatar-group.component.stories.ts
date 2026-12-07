@@ -1,11 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/web-components-vite';
-import { getStorybookHelpers } from '@wc-toolkit/storybook-helpers';
 import { html } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
-import { storybookInteractiveControls } from '../../../../../../apps/docs/src/helpers/storybook-interactive-controls.ts';
 import {
+  AVATAR_SHAPES,
+  AVATAR_SIZES,
   AVATAR_STORY_IMAGE,
-  avatarStoryExtraControls,
   type AvatarStoryExtraControls,
 } from '../esds-avatar.component.stories.shared.ts';
 import { EsdsAvatarComponent } from '../esds-avatar.component.ts';
@@ -14,8 +13,6 @@ import { EsdsAvatarGroupComponent } from './esds-avatar-group.component.ts';
 
 EsdsAvatarGroupComponent.define();
 EsdsAvatarComponent.define();
-
-const { args, argTypes } = getStorybookHelpers<EsdsAvatarGroupComponent>('esds-avatar-group');
 
 const meta = {
   title: 'Components/Avatar/Avatar Group',
@@ -28,9 +25,24 @@ const meta = {
       },
     },
   },
-  args,
-  argTypes,
-} satisfies Meta<EsdsAvatarGroupComponent>;
+  args: {
+    shape: 'circle',
+    size: 'extra-large',
+    count: 4,
+  },
+  argTypes: {
+    shape: {
+      control: 'select',
+      options: AVATAR_SHAPES,
+    },
+    size: {
+      control: 'select',
+      options: AVATAR_SIZES,
+      table: { category: 'attributes' },
+    },
+    count: { control: 'number', table: { category: 'Demo inputs' } },
+  },
+} satisfies Meta<EsdsAvatarGroupComponent & AvatarStoryExtraControls & { count: number }>;
 
 export default meta;
 
@@ -52,13 +64,6 @@ const AVATAR_STORY_PEOPLE: readonly AvatarStoryPerson[] = [
 export const Default: StoryObj<
   EsdsAvatarGroupComponent & AvatarStoryExtraControls & { count: number }
 > = {
-  ...storybookInteractiveControls({
-    ...avatarStoryExtraControls,
-    count: {
-      value: 4,
-      type: 'number',
-    },
-  }),
   render: (args) =>
     html`<esds-avatar-group
       data-esds-avatar-size=${ifDefined(args.size)}

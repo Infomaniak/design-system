@@ -1,12 +1,7 @@
 import { EsdsIconComponent, EsdsKbdAttr } from '@infomaniak-design-system/components';
 import type { Meta, StoryObj } from '@storybook/web-components-vite';
-import { getStorybookHelpers } from '@wc-toolkit/storybook-helpers';
 import { html } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
-import {
-  storybookInteractiveControls,
-  type StoryPropertyConfigLike,
-} from '../../../../../apps/docs/src/helpers/storybook-interactive-controls.ts';
 import { htmlElementRef } from '../../helpers/.private/component/html-element-ref.ts';
 import { AttributeRegistry } from '../../helpers/custom-attribute/custom-attribute.ts';
 import documentation from './esds-button.attr.md?raw';
@@ -23,8 +18,6 @@ const defineEsdsButtonAttr = htmlElementRef((element: Element) => {
   });
 });
 
-const { args, argTypes } = getStorybookHelpers<EsdsButtonAttr>('esds-button');
-
 const meta = {
   title: 'Components/Button',
   component: 'esds-button',
@@ -36,8 +29,6 @@ const meta = {
       },
     },
   },
-  args,
-  argTypes,
 } satisfies Meta<EsdsButtonAttr>;
 
 export default meta;
@@ -46,17 +37,6 @@ interface ExtraControls {
   disabled: boolean;
   loading: boolean;
 }
-
-const extraControls: Record<string, StoryPropertyConfigLike> = {
-  disabled: {
-    value: false,
-    type: 'boolean',
-  },
-  loading: {
-    value: false,
-    type: 'boolean',
-  },
-};
 
 const BUTTON_TYPES = [
   'primary',
@@ -90,20 +70,26 @@ export const Button: StoryObj<
       size: (typeof BUTTON_SIZES)[number];
     }
 > = {
-  ...storybookInteractiveControls({
-    ...extraControls,
+  args: {
+    disabled: false,
+    loading: false,
     content: 'Text content',
+    buttonType: 'primary',
+    size: 'medium',
+  },
+  argTypes: {
+    content: { table: { category: 'Demo inputs' } },
     buttonType: {
-      value: 'primary',
-      type: 'select',
+      control: 'select',
       options: BUTTON_TYPES,
+      table: { category: 'attributes' },
     },
     size: {
-      value: 'medium',
-      type: 'select',
+      control: 'select',
       options: BUTTON_SIZES,
+      table: { category: 'attributes' },
     },
-  }),
+  },
   render: (args) =>
     html`<button
       ${defineEsdsButtonAttr}
@@ -128,11 +114,16 @@ export const Link: StoryObj<
       content: string;
     }
 > = {
-  ...storybookInteractiveControls({
-    ...extraControls,
+  args: {
+    disabled: false,
+    loading: false,
     content: 'Link content',
     href: 'https://infomaniak.com',
-  }),
+  },
+  argTypes: {
+    content: { table: { category: 'Demo inputs' } },
+    href: { table: { category: 'attributes' } },
+  },
   render: (args) =>
     html`<a
       ${defineEsdsButtonAttr}
@@ -154,10 +145,14 @@ export const TextOnly: StoryObj<
       content: string;
     }
 > = {
-  ...storybookInteractiveControls({
-    ...extraControls,
+  args: {
+    disabled: false,
+    loading: false,
     content: 'Text content',
-  }),
+  },
+  argTypes: {
+    content: { table: { category: 'Demo inputs' } },
+  },
   render: (args) =>
     html`<button
       ${defineEsdsButtonAttr}
@@ -171,7 +166,11 @@ export const TextOnly: StoryObj<
 };
 
 export const Types: StoryObj<EsdsButtonAttr & HTMLButtonElement & ExtraControls> = {
-  ...storybookInteractiveControls(extraControls),
+  args: {
+    disabled: false,
+    loading: false,
+  },
+  argTypes: {},
   render: (args) => html`
     ${BUTTON_GRID_STYLES}
     <div class="buttons-container">
@@ -207,7 +206,11 @@ export const Types: StoryObj<EsdsButtonAttr & HTMLButtonElement & ExtraControls>
 };
 
 export const Sizes: StoryObj<EsdsButtonAttr & HTMLButtonElement & ExtraControls> = {
-  ...storybookInteractiveControls(extraControls),
+  args: {
+    disabled: false,
+    loading: false,
+  },
+  argTypes: {},
   render: (args) => html`
     ${BUTTON_GRID_STYLES}
     <div class="buttons-container">

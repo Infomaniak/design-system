@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import type { ReactElement } from 'react';
-import { ensure, ThemeProvider, themes } from 'storybook/theming';
+import { ensure, ThemeProvider, themes } from 'storybook/theming/emotion';
 import { describe, expect, it } from 'vitest';
 import Collapsible from './Collapsible.tsx';
 

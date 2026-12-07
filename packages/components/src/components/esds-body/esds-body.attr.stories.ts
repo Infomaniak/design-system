@@ -1,7 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/web-components-vite';
-import { getStorybookHelpers } from '@wc-toolkit/storybook-helpers';
 import { html } from 'lit';
-import { storybookInteractiveControls } from '../../../../../apps/docs/src/helpers/storybook-interactive-controls.ts';
 import { htmlElementRef } from '../../helpers/.private/component/html-element-ref.ts';
 import { AttributeRegistry } from '../../helpers/custom-attribute/custom-attribute.ts';
 import documentation from './esds-body.attr.md?raw';
@@ -12,8 +10,6 @@ const defineEsdsBodyAttr = htmlElementRef((element: Element) => {
     registry: AttributeRegistry.of(element.ownerDocument!),
   });
 });
-
-const { args, argTypes } = getStorybookHelpers<EsdsBodyAttr>('esds-body');
 
 const meta = {
   title: 'Components/Body',
@@ -26,8 +22,6 @@ const meta = {
       },
     },
   },
-  args,
-  argTypes,
 } satisfies Meta<EsdsBodyAttr>;
 
 export default meta;
@@ -42,18 +36,23 @@ export const Default: StoryObj<
       emphasized: boolean;
     }
 > = {
-  ...storybookInteractiveControls({
+  args: {
     text: 'This is a body example',
+    size: 'md',
+    emphasized: false,
+  },
+  argTypes: {
+    text: { table: { category: 'Demo inputs' } },
     size: {
-      value: 'md',
-      type: 'select',
+      control: 'select',
       options: BODY_SIZES,
+      table: { category: 'attributes' },
     },
     emphasized: {
-      value: false,
-      type: 'boolean',
+      control: 'boolean',
+      table: { category: 'attributes' },
     },
-  }),
+  },
   render: (args) =>
     html`<p
       ${defineEsdsBodyAttr}
@@ -70,13 +69,16 @@ export const WithStrongContent: StoryObj<
       size: (typeof BODY_SIZES)[number];
     }
 > = {
-  ...storybookInteractiveControls({
+  args: {
+    size: 'md',
+  },
+  argTypes: {
     size: {
-      value: 'md',
-      type: 'select',
+      control: 'select',
       options: BODY_SIZES,
+      table: { category: 'attributes' },
     },
-  }),
+  },
   render: (args) =>
     html`<p
       ${defineEsdsBodyAttr}
@@ -93,13 +95,17 @@ export const AllSizes: StoryObj<
       emphasized: boolean;
     }
 > = {
-  ...storybookInteractiveControls({
+  args: {
     text: 'This is a body example',
+    emphasized: false,
+  },
+  argTypes: {
+    text: { table: { category: 'Demo inputs' } },
     emphasized: {
-      value: false,
-      type: 'boolean',
+      control: 'boolean',
+      table: { category: 'attributes' },
     },
-  }),
+  },
   render: (args) => html`
     ${BODY_SIZES.map((size) => {
       return html`<p
