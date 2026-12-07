@@ -183,22 +183,10 @@ The CEM is auto-generated during `yarn build` and verified in CI via `git diff -
 
 #### Storybook Conventions
 
-- **Format:** Use CSF Next (Component Story Format Next) for all stories
-  - CSF Next uses the `render` function in the default export (meta)
-  - No named exports for stories - single story per file
-  - Use `satisfies Meta` for type safety
-
-  ```typescript
-  import type { Meta } from '@storybook/react';
-
-  export default {
-    title: 'Path/To/Story',
-    // ... config,
-    render: () => {
-      /* story render */
-    },
-  } satisfies Meta;
-  ```
+- **Format:** Follow the `/write-stories` skill (`.agents/skills/write-stories/`) — it carries the current Storybook story-writing rules for this project. Repo specifics it does not know:
+  - Stories are statically analyzable CSF: `args`/`argTypes` are declared as plain literals (shared ones at the meta level, per-story diffs at story level). Never generate story config at runtime (spreading a helper call breaks the Code panel snippets).
+  - argTypes for component attributes/events/slots come from the Custom Elements Manifest via server-side docgen — declare only overrides and story-only interactive controls (grouped under the `Interactive Controls` table category).
+  - Use `satisfies Meta` for type safety. New components/attributes start from the `yarn generate` templates, which already follow this idiom.
 
 #### Visual Regression Tagging
 
