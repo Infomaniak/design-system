@@ -36,7 +36,7 @@ export const Default: Story = {
     href: 'https://infomaniak.com',
   },
   argTypes: {
-    href: { table: { category: 'Interactive Controls' } },
+    href: { table: { category: 'attributes' } },
   },
   render: (args) =>
     html`<a
@@ -54,9 +54,9 @@ export const External: Story = {
     rel: 'noopener noreferrer nofollow',
   },
   argTypes: {
-    href: { table: { category: 'Interactive Controls' } },
-    target: { table: { category: 'Interactive Controls' } },
-    rel: { table: { category: 'Interactive Controls' } },
+    href: { table: { category: 'attributes' } },
+    target: { table: { category: 'attributes' } },
+    rel: { table: { category: 'attributes' } },
   },
   render: (args) => html`
     <a
@@ -76,8 +76,8 @@ export const Download: Story = {
     download: 'my-file.pdf',
   },
   argTypes: {
-    href: { table: { category: 'Interactive Controls' } },
-    download: { table: { category: 'Interactive Controls' } },
+    href: { table: { category: 'attributes' } },
+    download: { table: { category: 'attributes' } },
   },
   render: (args) => html`
     <a
@@ -113,7 +113,7 @@ export const Underline: Story = {
     href: 'https://infomaniak.com',
   },
   argTypes: {
-    href: { table: { category: 'Interactive Controls' } },
+    href: { table: { category: 'attributes' } },
   },
   parameters: {
     docs: {

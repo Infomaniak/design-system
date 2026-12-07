@@ -42,15 +42,15 @@ export const Default: StoryObj<
     emphasized: false,
   },
   argTypes: {
-    text: { table: { category: 'Interactive Controls' } },
+    text: { table: { category: 'Demo inputs' } },
     size: {
       control: 'select',
       options: HEADER_SIZES,
-      table: { category: 'Interactive Controls' },
+      table: { category: 'attributes' },
     },
     emphasized: {
       control: 'boolean',
-      table: { category: 'Interactive Controls' },
+      table: { category: 'attributes' },
     },
   },
   render: (args) =>
@@ -76,7 +76,7 @@ export const WithStrongContent: StoryObj<
     size: {
       control: 'select',
       options: HEADER_SIZES,
-      table: { category: 'Interactive Controls' },
+      table: { category: 'attributes' },
     },
   },
   render: (args) =>
@@ -100,10 +100,10 @@ export const AllSizes: StoryObj<
     emphasized: false,
   },
   argTypes: {
-    text: { table: { category: 'Interactive Controls' } },
+    text: { table: { category: 'Demo inputs' } },
     emphasized: {
       control: 'boolean',
-      table: { category: 'Interactive Controls' },
+      table: { category: 'attributes' },
     },
   },
   render: (args) => html`

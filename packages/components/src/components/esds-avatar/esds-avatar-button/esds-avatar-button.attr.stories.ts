@@ -51,17 +51,16 @@ const meta = {
     shape: {
       control: 'select',
       options: AVATAR_SHAPES,
-      table: { category: 'Interactive Controls' },
+      table: { category: 'attributes' },
     },
     size: {
       control: 'select',
       options: AVATAR_SIZES,
-      table: { category: 'Interactive Controls' },
+      table: { category: 'attributes' },
     },
-    disabled: { control: 'boolean', table: { category: 'Interactive Controls' } },
-    image: { table: { category: 'Interactive Controls' } },
-    icon: { table: { category: 'Interactive Controls' } },
-    initials: { table: { category: 'Interactive Controls' } },
+    image: { table: { category: 'attributes' } },
+    icon: { table: { category: 'attributes' } },
+    initials: { table: { category: 'attributes' } },
   },
 } satisfies Meta<EsdsAvatarButtonAttr & AvatarButtonExtraControls>;
 

@@ -31,12 +31,11 @@ const meta = {
     shape: {
       control: 'select',
       options: AVATAR_SHAPES,
-      table: { category: 'Interactive Controls' },
     },
     size: {
       control: 'select',
       options: AVATAR_SIZES,
-      table: { category: 'Interactive Controls' },
+      table: { category: 'attributes' },
     },
   },
 } satisfies Meta<EsdsAvatarComponent & AvatarStoryExtraControls>;

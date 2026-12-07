@@ -78,18 +78,16 @@ export const Button: StoryObj<
     size: 'medium',
   },
   argTypes: {
-    disabled: { control: 'boolean', table: { category: 'Interactive Controls' } },
-    loading: { control: 'boolean', table: { category: 'Interactive Controls' } },
-    content: { table: { category: 'Interactive Controls' } },
+    content: { table: { category: 'Demo inputs' } },
     buttonType: {
       control: 'select',
       options: BUTTON_TYPES,
-      table: { category: 'Interactive Controls' },
+      table: { category: 'attributes' },
     },
     size: {
       control: 'select',
       options: BUTTON_SIZES,
-      table: { category: 'Interactive Controls' },
+      table: { category: 'attributes' },
     },
   },
   render: (args) =>
@@ -122,10 +120,8 @@ export const Link: StoryObj<
     href: 'https://infomaniak.com',
   },
   argTypes: {
-    disabled: { control: 'boolean', table: { category: 'Interactive Controls' } },
-    loading: { control: 'boolean', table: { category: 'Interactive Controls' } },
-    content: { table: { category: 'Interactive Controls' } },
-    href: { table: { category: 'Interactive Controls' } },
+    content: { table: { category: 'Demo inputs' } },
+    href: { table: { category: 'attributes' } },
   },
   render: (args) =>
     html`<a
@@ -154,9 +150,7 @@ export const TextOnly: StoryObj<
     content: 'Text content',
   },
   argTypes: {
-    disabled: { control: 'boolean', table: { category: 'Interactive Controls' } },
-    loading: { control: 'boolean', table: { category: 'Interactive Controls' } },
-    content: { table: { category: 'Interactive Controls' } },
+    content: { table: { category: 'Demo inputs' } },
   },
   render: (args) =>
     html`<button
@@ -174,10 +168,7 @@ export const Types: StoryObj<EsdsButtonAttr & HTMLButtonElement & ExtraControls>
     disabled: false,
     loading: false,
   },
-  argTypes: {
-    disabled: { control: 'boolean', table: { category: 'Interactive Controls' } },
-    loading: { control: 'boolean', table: { category: 'Interactive Controls' } },
-  },
+  argTypes: {},
   render: (args) => html`
     ${BUTTON_GRID_STYLES}
     <div class="buttons-container">
@@ -215,10 +206,7 @@ export const Sizes: StoryObj<EsdsButtonAttr & HTMLButtonElement & ExtraControls>
     disabled: false,
     loading: false,
   },
-  argTypes: {
-    disabled: { control: 'boolean', table: { category: 'Interactive Controls' } },
-    loading: { control: 'boolean', table: { category: 'Interactive Controls' } },
-  },
+  argTypes: {},
   render: (args) => html`
     ${BUTTON_GRID_STYLES}
     <div class="buttons-container">

@@ -42,11 +42,11 @@ export const Default: Story = {
     size: 'medium',
   },
   argTypes: {
-    text: { table: { category: 'Interactive Controls' } },
+    text: { table: { category: 'Demo inputs' } },
     size: {
       control: 'select',
       options: KBD_SIZES,
-      table: { category: 'Interactive Controls' },
+      table: { category: 'attributes' },
     },
   },
   render: (args) =>

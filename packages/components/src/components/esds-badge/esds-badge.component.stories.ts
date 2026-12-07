@@ -30,7 +30,7 @@ const meta = {
     badgeType: {
       control: 'select',
       options: BADGE_TYPES,
-      table: { category: 'Interactive Controls' },
+      table: { category: 'attributes' },
     },
   },
 } satisfies Meta<EsdsBadgeComponent & ExtraControls>;

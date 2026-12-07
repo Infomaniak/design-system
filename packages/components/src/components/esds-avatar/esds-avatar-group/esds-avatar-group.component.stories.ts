@@ -34,14 +34,13 @@ const meta = {
     shape: {
       control: 'select',
       options: AVATAR_SHAPES,
-      table: { category: 'Interactive Controls' },
     },
     size: {
       control: 'select',
       options: AVATAR_SIZES,
-      table: { category: 'Interactive Controls' },
+      table: { category: 'attributes' },
     },
-    count: { control: 'number', table: { category: 'Interactive Controls' } },
+    count: { control: 'number', table: { category: 'Demo inputs' } },
   },
 } satisfies Meta<EsdsAvatarGroupComponent & AvatarStoryExtraControls & { count: number }>;
 
