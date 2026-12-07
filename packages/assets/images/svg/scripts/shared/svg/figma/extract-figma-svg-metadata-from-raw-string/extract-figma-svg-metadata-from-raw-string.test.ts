@@ -84,7 +84,9 @@ describe('extract-figma-svg-metadata-from-raw-string', () => {
   });
 
   test('drops any text preceding or between the tokens', () => {
-    expect(extractFigmaSvgMetadataFromRawString('Lost before #tag between @cat Kept after')).toEqual({
+    expect(
+      extractFigmaSvgMetadataFromRawString('Lost before #tag between @cat Kept after'),
+    ).toEqual({
       description: 'Kept after',
       tags: ['tag'],
       categories: ['cat'],
