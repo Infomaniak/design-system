@@ -1,3 +1,5 @@
+import { GITHUB_API_PULL_REQUEST_FILES_LIMIT } from '../../../helpers/github/constants/github-api.constants.ts';
+
 const STORYBOOK_RELEVANT_PREFIXES: readonly string[] = [
   'apps/docs/',
   'packages/',
@@ -19,6 +21,9 @@ const STORYBOOK_RELEVANT_FILES: ReadonlySet<string> = new Set<string>([
 export const STORYBOOK_PR_COMMENT_MARKER: string = '<!-- storybook-build-status -->';
 
 export const STORYBOOK_PREVIEW_LABEL: string = 'preview';
+
+/** How many relevant file paths the PR comment previews (the rest is counted, not listed). */
+export const RELEVANT_FILES_PREVIEW_SIZE: number = 5;
 
 export type StorybookPrBuildReason =
   'draft-pr' | 'no-relevant-change' | 'preview-label' | 'relevant-change';
@@ -48,8 +53,13 @@ export interface CreateStorybookPrCommentMessageInput {
   readonly outcome: StorybookPrBuildOutcome;
   readonly reason: StorybookPrBuildReason;
   readonly changedFilesCount: number;
-  readonly relevantFiles: readonly string[];
+  /** Total number of relevant files, used for the "_...and N more_" line. */
+  readonly relevantFilesCount: number;
+  /** First relevant file paths, bounded to `RELEVANT_FILES_PREVIEW_SIZE`. */
+  readonly relevantFilesPreview: readonly string[];
   readonly runUrl: string;
+  /** True when the GitHub API truncated the changed files list (see `GITHUB_API_PULL_REQUEST_FILES_LIMIT`). */
+  readonly relevantFilesTruncated?: boolean;
   readonly artifactName?: string;
   readonly artifactRetentionDays?: number;
   readonly deploymentUrl?: string;
@@ -119,6 +129,23 @@ export function evaluateStorybookPrBuild({
   };
 }
 
+export function isPullRequestFilesListTruncated(filesCount: number): boolean {
+  return filesCount >= GITHUB_API_PULL_REQUEST_FILES_LIMIT;
+}
+
+export function resolveStorybookPrTruncatedDecision(
+  decision: StorybookPrBuildDecision,
+  truncated: boolean,
+): StorybookPrBuildDecision {
+  if (!truncated || decision.reason !== 'no-relevant-change') {
+    return decision;
+  }
+
+  // The file list is unreliable beyond the GitHub API limit: fail open toward
+  // building rather than silently skipping a needed build.
+  return { ...decision, reason: 'relevant-change', shouldBuild: true };
+}
+
 export function resolveStorybookPrBuildOutcome({
   shouldBuild,
   buildStepOutcome,
@@ -155,19 +182,38 @@ function getReasonLabel(reason: StorybookPrBuildReason): string {
   return 'relevant files changed';
 }
 
-function renderRelevantFiles(relevantFiles: readonly string[]): string {
-  if (relevantFiles.length === 0) {
+function renderRelevantFiles({
+  count,
+  preview,
+  truncated,
+}: {
+  readonly count: number;
+  readonly preview: readonly string[];
+  readonly truncated: boolean;
+}): string {
+  const previewLines: readonly string[] = preview
+    .slice(0, RELEVANT_FILES_PREVIEW_SIZE)
+    .map((filePath: string): string => {
+      return `- \`${filePath}\``;
+    });
+
+  if (previewLines.length === 0) {
     return '_none_';
   }
 
-  const preview: readonly string[] = relevantFiles.slice(0, 5);
-  const previewLines: string = preview.map((filePath: string) => `- \`${filePath}\``).join('\n');
+  const lines: string[] = [...previewLines];
 
-  if (relevantFiles.length <= preview.length) {
-    return previewLines;
+  if (count > previewLines.length) {
+    lines.push(`- _...and ${String(count - previewLines.length)} more_`);
   }
 
-  return `${previewLines}\n- _...and ${relevantFiles.length - preview.length} more_`;
+  const rendered: string = lines.join('\n');
+
+  if (truncated) {
+    return `_⚠️ File list truncated at ${String(GITHUB_API_PULL_REQUEST_FILES_LIMIT)} entries by the GitHub API: relevance detection may be incomplete._\n${rendered}`;
+  }
+
+  return rendered;
 }
 
 export function createStorybookPrCommentMessage({
@@ -177,11 +223,17 @@ export function createStorybookPrCommentMessage({
   deploymentUrl,
   outcome,
   reason,
-  relevantFiles,
+  relevantFilesCount,
+  relevantFilesPreview,
+  relevantFilesTruncated,
   runUrl,
 }: CreateStorybookPrCommentMessageInput): string {
   const reasonLabel: string = getReasonLabel(reason);
-  const relevantFilesMarkdown: string = renderRelevantFiles(relevantFiles);
+  const relevantFilesMarkdown: string = renderRelevantFiles({
+    count: relevantFilesCount,
+    preview: relevantFilesPreview,
+    truncated: relevantFilesTruncated ?? false,
+  });
   const deploymentLine: string =
     deploymentUrl === undefined || deploymentUrl === ''
       ? '- **Deployment**: not available'

@@ -3,8 +3,10 @@ import {
   createStorybookPrCommentMessage,
   evaluateStorybookPrBuild,
   hasStorybookPreviewLabel,
+  isPullRequestFilesListTruncated,
   isStorybookRelevantPath,
   resolveStorybookPrBuildOutcome,
+  resolveStorybookPrTruncatedDecision,
 } from './storybook-pr.ts';
 
 describe('isStorybookRelevantPath', () => {
@@ -175,7 +177,8 @@ describe('createStorybookPrCommentMessage', () => {
       deploymentUrl: 'https://infomaniak.github.io/design-system/storybook/mr/42/',
       outcome: 'success',
       reason: 'relevant-change',
-      relevantFiles: ['apps/docs/src/main.tsx'],
+      relevantFilesCount: 1,
+      relevantFilesPreview: ['apps/docs/src/main.tsx'],
       runUrl: 'https://github.com/owner/repo/actions/runs/1234',
     });
 
@@ -192,7 +195,8 @@ describe('createStorybookPrCommentMessage', () => {
       deploymentUrl: 'https://infomaniak.github.io/design-system/storybook/mr/42/',
       outcome: 'success',
       reason: 'relevant-change',
-      relevantFiles: ['apps/docs/src/main.tsx'],
+      relevantFilesCount: 1,
+      relevantFilesPreview: ['apps/docs/src/main.tsx'],
       runUrl: 'https://github.com/owner/repo/actions/runs/1234',
     });
 
@@ -205,7 +209,8 @@ describe('createStorybookPrCommentMessage', () => {
       changedFilesCount: 3,
       outcome: 'skipped',
       reason: 'draft-pr',
-      relevantFiles: ['apps/docs/src/main.tsx'],
+      relevantFilesCount: 1,
+      relevantFilesPreview: ['apps/docs/src/main.tsx'],
       runUrl: 'https://github.com/owner/repo/actions/runs/1234',
     });
 
@@ -219,7 +224,8 @@ describe('createStorybookPrCommentMessage', () => {
       deploymentUrl: 'https://infomaniak.github.io/design-system/storybook/mr/42/',
       outcome: 'success',
       reason: 'preview-label',
-      relevantFiles: [],
+      relevantFilesCount: 0,
+      relevantFilesPreview: [],
       runUrl: 'https://github.com/owner/repo/actions/runs/1234',
     });
 
@@ -232,11 +238,140 @@ describe('createStorybookPrCommentMessage', () => {
       changedFilesCount: 5,
       outcome: 'failure',
       reason: 'relevant-change',
-      relevantFiles: ['apps/docs/src/main.tsx'],
+      relevantFilesCount: 1,
+      relevantFilesPreview: ['apps/docs/src/main.tsx'],
       runUrl: 'https://github.com/owner/repo/actions/runs/1234',
     });
 
     expect(message).toContain('❌ Storybook build failed');
     expect(message).toContain('check the workflow logs');
+  });
+});
+
+describe('isPullRequestFilesListTruncated', () => {
+  it('is false below the GitHub API pull request files limit', () => {
+    expect(isPullRequestFilesListTruncated(2999)).toBe(false);
+  });
+
+  it('is true at the GitHub API pull request files limit', () => {
+    expect(isPullRequestFilesListTruncated(3000)).toBe(true);
+  });
+
+  it('is true beyond the GitHub API pull request files limit', () => {
+    expect(isPullRequestFilesListTruncated(3001)).toBe(true);
+  });
+});
+
+describe('resolveStorybookPrTruncatedDecision', () => {
+  const noRelevantChange = {
+    changedFilesCount: 4000,
+    relevantFiles: [],
+    reason: 'no-relevant-change',
+    shouldBuild: false,
+  } as const;
+
+  it('returns the decision unchanged when the file list is complete', () => {
+    expect(resolveStorybookPrTruncatedDecision(noRelevantChange, false)).toEqual(noRelevantChange);
+  });
+
+  it('builds when the file list is truncated and no relevant change was detected (fail-open)', () => {
+    expect(resolveStorybookPrTruncatedDecision(noRelevantChange, true)).toEqual({
+      ...noRelevantChange,
+      reason: 'relevant-change',
+      shouldBuild: true,
+    });
+  });
+
+  it('keeps the draft policy even when the file list is truncated', () => {
+    const draftPr = {
+      changedFilesCount: 4000,
+      relevantFiles: ['apps/docs/src/main.tsx'],
+      reason: 'draft-pr',
+      shouldBuild: false,
+    } as const;
+
+    expect(resolveStorybookPrTruncatedDecision(draftPr, true)).toEqual(draftPr);
+  });
+
+  it('keeps an already relevant decision when the file list is truncated', () => {
+    const relevantChange = {
+      changedFilesCount: 4000,
+      relevantFiles: ['apps/docs/src/main.tsx'],
+      reason: 'relevant-change',
+      shouldBuild: true,
+    } as const;
+
+    expect(resolveStorybookPrTruncatedDecision(relevantChange, true)).toEqual(relevantChange);
+  });
+});
+
+describe('createStorybookPrCommentMessage (bounded relevant files)', () => {
+  it('renders the relevant files preview and the remaining count', () => {
+    const message = createStorybookPrCommentMessage({
+      changedFilesCount: 1845,
+      outcome: 'skipped',
+      reason: 'draft-pr',
+      relevantFilesCount: 7,
+      relevantFilesPreview: ['apps/docs/src/main.tsx', 'packages/components/src/index.ts'],
+      runUrl: 'https://github.com/owner/repo/actions/runs/1234',
+    });
+
+    expect(message).toContain('`apps/docs/src/main.tsx`');
+    expect(message).toContain('`packages/components/src/index.ts`');
+    expect(message).toContain('_...and 5 more_');
+  });
+
+  it('does not add a remaining count when every relevant file is previewed', () => {
+    const message = createStorybookPrCommentMessage({
+      changedFilesCount: 1,
+      outcome: 'skipped',
+      reason: 'draft-pr',
+      relevantFilesCount: 1,
+      relevantFilesPreview: ['apps/docs/src/main.tsx'],
+      runUrl: 'https://github.com/owner/repo/actions/runs/1234',
+    });
+
+    expect(message).toContain('`apps/docs/src/main.tsx`');
+    expect(message).not.toContain('_...and');
+  });
+
+  it('renders none when no relevant file changed', () => {
+    const message = createStorybookPrCommentMessage({
+      changedFilesCount: 12,
+      outcome: 'skipped',
+      reason: 'draft-pr',
+      relevantFilesCount: 0,
+      relevantFilesPreview: [],
+      runUrl: 'https://github.com/owner/repo/actions/runs/1234',
+    });
+
+    expect(message).toContain('_none_');
+  });
+
+  it('warns when the file list was truncated by the GitHub API limit', () => {
+    const message = createStorybookPrCommentMessage({
+      changedFilesCount: 3200,
+      outcome: 'skipped',
+      reason: 'relevant-change',
+      relevantFilesCount: 42,
+      relevantFilesPreview: ['apps/docs/src/main.tsx'],
+      relevantFilesTruncated: true,
+      runUrl: 'https://github.com/owner/repo/actions/runs/1234',
+    });
+
+    expect(message).toContain('truncated');
+  });
+
+  it('does not warn when the file list is complete', () => {
+    const message = createStorybookPrCommentMessage({
+      changedFilesCount: 12,
+      outcome: 'skipped',
+      reason: 'draft-pr',
+      relevantFilesCount: 2,
+      relevantFilesPreview: ['apps/docs/src/main.tsx'],
+      runUrl: 'https://github.com/owner/repo/actions/runs/1234',
+    });
+
+    expect(message).not.toContain('truncated');
   });
 });
