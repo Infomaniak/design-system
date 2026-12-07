@@ -1,8 +1,18 @@
 const METADATA_FILE_EXTENSION = '.metadata.json';
 
-const METADATA_DESCRIPTIONS = import.meta.glob<string | undefined>(
+interface MetadataModule {
+  readonly description?: string;
+}
+
+/*
+  NOTE:
+    The modules are loaded through their "default" export because Vite only generates JSON
+    named exports for the keys present in each file: importing a "description" named export
+    directly would throw a SyntaxError for every file without that key.
+*/
+const METADATA_MODULES = import.meta.glob<MetadataModule>(
   '../../../../packages/assets/images/svg/assets/svg/*/figma/*.metadata.json',
-  { eager: true, import: 'description' },
+  { eager: true, import: 'default' },
 );
 
 function iconNameFromMetadataPath(path: string): string {
@@ -11,11 +21,13 @@ function iconNameFromMetadataPath(path: string): string {
 }
 
 export function iconDescriptionsFromMetadataModules(
-  metadataModules: Readonly<Record<string, string | undefined>>,
+  metadataModules: Readonly<Record<string, MetadataModule>>,
 ): Readonly<Record<string, string>> {
   const descriptions: Record<string, string> = {};
 
-  for (const [path, description] of Object.entries(metadataModules)) {
+  for (const [path, metadata] of Object.entries(metadataModules)) {
+    const description: string | undefined = metadata.description;
+
     if (description === undefined || description === '') {
       continue;
     }
@@ -27,4 +39,4 @@ export function iconDescriptionsFromMetadataModules(
 }
 
 export const ICON_DESCRIPTIONS: Readonly<Record<string, string>> =
-  iconDescriptionsFromMetadataModules(METADATA_DESCRIPTIONS);
+  iconDescriptionsFromMetadataModules(METADATA_MODULES);

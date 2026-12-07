@@ -5,7 +5,7 @@ describe('iconDescriptionsFromMetadataModules', () => {
   it('extracts icon names and keeps non-empty descriptions', () => {
     expect(
       iconDescriptionsFromMetadataModules({
-        'x/monotone/figma/house.metadata.json': 'An icon representing a house',
+        'x/monotone/figma/house.metadata.json': { description: 'An icon representing a house' },
       }),
     ).toEqual({ house: 'An icon representing a house' });
   });
@@ -13,8 +13,8 @@ describe('iconDescriptionsFromMetadataModules', () => {
   it('excludes missing or empty descriptions', () => {
     expect(
       iconDescriptionsFromMetadataModules({
-        'x/monotone/figma/home.metadata.json': undefined,
-        'x/monotone/figma/dots.metadata.json': '',
+        'x/monotone/figma/home.metadata.json': {},
+        'x/monotone/figma/dots.metadata.json': { description: '' },
       }),
     ).toEqual({});
   });
