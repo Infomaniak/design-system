@@ -23,13 +23,10 @@ export function extractFigmaSvgMetadataFromRawString(input: string): FigmaSvgMet
   const categories: string[] = [];
   const aliases: string[] = [];
 
-  TOKENS_REGEXP.lastIndex = 0;
-  let match: RegExpExecArray | null;
-
-  while ((match = TOKENS_REGEXP.exec(input)) !== null) {
+  for (const match of input.matchAll(TOKENS_REGEXP)) {
     const [all, symbol, value] = match;
 
-    descriptionIndex = Math.max(descriptionIndex, match.index + all.length);
+    descriptionIndex = (match.index ?? 0) + all.length;
 
     if (symbol === TAG_SYMBOL) {
       tags.push(value);
