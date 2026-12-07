@@ -17,6 +17,7 @@ import type { GithubPullRequestLabel } from '../../helpers/github/api/types.ts';
 import {
   GITHUB_API_MAX_PAGES,
   GITHUB_API_PAGE_SIZE,
+  GITHUB_API_PULL_REQUEST_FILES_LIMIT,
 } from '../../helpers/github/constants/github-api.constants.ts';
 import { DEFAULT_LOG_LEVEL } from '../../helpers/log/log-level/defaults/default-log-level.ts';
 import { Logger } from '../../helpers/log/logger.ts';
@@ -24,8 +25,12 @@ import {
   createStorybookPrCommentMessage,
   evaluateStorybookPrBuild,
   hasStorybookPreviewLabel,
+  isPullRequestFilesListTruncated,
+  RELEVANT_FILES_PREVIEW_SIZE,
   resolveStorybookPrBuildOutcome,
+  resolveStorybookPrTruncatedDecision,
   STORYBOOK_PR_COMMENT_MARKER,
+  type StorybookPrBuildDecision,
   type StorybookPrBuildReason,
 } from './src/storybook-pr.ts';
 
@@ -71,7 +76,7 @@ async function listPullRequestChangedFiles({
   repo: string;
   pullRequestNumber: number;
   token: string;
-}): Promise<readonly string[]> {
+}): Promise<{ readonly files: readonly string[]; readonly truncated: boolean }> {
   const files: string[] = [];
 
   for (let page: number = 1; page <= GITHUB_API_MAX_PAGES; page++) {
@@ -100,7 +105,10 @@ async function listPullRequestChangedFiles({
     }
   }
 
-  return files;
+  return {
+    files,
+    truncated: isPullRequestFilesListTruncated(files.length),
+  };
 }
 
 async function runPrepareMode(): Promise<void> {
@@ -108,7 +116,9 @@ async function runPrepareMode(): Promise<void> {
     await writeGithubOutput({ logger, name: 'should_build', value: 'true' });
     await writeGithubOutput({ logger, name: 'decision_reason', value: 'relevant-change' });
     await writeGithubOutput({ logger, name: 'changed_files_count', value: '0' });
-    await writeGithubOutput({ logger, name: 'relevant_files_json', value: '[]' });
+    await writeGithubOutput({ logger, name: 'relevant_files_count', value: '0' });
+    await writeGithubOutput({ logger, name: 'relevant_files_preview_json', value: '[]' });
+    await writeGithubOutput({ logger, name: 'relevant_files_truncated', value: 'false' });
     await writeGithubOutput({ logger, name: 'artifact_name', value: 'storybook-pr' });
     return;
   }
@@ -122,22 +132,31 @@ async function runPrepareMode(): Promise<void> {
 
   const { owner, repo } = parseRepository(getEnvVariable('GITHUB_REPOSITORY'));
   const pullRequestNumber: number = payload.pull_request.number;
-  const changedFiles: readonly string[] = await listPullRequestChangedFiles({
+  const { files: changedFiles, truncated } = await listPullRequestChangedFiles({
     owner,
     repo,
     pullRequestNumber,
     token,
   });
 
-  const decision = evaluateStorybookPrBuild({
-    changedFiles,
-    hasPreviewLabel: hasStorybookPreviewLabel(
-      payload.pull_request.labels?.map((label: GithubPullRequestLabel): string => {
-        return label.name;
-      }),
-    ),
-    isDraft: payload.pull_request.draft,
-  });
+  if (truncated) {
+    logger.warn(
+      `The pull request file list hit the GitHub API limit of ${String(GITHUB_API_PULL_REQUEST_FILES_LIMIT)} entries: relevance detection may be incomplete. Failing open toward building Storybook.`,
+    );
+  }
+
+  const decision: StorybookPrBuildDecision = resolveStorybookPrTruncatedDecision(
+    evaluateStorybookPrBuild({
+      changedFiles,
+      hasPreviewLabel: hasStorybookPreviewLabel(
+        payload.pull_request.labels?.map((label: GithubPullRequestLabel): string => {
+          return label.name;
+        }),
+      ),
+      isDraft: payload.pull_request.draft,
+    }),
+    truncated,
+  );
 
   await writeGithubOutput({
     logger,
@@ -153,8 +172,18 @@ async function runPrepareMode(): Promise<void> {
   });
   await writeGithubOutput({
     logger,
-    name: 'relevant_files_json',
-    value: JSON.stringify(decision.relevantFiles),
+    name: 'relevant_files_count',
+    value: String(decision.relevantFiles.length),
+  });
+  await writeGithubOutput({
+    logger,
+    name: 'relevant_files_preview_json',
+    value: JSON.stringify(decision.relevantFiles.slice(0, RELEVANT_FILES_PREVIEW_SIZE)),
+  });
+  await writeGithubOutput({
+    logger,
+    name: 'relevant_files_truncated',
+    value: String(truncated),
   });
   await writeGithubOutput({
     logger,
@@ -183,9 +212,14 @@ async function runCommentMode(): Promise<void> {
   const deployStepOutcome: string | undefined = process.env['STORYBOOK_DEPLOY_OUTCOME'];
   const reason: StorybookPrBuildReason = parseReason(process.env['STORYBOOK_DECISION_REASON']);
   const changedFilesCount: number = getIntegerEnvVariable('STORYBOOK_CHANGED_FILES_COUNT', 0);
-  const relevantFiles: readonly string[] = getStringArrayEnvVariable(
-    'STORYBOOK_RELEVANT_FILES_JSON',
+  const relevantFilesPreview: readonly string[] = getStringArrayEnvVariable(
+    'STORYBOOK_RELEVANT_FILES_PREVIEW_JSON',
     [],
+  );
+  const relevantFilesCount: number = getIntegerEnvVariable('STORYBOOK_RELEVANT_FILES_COUNT', 0);
+  const relevantFilesTruncated: boolean = getBooleanEnvVariable(
+    'STORYBOOK_RELEVANT_FILES_TRUNCATED',
+    false,
   );
   const artifactNameFromEnv: string | undefined = process.env['STORYBOOK_ARTIFACT_NAME'];
   const artifactName: string | undefined =
@@ -211,7 +245,9 @@ async function runCommentMode(): Promise<void> {
     deploymentUrl,
     outcome,
     reason,
-    relevantFiles,
+    relevantFilesCount,
+    relevantFilesPreview,
+    relevantFilesTruncated,
     runUrl: buildRunUrl({
       serverUrl: process.env['GITHUB_SERVER_URL'] ?? 'https://github.com',
       repository: getEnvVariable('GITHUB_REPOSITORY'),
