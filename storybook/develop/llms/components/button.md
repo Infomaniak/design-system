@@ -15,7 +15,12 @@ EsdsButtonAttr.define();
 ```
 
 ```html
-<button esds-button>Button</button>
+<button
+  esds-button
+  type="button"
+>
+  Button
+</button>
 ```
 
 ```html
@@ -27,9 +32,40 @@ EsdsButtonAttr.define();
 </a>
 ```
 
+> [!WARNING]
+> A `<button>` without an explicit `type` attribute defaults to `type="submit"`, see [The `type` attribute](#the-type-attribute) below.
+
 ## Description
 
 Adding the custom attribute `esds-button` to a `<button>` or `<a>` element, applies the `esds-button` styles to this element.
+
+### The `type` attribute
+
+Per the HTML spec, the default value of the `type` attribute on a `<button>` element is `submit`, not `button` (see [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/button#type)).
+
+Inside a `<form>`, a `type="submit"` button submits the form when activated. When not intended, this breaks the experience: the browser navigates away or reloads the page and unsaved state is lost.
+
+Always set the type explicitly:
+
+```html
+<!-- Action handled in JavaScript -->
+<button
+  esds-button
+  type="button"
+>
+  Add
+</button>
+
+<!-- Intentional form submission -->
+<form>
+  <button
+    esds-button
+    type="submit"
+  >
+    Save
+  </button>
+</form>
+```
 
 ### Styles
 
@@ -67,6 +103,7 @@ Add the attribute `data-esds-button-type="[type]"` to apply a button type:
 ```html
 <button
   esds-button
+  type="button"
   data-esds-button-type="primary"
 >
   Button
@@ -103,6 +140,7 @@ Add the attribute `data-esds-button-size="[size]"` to apply a button size:
 ```html
 <button
   esds-button
+  type="button"
   data-esds-button-size="medium"
 >
   Button
@@ -114,6 +152,7 @@ Both `data-esds-button-type` and `data-esds-button-size` can be combined:
 ```html
 <button
   esds-button
+  type="button"
   data-esds-button-type="primary"
   data-esds-button-size="medium"
 >
@@ -153,6 +192,7 @@ While `loading`, an `<a>` element gets the `aria-disabled` and `aria-busy` attri
 ```html
 <button
       esds-button
+      type="button"
       data-esds-button-type="primary"
       data-esds-button-size="medium"
     >
@@ -180,6 +220,7 @@ While `loading`, an `<a>` element gets the `aria-disabled` and `aria-busy` attri
 ```html
 <button
       esds-button
+      type="button"
     >
       Text content
     </button>
@@ -211,6 +252,7 @@ While `loading`, an `<a>` element gets the `aria-disabled` and `aria-busy` attri
       </a>
       <button
         esds-button
+        type="button"
         aria-label="open button"
       >
         <esds-icon name="esds:plus"></esds-icon>

@@ -17,6 +17,7 @@ EsdsAvatarButtonAttr.define();
 ```html
 <button
   esds-avatar-button
+  type="button"
   data-esds-avatar-size="large"
 >
   <esds-avatar
