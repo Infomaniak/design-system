@@ -1,11 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/web-components-vite';
-import { getStorybookHelpers } from '@wc-toolkit/storybook-helpers';
-import { {{componentClass name}} } from './{{name}}.component.ts';
 import documentation from './{{name}}.component.md?raw';
+import { {{componentClass name}} } from './{{name}}.component.ts';
 
 {{componentClass name}}.define();
-
-const { args, argTypes, template } = getStorybookHelpers<{{componentClass name}}>('{{name}}');
 
 const meta = {
   title: 'Components/{{storyTitle name}}',
@@ -18,9 +15,6 @@ const meta = {
       },
     },
   },
-  args,
-  argTypes,
-  render: (args) => template(args),
 } satisfies Meta<{{componentClass name}}>;
 
 export default meta;

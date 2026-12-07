@@ -21,6 +21,28 @@ export default function (plop) {
     );
   });
 
+  plop.setHelper('attrDefineConst', (text) => {
+    return (
+      'define' +
+      text
+        .split('-')
+        .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+        .join('') +
+      'Attr'
+    );
+  });
+
+  plop.setHelper('attrDefineRef', (text) => {
+    return (
+      '${define' +
+      text
+        .split('-')
+        .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+        .join('') +
+      'Attr}'
+    );
+  });
+
   plop.setHelper('storyTitle', (text) => {
     return text
       .split('-')

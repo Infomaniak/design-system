@@ -1,19 +1,15 @@
 import type { Meta, StoryObj } from '@storybook/web-components-vite';
-import { getStorybookHelpers } from '@wc-toolkit/storybook-helpers';
 import { html } from 'lit';
-import { storybookInteractiveControls } from '../../../../../apps/docs/src/helpers/storybook-interactive-controls.ts';
 import { htmlElementRef } from '../../helpers/.private/component/html-element-ref.ts';
 import { AttributeRegistry } from '../../helpers/custom-attribute/custom-attribute.ts';
-import { {{attrClass name}} } from './{{name}}.attr.ts';
 import documentation from './{{name}}.attr.md?raw';
+import { {{attrClass name}} } from './{{name}}.attr.ts';
 
-const define{{attrClass name}} = htmlElementRef((element: Element) => {
+const {{attrDefineConst name}} = htmlElementRef((element: Element) => {
   {{attrClass name}}.define({
     registry: AttributeRegistry.of(element.ownerDocument!),
   });
 });
-
-const { args, argTypes } = getStorybookHelpers<{{attrClass name}}>('{{name}}');
 
 const meta = {
   title: 'Components/{{storyTitle name}}',
@@ -26,22 +22,23 @@ const meta = {
       },
     },
   },
-  args,
-  argTypes,
 } satisfies Meta<{{attrClass name}}>;
 
 export default meta;
 
-type Story = StoryObj<{{attrClass name}} & HTMLElement>;
+type Story = StoryObj<{{attrClass name}} & HTMLElement & { label: string }>;
 
 export const Default: Story = {
-  ...storybookInteractiveControls({
+  args: {
     label: 'TODO',
-  }),
+  },
+  argTypes: {
+    label: { table: { category: 'Interactive Controls' } },
+  },
   render: (args) =>
     html`<todo
-      ${define{{attrClass name}} }
+      {{attrDefineRef name}}
       {{name}}
-      >TODO</todo
+      >${args.label}</todo
     >`,
 };

@@ -182,6 +182,45 @@ function scanBracedLiteral(source: string, openIndex: number): number {
   return -1;
 }
 
+function findTopLevelComma(source: string, start: number): number {
+  let depth = 0;
+  let inTemplate = false;
+  let templateExpressionDepth = 0;
+  let quote: string | null = null;
+  for (let i = start; i < source.length; i++) {
+    const char = source[i];
+    if (quote !== null) {
+      if (char === '\\') i++;
+      else if (char === quote) quote = null;
+      continue;
+    }
+    if (inTemplate) {
+      if (char === '\\') i++;
+      else if (char === '$' && source[i + 1] === '{') {
+        inTemplate = false;
+        templateExpressionDepth = 1;
+        i++;
+      } else if (char === '`') inTemplate = false;
+      continue;
+    }
+    if (templateExpressionDepth > 0) {
+      if (char === '{') templateExpressionDepth++;
+      else if (char === '}') {
+        templateExpressionDepth--;
+        if (templateExpressionDepth === 0) inTemplate = true;
+      } else if (char === "'" || char === '"') quote = char;
+      else if (char === '`') inTemplate = true;
+      continue;
+    }
+    if (char === ',' && depth === 0) return i;
+    if (char === '{' || char === '(' || char === '[') depth++;
+    else if (char === '}' || char === ')' || char === ']') depth--;
+    else if (char === "'" || char === '"') quote = char;
+    else if (char === '`') inTemplate = true;
+  }
+  return -1;
+}
+
 function skipValueExpression(source: string, index: number): number {
   const commaIndex = findTopLevelComma(source, index);
   if (commaIndex < 0) return source.length;
