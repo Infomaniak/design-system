@@ -42,6 +42,18 @@ Components are built as standard Web Components and work in any framework (React
 
 Import the components you need from `@infomaniak-design-system/components`, and they are ready to use, with autocompletion.
 
+The custom attributes (e.g. `esds-button`) are typed on their native host elements instead of as custom element tags, mirroring the runtime validation. In JSX, pass the presence attributes as empty strings — React 19 drops boolean-valued unknown attributes, so the shorthand form would never reach the DOM:
+
+```tsx
+<button
+  esds-button=""
+  square=""
+  data-esds-button-type="primary"
+>
+  Button
+</button>
+```
+
 ### Angular
 
 Add `schemas: [CUSTOM_ELEMENTS_SCHEMA]` to any Angular module or component that uses the Design System components:
@@ -59,7 +71,7 @@ import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 
 > ℹ️ IDE support is only needed if your framework does not already provide autocompletion.
 
-The integration files are shipped in the package. Custom attributes (e.g. `esds-button` on a native `<a>` or `<button>`) are autocompleted on any element.
+The integration files are shipped in the package. Custom attributes (e.g. `esds-button` on a native `<a>` or `<button>`) are autocompleted on any element, along with their documented modifiers (e.g. `square`, `data-esds-button-type`).
 
 ### JetBrains
 

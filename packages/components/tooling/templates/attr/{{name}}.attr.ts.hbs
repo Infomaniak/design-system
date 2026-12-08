@@ -19,6 +19,7 @@ export interface {{attrClass name}}DefineOptions {
  *
  * @summary {{attrClass name}} custom attribute
  * @element {{name}}
+ * @host *
  */
 export class {{attrClass name}} extends CustomAttribute implements CustomAttributeDefinition  {
   static define({ registry = AttributeRegistry.root }: {{attrClass name}}DefineOptions = {}): void {

@@ -40,14 +40,16 @@ yarn generate attr
 
 ### Export from the package
 
-Export your component by adding it to `public-api.ts`:
+`public-api.ts` is generated (and gitignored): it exports every component and helper of the
+package. After creating a component or a custom attribute, regenerate it with:
 
 ```bash
 yarn generate public-api
 ```
 
 > [!NOTE]
-> this runs automatically on build.
+> this runs automatically on install and build: the file is a build-time artifact and is never
+> committed. Tests and typecheck also regenerate it when missing.
 
 ### Guidelines
 

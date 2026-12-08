@@ -6,6 +6,7 @@ import {
 } from '@infomaniak-design-system/components';
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { getIconDescription } from '../lib/icon-descriptions.ts';
 import { iconifyApi } from '../lib/iconify-api.ts';
 import type { IconDetailModalProps, IconMetadata } from '../types/icon-metadata.ts';
 import CopyableText from './CopyableText.tsx';
@@ -38,6 +39,7 @@ export default function IconDetailModal({ icon, isOpen, prefix, onClose }: IconD
                 .filter((entry: string): boolean => entry.startsWith('@') && entry !== '@all')
                 .map((entry: string): string => entry.slice(1)),
               aliases: Array.from(foundIcon.aliases),
+              description: getIconDescription(prefix, foundIcon.name),
               collection: response.info?.name ?? prefix,
               license: response.info?.license?.title ?? 'Unknown License',
             });

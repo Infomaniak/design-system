@@ -17,10 +17,17 @@ export interface EsdsButtonAttrDefineOptions {
 /**
  * A custom attribute for styling buttons while preserving native anchor behavior.
  *
+ * The element's native semantics are never overridden: no `role` is set (an `<a href>`
+ * keeps its implicit `link` role), and an author-defined accessible name is preserved.
+ *
  * @summary Button attribute
  * @element esds-button
- * @attr disabled - Disables the button
+ * @host button, a
+ * @attr {boolean} disabled - Disables the button
  * @attr loading - Displays a loading state on the button
+ * @attr square - Removes the padding and forces a square icon-only button
+ * @attr {'primary' | 'primary-destructive' | 'secondary' | 'secondary-destructive' | 'ghost-primary' | 'ghost-secondary' | 'ghost-destructive'} data-esds-button-type - Applies a button type (`primary`, `secondary`, `ghost-*`, …)
+ * @attr {'small' | 'medium' | 'large'} data-esds-button-size - Applies a button size (`small`, `medium`, `large`)
  */
 export class EsdsButtonAttr extends CustomAttribute implements CustomAttributeDefinition {
   static define({ registry = AttributeRegistry.root }: EsdsButtonAttrDefineOptions = {}): void {
@@ -42,19 +49,6 @@ export class EsdsButtonAttr extends CustomAttribute implements CustomAttributeDe
     super(attr);
 
     const element: HTMLElement = this.ownerElement! as HTMLElement;
-
-    if (isAnchorElement(element)) {
-      element.role = 'button';
-
-      element.addEventListener('keypress', (event: KeyboardEvent): void => {
-        if (event.code === 'Space') {
-          if (isElementDisabledOrLoading(element)) {
-            return;
-          }
-          element.click();
-        }
-      });
-    }
 
     makeElementInertOnDownUpEvent(element, 'pointer');
     makeElementInertOnDownUpEvent(element, 'key');
