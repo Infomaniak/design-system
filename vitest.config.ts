@@ -14,6 +14,7 @@ export default defineConfig({
     target: 'es2022',
   },
   test: {
+    globalSetup: ['./vitest.global-setup.ts'],
     // dir: 'src',
     dir: '.',
     environment: 'happy-dom',

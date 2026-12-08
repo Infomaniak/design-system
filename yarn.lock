@@ -1576,7 +1576,8 @@ __metadata:
     "@iconify/types": "npm:^2.0.0"
     "@lit-labs/signals": "npm:^0.3.0"
     "@storybook/web-components-vite": "npm:^10.6.8"
-    "@wc-toolkit/jsx-types": "npm:^1.8.2"
+    "@types/react": "npm:^19.3.0"
+    "@wc-toolkit/jsx-types": "patch:@wc-toolkit/jsx-types@npm%3A1.8.2#~/.yarn/patches/@wc-toolkit-jsx-types-npm-1.8.2-963b8c1094.patch"
     "@wc-toolkit/type-parser": "npm:1.3.1"
     custom-element-jet-brains-integration: "npm:^1.8.0"
     custom-element-vs-code-integration: "npm:^1.5.0"
@@ -4825,13 +4826,23 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@wc-toolkit/jsx-types@npm:^1.8.2":
+"@wc-toolkit/jsx-types@npm:1.8.2":
   version: 1.8.2
   resolution: "@wc-toolkit/jsx-types@npm:1.8.2"
   dependencies:
     "@prettier/sync": "npm:^0.6.1"
     "@wc-toolkit/cem-generator": "npm:^0.1.1"
   checksum: 10c0/ef6a2292571d2a325881a0f2489bbde706c73bd1ce1326e47e7a4cca143afc3cb098403b61a01a92997de49db18581b603a2e9564fa0c90a9b4847558175328f
+  languageName: node
+  linkType: hard
+
+"@wc-toolkit/jsx-types@patch:@wc-toolkit/jsx-types@npm%3A1.8.2#~/.yarn/patches/@wc-toolkit-jsx-types-npm-1.8.2-963b8c1094.patch":
+  version: 1.8.2
+  resolution: "@wc-toolkit/jsx-types@patch:@wc-toolkit/jsx-types@npm%3A1.8.2#~/.yarn/patches/@wc-toolkit-jsx-types-npm-1.8.2-963b8c1094.patch::version=1.8.2&hash=c21d0b"
+  dependencies:
+    "@prettier/sync": "npm:^0.6.1"
+    "@wc-toolkit/cem-generator": "npm:^0.1.1"
+  checksum: 10c0/3248761170d11d5dc52226b753dc6c5a15790d84dd22bc4edb23b31296fa3bb0601b43b213bee10716985e854492d51479fb3893b1c0a315598b3dbf963f3df6
   languageName: node
   linkType: hard
 

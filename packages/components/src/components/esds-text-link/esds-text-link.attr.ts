@@ -19,6 +19,7 @@ export interface EsdsLinkAttrDefineOptions {
  *
  * @summary Link attribute
  * @element esds-text-link
+ * @host a
  */
 export class EsdsTextLinkAttr extends CustomAttribute implements CustomAttributeDefinition {
   static define({ registry = AttributeRegistry.root }: EsdsLinkAttrDefineOptions = {}): void {
