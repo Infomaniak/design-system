@@ -49,11 +49,11 @@ describe('ICON_DESCRIPTIONS', () => {
     const testDirectory: string = dirname(fileURLToPath(import.meta.url));
     const assetsSvgDirectory: string = join(
       testDirectory,
-      '../../../../packages/assets/images/svg/assets/svg/',
+      '../../../../packages/assets/images/icons/assets/svg/',
     );
 
     const files: string[] = [];
-    for await (const entry of glob('*/figma/*.metadata.json', { cwd: assetsSvgDirectory })) {
+    for await (const entry of glob('figma/*.metadata.json', { cwd: assetsSvgDirectory })) {
       files.push(entry);
     }
 
