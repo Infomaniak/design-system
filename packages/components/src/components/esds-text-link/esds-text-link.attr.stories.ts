@@ -29,13 +29,15 @@ const meta = {
 
 export default meta;
 
-type Story = StoryObj<EsdsTextLinkAttr & HTMLAnchorElement>;
+type Story = StoryObj<EsdsTextLinkAttr & HTMLAnchorElement & { content: string }>;
 
 export const Default: Story = {
   args: {
+    content: 'Text link',
     href: 'https://infomaniak.com',
   },
   argTypes: {
+    content: { table: { category: 'Demo inputs' } },
     href: { table: { category: 'attributes' } },
   },
   render: (args) =>
@@ -43,17 +45,19 @@ export const Default: Story = {
       ${defineEsdsLinkAttr}
       esds-text-link
       href="${args.href}"
-      >Text link</a
+      >${args.content}</a
     >`,
 };
 
 export const External: Story = {
   args: {
+    content: 'Opens in new tab',
     href: 'https://infomaniak.com',
     target: '_blank',
     rel: 'noopener noreferrer nofollow',
   },
   argTypes: {
+    content: { table: { category: 'Demo inputs' } },
     href: { table: { category: 'attributes' } },
     target: { table: { category: 'attributes' } },
     rel: { table: { category: 'attributes' } },
@@ -65,17 +69,19 @@ export const External: Story = {
       href="${args.href}"
       target="${args.target}"
       rel="${args.rel}"
-      >Opens in new tab</a
+      >${args.content}</a
     >
   `,
 };
 
 export const Download: Story = {
   args: {
+    content: 'Download file',
     href: '/some-file.pdf',
     download: 'my-file.pdf',
   },
   argTypes: {
+    content: { table: { category: 'Demo inputs' } },
     href: { table: { category: 'attributes' } },
     download: { table: { category: 'attributes' } },
   },
@@ -86,20 +92,26 @@ export const Download: Story = {
       href="${args.href}"
       download="${args.download}"
     >
-      Download file
+      ${args.content}
     </a>
   `,
 };
 
 export const WithIcon: Story = {
-  render: () => html`
+  args: {
+    content: 'Infomaniak',
+  },
+  argTypes: {
+    content: { table: { category: 'Demo inputs' } },
+  },
+  render: (args) => html`
     <a
       ${defineEsdsLinkAttr}
       esds-text-link
       href="https://infomaniak.com"
       target="_blank"
     >
-      Infomaniak
+      ${args.content}
       <esds-icon
         name="esds:square-arrow-out-up-right"
         inline
@@ -110,9 +122,11 @@ export const WithIcon: Story = {
 
 export const Underline: Story = {
   args: {
+    content: 'Link with underline',
     href: 'https://infomaniak.com',
   },
   argTypes: {
+    content: { table: { category: 'Demo inputs' } },
     href: { table: { category: 'attributes' } },
   },
   parameters: {
@@ -129,7 +143,7 @@ export const Underline: Story = {
       underline
       href="${args.href}"
     >
-      Link with underline
+      ${args.content}
     </a>
   `,
 };

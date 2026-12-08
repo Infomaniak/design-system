@@ -31,18 +31,18 @@ const HEADER_SIZES = ['xs', 'sm', 'md', 'lg', 'xl', '2xl'] as const;
 export const Default: StoryObj<
   EsdsHeadingAttr &
     HTMLElement & {
-      text: string;
+      content: string;
       size: (typeof HEADER_SIZES)[number];
       emphasized: boolean;
     }
 > = {
   args: {
-    text: 'This is a heading example',
+    content: 'This is a heading example',
     size: 'md',
     emphasized: false,
   },
   argTypes: {
-    text: { table: { category: 'Demo inputs' } },
+    content: { table: { category: 'Demo inputs' } },
     size: {
       control: 'select',
       options: HEADER_SIZES,
@@ -59,7 +59,7 @@ export const Default: StoryObj<
       esds-heading="${args.size}"
       ?emphasized="${args.emphasized}"
     >
-      ${args.text}
+      ${args.content}
     </h1>`,
 };
 
@@ -91,16 +91,16 @@ export const WithStrongContent: StoryObj<
 export const AllSizes: StoryObj<
   EsdsHeadingAttr &
     HTMLElement & {
-      text: string;
+      content: string;
       emphasized: boolean;
     }
 > = {
   args: {
-    text: 'This is a heading example',
+    content: 'This is a heading example',
     emphasized: false,
   },
   argTypes: {
-    text: { table: { category: 'Demo inputs' } },
+    content: { table: { category: 'Demo inputs' } },
     emphasized: {
       control: 'boolean',
       table: { category: 'attributes' },
@@ -112,42 +112,42 @@ export const AllSizes: StoryObj<
       esds-heading="2xl"
       ?emphasized="${args.emphasized}"
     >
-      ${args.text}
+      ${args.content}
     </h1>
     <h2
       ${defineEsdsHeadingAttr}
       esds-heading="xl"
       ?emphasized="${args.emphasized}"
     >
-      ${args.text}
+      ${args.content}
     </h2>
     <h3
       ${defineEsdsHeadingAttr}
       esds-heading="lg"
       ?emphasized="${args.emphasized}"
     >
-      ${args.text}
+      ${args.content}
     </h3>
     <h4
       ${defineEsdsHeadingAttr}
       esds-heading="md"
       ?emphasized="${args.emphasized}"
     >
-      ${args.text}
+      ${args.content}
     </h4>
     <h5
       ${defineEsdsHeadingAttr}
       esds-heading="sm"
       ?emphasized="${args.emphasized}"
     >
-      ${args.text}
+      ${args.content}
     </h5>
     <h6
       ${defineEsdsHeadingAttr}
       esds-heading="xs"
       ?emphasized="${args.emphasized}"
     >
-      ${args.text}
+      ${args.content}
     </h6>
   `,
 };
