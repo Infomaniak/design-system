@@ -15,7 +15,6 @@ export interface ShareUrlSyncOptions {
 }
 
 export interface ShareUrlSync {
-  load(config: PlaygroundProjectManifest): void;
   applyHash(): Promise<void>;
   /**
    * The current project serialized at call time — the address bar's hash only
@@ -122,5 +121,5 @@ export function createShareUrlSync(
     load(structuredClone(defaultConfig));
   };
 
-  return { load, applyHash, shareUrl, reset };
+  return { applyHash, shareUrl, reset };
 }
