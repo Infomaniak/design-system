@@ -4,6 +4,24 @@
 
 # Changelog
 
+## 0.8.0 (2026-12-08)
+
+### Minor Changes
+
+- [#545](https://github.com/Infomaniak/design-system/pull/545) [`53e8301`](https://github.com/Infomaniak/design-system/commit/53e83013d77e577d3f536b08393948f96ecc3b14): Typed the custom attributes in JSX on their native host elements instead of as custom element tags:
+
+  - The custom attributes now typecheck in React on their native host elements: `<button esds-button="" square="">`, `<a esds-text-link="">`, `<kbd esds-kbd="">`, … Presence attributes are typed as `'' | undefined` — pass them as empty strings in JSX, because React 19 drops boolean-valued unknown attributes (the JSX shorthand form would silently never reach the DOM). `disabled` keeps its native boolean form where it is natively supported (`<button disabled={…}>`) and also accepts the empty-string form on other hosts.
+  - The `esds-button` CSS-modifier attributes (`data-esds-button-type`, `data-esds-button-size`) are typed through the new `EsdsButtonType` and `EsdsButtonSize` unions. Each attribute is restricted to the elements its custom attribute accepts at runtime (e.g. `esds-button` only on `<button>` and `<a>`).
+  - `<esds-button>`, `<esds-avatar-button>`, `<esds-body>`, `<esds-heading>`, `<esds-kbd>` and `<esds-text-link>` are no longer typed as custom element tags — they are attributes, not elements, and never rendered as tags.
+  - Removed the spurious `undefined?: unknown` property the JSX type generator emitted for attributes without a backing class property (visible in `EsdsAvatarComponentProps`).
+  - The `square`, `data-esds-button-type` and `data-esds-button-size` attributes of `esds-button` are now documented in the IDE contributions (JetBrains `web-types.json` and VS Code `vscode.html-custom-data.json`).
+
+### Patch Changes
+
+- [#544](https://github.com/Infomaniak/design-system/pull/544) [`7e4ad02`](https://github.com/Infomaniak/design-system/commit/7e4ad02a86e37ac2ba1c54b38d38d722c9edc107): `<a esds-button>` no longer forces `role="button"` on anchors: styled links keep their implicit `link` role, remain announced as links and stay in links navigation (screen-reader links list, VoiceOver rotor). Activation is native — Enter activates, Space scrolls the page (the Space→click override was removed). `disabled`/`loading` handling on anchors (`aria-disabled`, `aria-busy`, `tabindex="-1"`) and `<button esds-button>` are unchanged.
+
+- [#527](https://github.com/Infomaniak/design-system/pull/527) [`b2bf5a5`](https://github.com/Infomaniak/design-system/commit/b2bf5a5508ee3ef725f9632ea9f24d252b484066): Add `kbd-size` modifiers (`medium`, `large`) to scale the `esds-kbd` key cap — typography, padding and gap — applied with the new `data-esds-kbd-size` attribute. `medium` is the default and can also be set explicitly. The default key gap is tightened from 4px to 2px.
+
 ## 0.7.1 (2026-11-18)
 
 ### Patch Changes
