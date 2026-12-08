@@ -198,8 +198,11 @@ An icon-only button (e.g. a `square` button with only an `esds-icon` inside) has
 
 | Name | Type | Default | Required | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| disabled | — | — | No | Disables the button |
+| disabled | boolean | — | No | Disables the button |
 | loading | — | — | No | Displays a loading state on the button |
+| square | — | — | No | Removes the padding and forces a square icon-only button |
+| data-esds-button-type | 'primary' \| 'primary-destructive' \| 'secondary' \| 'secondary-destructive' \| 'ghost-primary' \| 'ghost-secondary' \| 'ghost-destructive' | — | No | Applies a button type (`primary`, `secondary`, `ghost-*`, …) |
+| data-esds-button-size | 'small' \| 'medium' \| 'large' | — | No | Applies a button size (`small`, `medium`, `large`) |
 
 ## Examples
 
