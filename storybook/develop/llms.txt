@@ -107,6 +107,6 @@ For complete single-file context ingestion, see [Full Design System Documentatio
 
 ## Optional
 
-- [Design Tokens/CHANGELOG](llms/design-tokens/changelog.md): Offsets, blur and spread values are unchanged.
+- [Design Tokens/CHANGELOG](llms/design-tokens/changelog.md): New tokens:
 - [Components/CHANGELOG](llms/components/changelog.md): The `heading.{xs..xl}.font` and `body.{xs..lg}.font` tokens now expose `base` and `emphasized` variants instead of a...
 - [DESIGN.md (raw token reference)](DESIGN.md): Machine-readable token hierarchy with resolved values for all themes, optimized for AI consumption.
