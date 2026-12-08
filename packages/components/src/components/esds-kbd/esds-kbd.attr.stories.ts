@@ -31,18 +31,18 @@ export default meta;
 type Story = StoryObj<
   EsdsKbdAttr &
     HTMLElement & {
-      text: string;
+      content: string;
       size: (typeof KBD_SIZES)[number];
     }
 >;
 
 export const Default: Story = {
   args: {
-    text: '/',
+    content: '/',
     size: 'medium',
   },
   argTypes: {
-    text: { table: { category: 'Demo inputs' } },
+    content: { table: { category: 'Demo inputs' } },
     size: {
       control: 'select',
       options: KBD_SIZES,
@@ -56,7 +56,7 @@ export const Default: Story = {
         ${defineEsdsKbdAttr}
         esds-kbd
         data-esds-kbd-size=${args.size}
-        >${args.text}</kbd
+        >${args.content}</kbd
       >
       to open the search.
     </p>`,

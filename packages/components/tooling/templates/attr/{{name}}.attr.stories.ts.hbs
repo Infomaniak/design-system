@@ -26,19 +26,19 @@ const meta = {
 
 export default meta;
 
-type Story = StoryObj<{{attrClass name}} & HTMLElement & { label: string }>;
+type Story = StoryObj<{{attrClass name}} & HTMLElement & { content: string }>;
 
 export const Default: Story = {
   args: {
-    label: 'TODO',
+    content: 'TODO',
   },
   argTypes: {
-    label: { table: { category: 'Demo inputs' } },
+    content: { table: { category: 'Demo inputs' } },
   },
   render: (args) =>
     html`<todo
       {{attrDefineRef name}}
       {{name}}
-      >${args.label}</todo
+      >${args.content}</todo
     >`,
 };

@@ -186,6 +186,7 @@ The CEM is auto-generated during `yarn build` and verified in CI via `git diff -
 - **Format:** Follow the `/write-stories` skill (`.agents/skills/write-stories/`) — it carries the current Storybook story-writing rules for this project. Repo specifics it does not know:
   - Stories are statically analyzable CSF: `args`/`argTypes` are declared as plain literals (shared ones at the meta level, per-story diffs at story level). Never generate story config at runtime (spreading a helper call breaks the Code panel snippets).
   - argTypes for component attributes/events/slots come from the Custom Elements Manifest via server-side docgen — declare only overrides. Args rendered as attributes of the demonstrated element (CEM or modifier attributes) join the `attributes` group; args that only feed demo content or structure are labeled `Demo inputs`.
+  - The demo-content arg — the one rendered as the element's children — is always named `content`. Custom elements instead use their manifest-generated slot keys (`default-slot`, `<name>-slot`), and real attributes keep their CEM names even when they hold text (e.g. avatar's `label`); never shadow those with a demo arg.
   - Use `satisfies Meta` for type safety. New components/attributes start from the `yarn generate` templates, which already follow this idiom.
 
 #### Visual Regression Tagging
