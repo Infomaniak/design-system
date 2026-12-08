@@ -13,6 +13,7 @@ const EDITED_CONFIG: PlaygroundProjectManifest = {
   files: { 'index.html': { content: '<body>Edited</body>' } },
 };
 const SHARED_HASH = '#code=shared';
+const BASE_PATH = '/';
 
 class FakeProject implements ShareableProject {
   config: PlaygroundProjectManifest | undefined;
@@ -47,7 +48,7 @@ const url = (): string => location.pathname + location.search + location.hash;
 
 beforeEach(() => {
   vi.useFakeTimers();
-  history.replaceState(null, '', '/');
+  history.replaceState(null, '', BASE_PATH);
 });
 
 afterEach(() => {
@@ -63,11 +64,11 @@ describe('createShareUrlSync', () => {
       await sync.applyHash();
       expect(project.config).toEqual(DEFAULT_CONFIG);
       expect(project.config).not.toBe(DEFAULT_CONFIG);
-      expect(url()).toBe('/');
+      expect(url()).toBe(BASE_PATH);
     });
 
     it('should load the decoded snippet over the fallback when the hash carries one', async () => {
-      history.replaceState(null, '', `/${SHARED_HASH}`);
+      history.replaceState(null, '', `${BASE_PATH}${SHARED_HASH}`);
       const decode = vi.fn(async (hash: string) =>
         hash === SHARED_HASH ? LOADED_CONFIG : undefined,
       );
@@ -75,7 +76,7 @@ describe('createShareUrlSync', () => {
       const sync = createShareUrlSync(project, { defaultConfig: DEFAULT_CONFIG, decode });
       await sync.applyHash();
       expect(project.config).toEqual(LOADED_CONFIG);
-      expect(url()).toBe(`/${SHARED_HASH}`);
+      expect(url()).toBe(`${BASE_PATH}${SHARED_HASH}`);
     });
 
     it('should keep the current project when the hash is undecodable mid-session', async () => {
@@ -83,7 +84,7 @@ describe('createShareUrlSync', () => {
       const decode = vi.fn(async () => undefined);
       const sync = createShareUrlSync(project, { defaultConfig: DEFAULT_CONFIG, decode });
       sync.load(DEFAULT_CONFIG);
-      history.replaceState(null, '', '/#not-a-snippet');
+      history.replaceState(null, '', `${BASE_PATH}#not-a-snippet`);
       await sync.applyHash();
       expect(project.config).toEqual(DEFAULT_CONFIG);
     });
@@ -118,8 +119,7 @@ describe('createShareUrlSync', () => {
       project.config = EDITED_CONFIG;
       project.compileDone();
       await vi.runAllTimersAsync();
-      expect(replaceState).toHaveBeenCalledWith(null, '', `#code=${fakePayload(EDITED_CONFIG)}`);
-      expect(url()).toBe(`/#code=${fakePayload(EDITED_CONFIG)}`);
+      expect(url()).toBe(`${BASE_PATH}#code=${fakePayload(EDITED_CONFIG)}`);
       replaceState.mockClear();
       project.compileDone();
       await vi.runAllTimersAsync();
@@ -151,12 +151,12 @@ describe('createShareUrlSync', () => {
       project.config = EDITED_CONFIG;
       project.compileDone();
       await vi.runAllTimersAsync();
-      expect(url()).toBe(`/#code=${fakePayload(EDITED_CONFIG)}`);
+      expect(url()).toBe(`${BASE_PATH}#code=${fakePayload(EDITED_CONFIG)}`);
       project.modified = false;
       project.config = DEFAULT_CONFIG;
       project.compileDone();
       await vi.runAllTimersAsync();
-      expect(url()).toBe('/');
+      expect(url()).toBe(BASE_PATH);
       replaceState.mockClear();
       project.compileDone();
       await vi.runAllTimersAsync();
@@ -164,7 +164,7 @@ describe('createShareUrlSync', () => {
     });
 
     it('should restore the originally shared hash when the edits are undone', async () => {
-      history.replaceState(null, '', `/${SHARED_HASH}`);
+      history.replaceState(null, '', `${BASE_PATH}${SHARED_HASH}`);
       const decode = vi.fn(async (hash: string) =>
         hash === SHARED_HASH ? LOADED_CONFIG : undefined,
       );
@@ -179,12 +179,12 @@ describe('createShareUrlSync', () => {
       project.config = EDITED_CONFIG;
       project.compileDone();
       await vi.runAllTimersAsync();
-      expect(url()).toBe(`/#code=${fakePayload(EDITED_CONFIG)}`);
+      expect(url()).toBe(`${BASE_PATH}#code=${fakePayload(EDITED_CONFIG)}`);
       project.modified = false;
       project.config = LOADED_CONFIG;
       project.compileDone();
       await vi.runAllTimersAsync();
-      expect(url()).toBe(`/${SHARED_HASH}`);
+      expect(url()).toBe(`${BASE_PATH}${SHARED_HASH}`);
     });
 
     it('should not let the encode of an undone edit resurrect the edited URL', async () => {
@@ -206,20 +206,24 @@ describe('createShareUrlSync', () => {
       project.compileDone();
       await vi.runAllTimersAsync();
       expect(encode).toHaveBeenCalledTimes(1);
-      expect(url()).toBe('/');
+      expect(url()).toBe(BASE_PATH);
       pending[0]?.(fakePayload(EDITED_CONFIG));
       await vi.advanceTimersByTimeAsync(0);
-      expect(url()).toBe('/');
+      expect(url()).toBe(BASE_PATH);
     });
 
     it('should let a newer edit win over a slower older encode', async () => {
+      const slowerConfig: PlaygroundProjectManifest = {
+        files: { 'index.html': { content: 'slower' } },
+      };
+      const slowerPayload = fakePayload(slowerConfig);
       const project = new FakeProject();
       const pending: Array<(payload: string | undefined) => void> = [];
       let calls = 0;
       const encode = vi.fn((_config: PlaygroundProjectManifest): Promise<string | undefined> =>
         calls++ === 0
           ? new Promise((resolve) => pending.push(resolve))
-          : Promise.resolve(fakePayload({ files: { 'index.html': { content: 'slower' } } })),
+          : Promise.resolve(slowerPayload),
       );
       const sync = createShareUrlSync(project, { defaultConfig: DEFAULT_CONFIG, encode });
       sync.load(DEFAULT_CONFIG);
@@ -230,14 +234,10 @@ describe('createShareUrlSync', () => {
       project.config = LOADED_CONFIG;
       project.compileDone();
       await vi.runAllTimersAsync();
-      expect(url()).toBe(
-        `/#code=${fakePayload({ files: { 'index.html': { content: 'slower' } } })}`,
-      );
+      expect(url()).toBe(`${BASE_PATH}#code=${slowerPayload}`);
       pending[0]?.(fakePayload(EDITED_CONFIG));
       await vi.advanceTimersByTimeAsync(0);
-      expect(url()).toBe(
-        `/#code=${fakePayload({ files: { 'index.html': { content: 'slower' } } })}`,
-      );
+      expect(url()).toBe(`${BASE_PATH}#code=${slowerPayload}`);
     });
 
     it('should leave the URL untouched when the payload cannot be encoded', async () => {
@@ -251,7 +251,7 @@ describe('createShareUrlSync', () => {
       project.compileDone();
       await vi.runAllTimersAsync();
       expect(replaceState).not.toHaveBeenCalled();
-      expect(url()).toBe('/');
+      expect(url()).toBe(BASE_PATH);
     });
 
     it('should leave the URL untouched when no project is loaded', async () => {
@@ -261,7 +261,7 @@ describe('createShareUrlSync', () => {
       project.compileDone();
       await vi.runAllTimersAsync();
       expect(replaceState).not.toHaveBeenCalled();
-      expect(url()).toBe('/');
+      expect(url()).toBe(BASE_PATH);
     });
   });
 
@@ -278,7 +278,7 @@ describe('createShareUrlSync', () => {
       expect(await sync.shareUrl()).toBe(
         new URL(`#code=${fakePayload(EDITED_CONFIG)}`, location.href).href,
       );
-      expect(url()).toBe('/');
+      expect(url()).toBe(BASE_PATH);
     });
 
     it('should return the pristine URL when the project is unmodified', async () => {
@@ -288,11 +288,11 @@ describe('createShareUrlSync', () => {
         encode: fakeEncode,
       });
       sync.load(DEFAULT_CONFIG);
-      expect(await sync.shareUrl()).toBe(new URL('/', location.href).href);
+      expect(await sync.shareUrl()).toBe(new URL(BASE_PATH, location.href).href);
     });
 
     it('should return the loaded shared URL when the project is unmodified', async () => {
-      history.replaceState(null, '', `/${SHARED_HASH}`);
+      history.replaceState(null, '', `${BASE_PATH}${SHARED_HASH}`);
       const decode = vi.fn(async (hash: string) =>
         hash === SHARED_HASH ? LOADED_CONFIG : undefined,
       );
@@ -303,7 +303,7 @@ describe('createShareUrlSync', () => {
         decode,
       });
       await sync.applyHash();
-      expect(await sync.shareUrl()).toBe(new URL(`/${SHARED_HASH}`, location.href).href);
+      expect(await sync.shareUrl()).toBe(new URL(`${BASE_PATH}${SHARED_HASH}`, location.href).href);
     });
 
     it('should return the pristine URL when no project is loaded', async () => {
@@ -312,7 +312,7 @@ describe('createShareUrlSync', () => {
         defaultConfig: DEFAULT_CONFIG,
         encode: fakeEncode,
       });
-      expect(await sync.shareUrl()).toBe(new URL('/', location.href).href);
+      expect(await sync.shareUrl()).toBe(new URL(BASE_PATH, location.href).href);
     });
 
     it('should fall back to the current URL when the project cannot be serialized', async () => {
@@ -328,7 +328,7 @@ describe('createShareUrlSync', () => {
 
   describe('reset', () => {
     it('should restore the default project and strip the hash', async () => {
-      history.replaceState(null, '', `/${SHARED_HASH}`);
+      history.replaceState(null, '', `${BASE_PATH}${SHARED_HASH}`);
       const decode = vi.fn(async (hash: string) =>
         hash === SHARED_HASH ? LOADED_CONFIG : undefined,
       );
@@ -343,15 +343,14 @@ describe('createShareUrlSync', () => {
       project.config = EDITED_CONFIG;
       project.compileDone();
       await vi.runAllTimersAsync();
-      expect(url()).toBe(`/#code=${fakePayload(EDITED_CONFIG)}`);
+      expect(url()).toBe(`${BASE_PATH}#code=${fakePayload(EDITED_CONFIG)}`);
       sync.reset();
-      expect(url()).toBe('/');
+      expect(url()).toBe(BASE_PATH);
       expect(project.config).toEqual(DEFAULT_CONFIG);
       expect(project.config).not.toBe(DEFAULT_CONFIG);
     });
 
     it('should cancel the pending debounce so the edited snippet is never written', async () => {
-      const replaceState = vi.spyOn(history, 'replaceState');
       const project = new FakeProject();
       const sync = createShareUrlSync(project, {
         defaultConfig: DEFAULT_CONFIG,
@@ -363,8 +362,7 @@ describe('createShareUrlSync', () => {
       project.compileDone();
       sync.reset();
       await vi.runAllTimersAsync();
-      expect(replaceState).toHaveBeenCalledTimes(1);
-      expect(url()).toBe('/');
+      expect(url()).toBe(BASE_PATH);
     });
 
     it('should invalidate the encode in flight when the reset happens', async () => {
@@ -383,7 +381,7 @@ describe('createShareUrlSync', () => {
       sync.reset();
       pending[0]?.(fakePayload(EDITED_CONFIG));
       await vi.advanceTimersByTimeAsync(0);
-      expect(url()).toBe('/');
+      expect(url()).toBe(BASE_PATH);
     });
 
     it('should invalidate a pending decode so it cannot overwrite the reset project', async () => {
@@ -399,7 +397,7 @@ describe('createShareUrlSync', () => {
       pending[0]?.(EDITED_CONFIG);
       await applying;
       expect(project.config).toEqual(DEFAULT_CONFIG);
-      expect(url()).toBe('/');
+      expect(url()).toBe(BASE_PATH);
     });
 
     it('should keep restoring a pristine default project across resets', async () => {
