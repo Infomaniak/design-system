@@ -541,6 +541,7 @@ describe('real component stories', () => {
       [
         '<button',
         '      esds-button',
+        '      type="button"',
         '      data-esds-button-type="primary"',
         '      data-esds-button-size="medium"',
         '    >',
@@ -559,7 +560,7 @@ describe('real component stories', () => {
         '      Link content',
         '    </a>',
       ].join('\n'),
-      '<button\n      esds-button\n    >\n      Text content\n    </button>',
+      '<button\n      esds-button\n      type="button"\n    >\n      Text content\n    </button>',
       '<button esds-button></button>',
       '<button esds-button></button>',
       [
@@ -574,6 +575,7 @@ describe('real component stories', () => {
         '      </a>',
         '      <button',
         '        esds-button',
+        '        type="button"',
         '        aria-label="open button"',
         '      >',
         '        <esds-icon name="esds:plus"></esds-icon>',

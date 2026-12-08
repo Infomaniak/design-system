@@ -191,6 +191,23 @@ We want to rename `dots-six` to `dots-six-vertical` (on Figma):
 > [!NOTE]
 > Tags, categories, and aliases can be mixed: `#house @kdrive !home`
 
+#### Description
+
+A description can be set by writing a free text **after** all the metadata tokens:
+
+```txt
+<metadata tokens> <description>
+```
+
+> [!WARNING]
+> The description **MUST** come after all the metadata tokens: nothing should be written before the first token nor between tokens, otherwise it is dropped during the extraction.
+
+##### Example
+
+```txt
+#house @kdrive !home An icon representing a house
+```
+
 ---
 
 ## LEGACY
