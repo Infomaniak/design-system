@@ -65,8 +65,11 @@ describe('custom-attribute-sources', () => {
         className: 'EsdsButtonAttr',
         tagName: 'esds-button',
         summary: 'Button attribute',
-        description:
+        description: [
           'A custom attribute for styling buttons while preserving native anchor behavior.',
+          "The element's native semantics are never overridden: no `role` is set (an `<a href>`",
+          'keeps its implicit `link` role), and an author-defined accessible name is preserved.',
+        ].join('\n'),
         hostElements: ['a', 'button'],
         attributes: [
           { name: 'disabled', type: 'boolean', description: 'Disables the button' },
