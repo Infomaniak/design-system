@@ -50,9 +50,7 @@ copyLinkButton.addEventListener('click', async () => {
 
 const resetButton = document.querySelector<HTMLButtonElement>('#reset')!;
 resetButton.addEventListener('click', () => {
-  // Strip the hash before loading: the reset project is the URL's new state.
-  history.replaceState(null, '', location.pathname + location.search);
-  shareUrlSync.load(structuredClone(defaultConfig));
+  shareUrlSync.reset();
 });
 
 /* Initial load: apply the shared snippet when a hash is present. */

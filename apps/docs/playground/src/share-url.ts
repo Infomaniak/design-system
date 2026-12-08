@@ -40,6 +40,11 @@ export interface ShareUrlSync {
    * possibly stale address bar (its hash only follows after the debounce).
    */
   shareUrl(): Promise<string>;
+  /**
+   * Restore the default project and URL, cancelling the debounce and
+   * invalidating every pending encode and decode.
+   */
+  reset(): void;
 }
 
 /** Delay after a compile before the share URL is updated. */
@@ -143,5 +148,16 @@ export function createShareUrlSync(
     return new URL(`#${SHARE_HASH_KEY}=${payload}`, location.href).href;
   };
 
-  return { load, applyHash, shareUrl };
+  const reset = (): void => {
+    // Cancel everything in flight: a late encode must not resurrect the
+    // edited snippet's hash, and a pending decode must not overwrite the
+    // freshly restored default project.
+    window.clearTimeout(hashTimeout);
+    latestEncode++;
+    latestDecode++;
+    history.replaceState(null, '', location.pathname + location.search);
+    load(structuredClone(defaultConfig));
+  };
+
+  return { load, applyHash, shareUrl, reset };
 }

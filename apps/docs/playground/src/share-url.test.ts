@@ -326,4 +326,93 @@ describe('createShareUrlSync', () => {
       expect(await sync.shareUrl()).toBe(location.href);
     });
   });
+
+  describe('reset', () => {
+    it('should restore the default project and strip the hash', async () => {
+      history.replaceState(null, '', `/${SHARED_HASH}`);
+      const decode = vi.fn(async (hash: string) =>
+        hash === SHARED_HASH ? LOADED_CONFIG : undefined,
+      );
+      const project = new FakeProject();
+      const sync = createShareUrlSync(project, {
+        defaultConfig: DEFAULT_CONFIG,
+        encode: fakeEncode,
+        decode,
+      });
+      await sync.applyHash();
+      project.modified = true;
+      project.config = EDITED_CONFIG;
+      project.compileDone();
+      await vi.runAllTimersAsync();
+      expect(url()).toBe(`/#code=${fakePayload(EDITED_CONFIG)}`);
+      sync.reset();
+      expect(url()).toBe('/');
+      expect(project.config).toEqual(DEFAULT_CONFIG);
+      expect(project.config).not.toBe(DEFAULT_CONFIG);
+    });
+
+    it('should cancel the pending debounce so the edited snippet is never written', async () => {
+      const replaceState = vi.spyOn(history, 'replaceState');
+      const project = new FakeProject();
+      const sync = createShareUrlSync(project, {
+        defaultConfig: DEFAULT_CONFIG,
+        encode: fakeEncode,
+      });
+      sync.load(DEFAULT_CONFIG);
+      project.modified = true;
+      project.config = EDITED_CONFIG;
+      project.compileDone();
+      sync.reset();
+      await vi.runAllTimersAsync();
+      expect(replaceState).toHaveBeenCalledTimes(1);
+      expect(url()).toBe('/');
+    });
+
+    it('should invalidate the encode in flight when the reset happens', async () => {
+      const project = new FakeProject();
+      const pending: Array<(payload: string | undefined) => void> = [];
+      const encode = vi.fn(
+        (_config: PlaygroundProjectManifest): Promise<string | undefined> =>
+          new Promise((resolve) => pending.push(resolve)),
+      );
+      const sync = createShareUrlSync(project, { defaultConfig: DEFAULT_CONFIG, encode });
+      sync.load(DEFAULT_CONFIG);
+      project.modified = true;
+      project.config = EDITED_CONFIG;
+      project.compileDone();
+      await vi.runAllTimersAsync();
+      sync.reset();
+      pending[0]?.(fakePayload(EDITED_CONFIG));
+      await vi.advanceTimersByTimeAsync(0);
+      expect(url()).toBe('/');
+    });
+
+    it('should invalidate a pending decode so it cannot overwrite the reset project', async () => {
+      const project = new FakeProject();
+      const pending: Array<(config: PlaygroundProjectManifest | undefined) => void> = [];
+      const decode = vi.fn(
+        (_hash: string): Promise<PlaygroundProjectManifest | undefined> =>
+          new Promise((resolve) => pending.push(resolve)),
+      );
+      const sync = createShareUrlSync(project, { defaultConfig: DEFAULT_CONFIG, decode });
+      const applying = sync.applyHash();
+      sync.reset();
+      pending[0]?.(EDITED_CONFIG);
+      await applying;
+      expect(project.config).toEqual(DEFAULT_CONFIG);
+      expect(url()).toBe('/');
+    });
+
+    it('should keep restoring a pristine default project across resets', async () => {
+      const project = new FakeProject();
+      const sync = createShareUrlSync(project, {
+        defaultConfig: DEFAULT_CONFIG,
+        encode: fakeEncode,
+      });
+      sync.reset();
+      (project.config!.files['index.html'] as { content: string }).content = 'mutated';
+      sync.reset();
+      expect(project.config).toEqual(DEFAULT_CONFIG);
+    });
+  });
 });
