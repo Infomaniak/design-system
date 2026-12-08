@@ -265,4 +265,65 @@ describe('createShareUrlSync', () => {
       expect(url()).toBe('/');
     });
   });
+
+  describe('shareUrl', () => {
+    it('should serialize the edited project at call time, ahead of the debounced URL', async () => {
+      const project = new FakeProject();
+      const sync = createShareUrlSync(project, {
+        defaultConfig: DEFAULT_CONFIG,
+        encode: fakeEncode,
+      });
+      sync.load(DEFAULT_CONFIG);
+      project.modified = true;
+      project.config = EDITED_CONFIG;
+      expect(await sync.shareUrl()).toBe(
+        new URL(`#code=${fakePayload(EDITED_CONFIG)}`, location.href).href,
+      );
+      expect(url()).toBe('/');
+    });
+
+    it('should return the pristine URL when the project is unmodified', async () => {
+      const project = new FakeProject();
+      const sync = createShareUrlSync(project, {
+        defaultConfig: DEFAULT_CONFIG,
+        encode: fakeEncode,
+      });
+      sync.load(DEFAULT_CONFIG);
+      expect(await sync.shareUrl()).toBe(new URL('/', location.href).href);
+    });
+
+    it('should return the loaded shared URL when the project is unmodified', async () => {
+      history.replaceState(null, '', `/${SHARED_HASH}`);
+      const decode = vi.fn(async (hash: string) =>
+        hash === SHARED_HASH ? LOADED_CONFIG : undefined,
+      );
+      const project = new FakeProject();
+      const sync = createShareUrlSync(project, {
+        defaultConfig: DEFAULT_CONFIG,
+        encode: fakeEncode,
+        decode,
+      });
+      await sync.applyHash();
+      expect(await sync.shareUrl()).toBe(new URL(`/${SHARED_HASH}`, location.href).href);
+    });
+
+    it('should return the pristine URL when no project is loaded', async () => {
+      const project = new FakeProject();
+      const sync = createShareUrlSync(project, {
+        defaultConfig: DEFAULT_CONFIG,
+        encode: fakeEncode,
+      });
+      expect(await sync.shareUrl()).toBe(new URL('/', location.href).href);
+    });
+
+    it('should fall back to the current URL when the project cannot be serialized', async () => {
+      const project = new FakeProject();
+      const encode = vi.fn(async () => undefined);
+      const sync = createShareUrlSync(project, { defaultConfig: DEFAULT_CONFIG, encode });
+      sync.load(DEFAULT_CONFIG);
+      project.modified = true;
+      project.config = EDITED_CONFIG;
+      expect(await sync.shareUrl()).toBe(location.href);
+    });
+  });
 });

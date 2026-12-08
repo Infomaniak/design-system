@@ -35,7 +35,9 @@ window.addEventListener('hashchange', () => {
 const copyLinkButton = document.querySelector<HTMLButtonElement>('#copy-link')!;
 copyLinkButton.addEventListener('click', async () => {
   try {
-    await navigator.clipboard.writeText(location.href);
+    // Serialize at click time: the address bar's hash lags behind the edits
+    // (debounce + async compression) and would copy the previous snippet.
+    await navigator.clipboard.writeText(await shareUrlSync.shareUrl());
     copyLinkButton.textContent = 'Copied!';
   } catch (error) {
     console.error('Failed to copy the share link:', error);

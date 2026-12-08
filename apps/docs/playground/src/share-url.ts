@@ -35,6 +35,11 @@ export interface ShareUrlSync {
    * default project is loaded instead.
    */
   applyHash(): Promise<void>;
+  /**
+   * URL worth sharing: the current project serialized at call time, not the
+   * possibly stale address bar (its hash only follows after the debounce).
+   */
+  shareUrl(): Promise<string>;
 }
 
 /** Delay after a compile before the share URL is updated. */
@@ -124,5 +129,19 @@ export function createShareUrlSync(
     }
   };
 
-  return { load, applyHash };
+  const shareUrl = async (): Promise<string> => {
+    const currentConfig = project.config;
+    if (currentConfig === undefined || !project.modified) {
+      return new URL(pristineUrl, location.href).href;
+    }
+    const payload = await encode(currentConfig);
+    if (payload === undefined) {
+      // No serializable payload (e.g. no CompressionStream): the current URL
+      // is the best available approximation of the shared state.
+      return location.href;
+    }
+    return new URL(`#${SHARE_HASH_KEY}=${payload}`, location.href).href;
+  };
+
+  return { load, applyHash, shareUrl };
 }
