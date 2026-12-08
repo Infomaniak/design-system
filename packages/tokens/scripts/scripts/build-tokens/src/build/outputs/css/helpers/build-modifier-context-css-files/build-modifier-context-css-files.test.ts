@@ -36,12 +36,18 @@ const MAIL: CssVariableDeclaration[] = [
   { name: '--esds-button-background-color', value: 'var(--esds-color-background-brand)' },
 ];
 
+const MAIL_CHANGED_TOKEN_NAMES: ReadonlySet<string> = new Set([
+  '--esds-color-gray-500',
+  '--esds-color-background-brand',
+]);
+
 function build(): { readonly root: string; readonly attr: string } {
   return buildModifierContextCssFiles({
     modifier: 'product',
     context: 'mail',
     declarations: MAIL,
     baseDeclarations: BASE,
+    changedTokenNames: MAIL_CHANGED_TOKEN_NAMES,
   });
 }
 
@@ -97,11 +103,27 @@ describe('buildModifierContextCssFiles', () => {
       context: 'infomaniak',
       declarations: BASE,
       baseDeclarations: BASE,
+      changedTokenNames: new Set<string>(),
     });
 
     expect(files.attr).toContain('Do not edit directly, this file was auto-generated.');
     expect(files.attr).not.toContain('--esds-');
     expect(files.root).not.toContain('--esds-');
+  });
+
+  it('keeps base-equal declarations for tokens a sibling context changes, as explicit resets', () => {
+    const { attr } = buildModifierContextCssFiles({
+      modifier: 'product',
+      context: 'infomaniak',
+      declarations: BASE,
+      baseDeclarations: BASE,
+      changedTokenNames: new Set(['--esds-color-gray-500']),
+    });
+
+    expect(attr).toContain('--esds-color-gray-500: #888888;');
+    expect(attr).not.toContain('--esds-color-background-brand:');
+    expect(attr).not.toContain('--esds-color-background-brand-infomaniak:');
+    expect(attr).not.toContain('--esds-button-background-color:');
   });
 
   it('includes context-only declarations absent from the base', () => {
@@ -113,6 +135,7 @@ describe('buildModifierContextCssFiles', () => {
         { name: '--esds-color-context-only', value: 'var(--esds-color-pink-600)' },
       ],
       baseDeclarations: BASE,
+      changedTokenNames: new Set<string>(),
     });
 
     expect(attr).toContain('--esds-color-context-only: var(--esds-color-pink-600);');
@@ -124,6 +147,7 @@ describe('buildModifierContextCssFiles', () => {
       context: 'mail',
       declarations: [...MAIL, { ...MAIL[1]!, description: 'A different comment, same value.' }],
       baseDeclarations: BASE,
+      changedTokenNames: MAIL_CHANGED_TOKEN_NAMES,
     });
 
     expect(attr).not.toContain('--esds-color-background-brand-infomaniak:');
