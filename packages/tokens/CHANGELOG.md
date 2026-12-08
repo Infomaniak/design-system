@@ -1,5 +1,41 @@
 # Changelog
 
+## 0.11.0 (2026-12-08)
+
+### Minor Changes
+
+- [#530](https://github.com/Infomaniak/design-system/pull/530) [`151ba3b`](https://github.com/Infomaniak/design-system/commit/151ba3bf031bdb6935c019a0fcbaf2ff3674e7fa): **Breaking:** brand background and foreground tokens now come in three dimensions, mirroring the data-viz palette. Existing values become `dim1`:
+
+  - `color.background.brand` → `color.background.brand.dim1` (`--esds-color-background-brand` → `--esds-color-background-brand-dim1`)
+  - `color.content.on.brand` → `color.content.on.brand.dim1` (`--esds-color-content-on-brand` → `--esds-color-content-on-brand-dim1`)
+  - Per-product tokens follow the same rule, e.g. `color.background.brand.mail` → `color.background.brand.mail.dim1`.
+
+  New tokens:
+
+  - `color.background.brand.dim2` / `dim3`: soft and subtle brand backgrounds.
+  - `color.content.on.brand.dim2` / `dim3`: foreground colors for those backgrounds.
+  - `color.border.on.brand.dim1` / `dim2` / `dim3`: borders placed on brand backgrounds (`dim1` is transparent).
+
+  All of them resolve per product through the `product` modifier. `color.border.brand` and `color.content.brand` are unchanged. The button tokens now reference `dim1`, so buttons look the same.
+
+- [#527](https://github.com/Infomaniak/design-system/pull/527) [`b2bf5a5`](https://github.com/Infomaniak/design-system/commit/b2bf5a5508ee3ef725f9632ea9f24d252b484066): Add `kbd-size` modifiers (`medium`, `large`) to scale the `esds-kbd` key cap — typography, padding and gap — applied with the new `data-esds-kbd-size` attribute. `medium` is the default and can also be set explicitly. The default key gap is tightened from 4px to 2px.
+
+- [#533](https://github.com/Infomaniak/design-system/pull/533) [`d2d2f5b`](https://github.com/Infomaniak/design-system/commit/d2d2f5b6b083b8262ae4b4ba605d7580d330ba59): Modifier scopes (theme, product, …) now re-resolve token aliases per element: a modifier applied to an element also applies to all its descendants, whatever the nesting order, without redeclaring the tokens that depend on the overridden ones. Modifier CSS files now only contain the values the context actually changes, making them smaller. Aliases never overridden by any modifier stay declared once on `:root`.
+
+- [#524](https://github.com/Infomaniak/design-system/pull/524) [`0bc75fd`](https://github.com/Infomaniak/design-system/commit/0bc75fd0337bc9237dd34e4dcca838d4dabed4fd): **Breaking:** renamed three primitive color hues to match the Figma Token Core naming. Color values are unchanged, only names move:
+
+  - `color.indigo.*` → `color.cobalt.*`
+  - `color.purple.*` → `color.indigo.*`
+  - `color.violet.*` → `color.purple.*`
+
+  The violet data-viz palette is renamed accordingly: `color.{background,border,content}.dataviz.violet.*` and `color.{border,content}.on.dataviz.violet.*` become `…dataviz.purple.*`, and the `violet` dataviz context becomes `purple`.
+
+  Semantic brand tokens (kDrive, Security, Contacts, visited links) keep their names and colors. If you use the primitive CSS variables directly, update them: `--esds-color-indigo-*` now holds the former purple values and `--esds-color-purple-*` the former violet values.
+
+### Patch Changes
+
+- [#554](https://github.com/Infomaniak/design-system/pull/554) [`64ba6e5`](https://github.com/Infomaniak/design-system/commit/64ba6e55dba86497255e264fa84ed73034b72286): Updated the `pink` color palette (50–950) to match the Figma Token Core. Every token built on it picks up the new values, including the Mail brand colors and the pink data-viz colors.
+
 ## 0.10.0 (2026-11-18)
 
 ### Minor Changes
