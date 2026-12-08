@@ -39,7 +39,6 @@ function fakePayload(config: PlaygroundProjectManifest): string {
   return `p-${contents.replace(/[^a-zA-Z0-9]+/g, '')}`;
 }
 
-/** Injected encoder emitting `fakePayload` so tests can predict the URL. */
 const fakeEncode = vi.fn(async (config: PlaygroundProjectManifest): Promise<string | undefined> =>
   fakePayload(config),
 );
