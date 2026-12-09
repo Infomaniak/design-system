@@ -14,114 +14,113 @@ export interface ShareUrlSyncOptions {
   decode?: typeof decodeConfig;
 }
 
-export interface ShareUrlSync {
-  applyHash(): Promise<void>;
-  /**
-   * The current project serialized at call time — the address bar's hash only
-   * follows after the debounce.
-   */
-  shareUrl(): Promise<string>;
-  reset(): void;
-}
-
 const HASH_DEBOUNCE_MS = 400;
 
-export function createShareUrlSync(
-  project: ShareableProject,
-  options: ShareUrlSyncOptions,
-): ShareUrlSync {
-  const {
-    defaultConfig,
-    debounceMs = HASH_DEBOUNCE_MS,
-    encode = encodeConfig,
-    decode = decodeConfig,
-  } = options;
-
-  const currentUrl = (): string => location.pathname + location.search + location.hash;
+export class ShareUrlSync {
+  readonly #project: ShareableProject;
+  readonly #defaultConfig: PlaygroundProjectManifest;
+  readonly #debounceMs: number;
+  readonly #encode: typeof encodeConfig;
+  readonly #decode: typeof decodeConfig;
 
   /*
    * URL of the loaded state: when the files return to it, the URL must go back
    * too — re-encoding is not guaranteed to reproduce the hash they loaded from.
    */
-  let pristineUrl = currentUrl();
-  let loaded = false;
+  #pristineUrl: string;
+  #loaded = false;
+  #hashTimeout: number | undefined = undefined;
+  #latestEncode = 0;
+  #latestDecode = 0;
 
-  let hashTimeout: number | undefined = undefined;
-  let latestEncode = 0;
-  let latestDecode = 0;
+  constructor(project: ShareableProject, options: ShareUrlSyncOptions) {
+    this.#project = project;
+    this.#defaultConfig = options.defaultConfig;
+    this.#debounceMs = options.debounceMs ?? HASH_DEBOUNCE_MS;
+    this.#encode = options.encode ?? encodeConfig;
+    this.#decode = options.decode ?? decodeConfig;
+    this.#pristineUrl = this.#currentUrl();
+    project.addEventListener('compileDone', () => this.#onCompileDone());
+  }
 
-  const load = (config: PlaygroundProjectManifest): void => {
-    project.config = config;
-    loaded = true;
-    pristineUrl = currentUrl();
-  };
+  // Our own `replaceState` updates don't fire `hashchange`, so there is no loop.
+  async applyHash(): Promise<void> {
+    const request = ++this.#latestDecode;
+    const incomingConfig = await this.#decode(location.hash);
+    // Ignore stale decodes when several hash changes race.
+    if (request !== this.#latestDecode) {
+      return;
+    }
+    if (incomingConfig !== undefined) {
+      this.#load(incomingConfig);
+    } else if (!this.#loaded) {
+      // Nothing is loaded yet (initial page load).
+      this.#load(structuredClone(this.#defaultConfig));
+    }
+  }
 
-  project.addEventListener('compileDone', () => {
-    window.clearTimeout(hashTimeout);
-    hashTimeout = window.setTimeout(() => {
-      const currentConfig = project.config;
+  /**
+   * The current project serialized at call time — the address bar's hash only
+   * follows after the debounce.
+   */
+  async shareUrl(): Promise<string> {
+    const currentConfig = this.#project.config;
+    if (currentConfig === undefined || !this.#project.modified) {
+      return new URL(this.#pristineUrl, location.href).href;
+    }
+    const payload = await this.#encode(currentConfig);
+    if (payload === undefined) {
+      // No serializable payload (e.g. no CompressionStream): keep the current URL.
+      return location.href;
+    }
+    return new URL(`#${SHARE_HASH_KEY}=${payload}`, location.href).href;
+  }
+
+  reset(): void {
+    // Cancel everything in flight: a late encode must not resurrect the edited
+    // hash, and a pending decode must not overwrite the reset project.
+    window.clearTimeout(this.#hashTimeout);
+    this.#latestEncode++;
+    this.#latestDecode++;
+    history.replaceState(null, '', location.pathname + location.search);
+    this.#load(structuredClone(this.#defaultConfig));
+  }
+
+  #currentUrl(): string {
+    return location.pathname + location.search + location.hash;
+  }
+
+  #load(config: PlaygroundProjectManifest): void {
+    this.#project.config = config;
+    this.#loaded = true;
+    this.#pristineUrl = this.#currentUrl();
+  }
+
+  #onCompileDone(): void {
+    window.clearTimeout(this.#hashTimeout);
+    this.#hashTimeout = window.setTimeout(() => {
+      const currentConfig = this.#project.config;
       if (currentConfig === undefined) {
         return;
       }
-      if (!project.modified) {
+      if (!this.#project.modified) {
         // An in-flight encode must not resurrect the edited snippet in the URL.
-        latestEncode++;
-        if (currentUrl() !== pristineUrl) {
-          history.replaceState(null, '', pristineUrl);
+        this.#latestEncode++;
+        if (this.#currentUrl() !== this.#pristineUrl) {
+          history.replaceState(null, '', this.#pristineUrl);
         }
         return;
       }
-      const request = ++latestEncode;
-      void encode(currentConfig).then((payload) => {
+      const request = ++this.#latestEncode;
+      void this.#encode(currentConfig).then((payload) => {
         // Ignore stale encodings: a newer edit must win.
-        if (payload !== undefined && request === latestEncode) {
+        if (payload !== undefined && request === this.#latestEncode) {
           const url = `#${SHARE_HASH_KEY}=${payload}`;
           if (url !== location.hash) {
             history.replaceState(null, '', url);
           }
         }
       });
-    }, debounceMs);
-  });
-
-  // Our own `replaceState` updates don't fire `hashchange`, so there is no loop.
-  const applyHash = async (): Promise<void> => {
-    const request = ++latestDecode;
-    const incomingConfig = await decode(location.hash);
-    // Ignore stale decodes when several hash changes race.
-    if (request !== latestDecode) {
-      return;
-    }
-    if (incomingConfig !== undefined) {
-      load(incomingConfig);
-    } else if (!loaded) {
-      // Nothing is loaded yet (initial page load).
-      load(structuredClone(defaultConfig));
-    }
-  };
-
-  const shareUrl = async (): Promise<string> => {
-    const currentConfig = project.config;
-    if (currentConfig === undefined || !project.modified) {
-      return new URL(pristineUrl, location.href).href;
-    }
-    const payload = await encode(currentConfig);
-    if (payload === undefined) {
-      // No serializable payload (e.g. no CompressionStream): keep the current URL.
-      return location.href;
-    }
-    return new URL(`#${SHARE_HASH_KEY}=${payload}`, location.href).href;
-  };
-
-  const reset = (): void => {
-    // Cancel everything in flight: a late encode must not resurrect the edited
-    // hash, and a pending decode must not overwrite the reset project.
-    window.clearTimeout(hashTimeout);
-    latestEncode++;
-    latestDecode++;
-    history.replaceState(null, '', location.pathname + location.search);
-    load(structuredClone(defaultConfig));
-  };
-
-  return { applyHash, shareUrl, reset };
+    }, this.#debounceMs);
+  }
 }

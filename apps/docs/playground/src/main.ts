@@ -4,7 +4,7 @@ import 'playground-elements/playground-preview.js';
 import 'playground-elements/playground-project.js';
 import 'playground-elements/playground-tab-bar.js';
 import { DEFAULT_PROJECT_FILES, type PlaygroundProjectManifest } from './default-template.ts';
-import { createShareUrlSync } from './share-url.ts';
+import { ShareUrlSync } from './share-url.ts';
 import './theme.css';
 
 /**
@@ -27,7 +27,7 @@ project.sandboxBaseUrl = PLAYGROUND_SANDBOX_BASE_URL;
 
 const defaultConfig: PlaygroundProjectManifest = { files: structuredClone(DEFAULT_PROJECT_FILES) };
 
-const shareUrlSync = createShareUrlSync(project, { defaultConfig });
+const shareUrlSync = new ShareUrlSync(project, { defaultConfig });
 window.addEventListener('hashchange', () => {
   void shareUrlSync.applyHash();
 });

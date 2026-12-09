@@ -1,12 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { PlaygroundProjectManifest } from './default-template.ts';
 import { decodeConfig } from './encode-config.ts';
-import {
-  createShareUrlSync,
-  type ShareableProject,
-  type ShareUrlSync,
-  type ShareUrlSyncOptions,
-} from './share-url.ts';
+import { ShareUrlSync, type ShareableProject, type ShareUrlSyncOptions } from './share-url.ts';
 
 const DEFAULT_CONFIG: PlaygroundProjectManifest = {
   files: { 'index.html': { content: '<body>Default</body>' } },
@@ -54,7 +49,7 @@ function createSync(overrides: Partial<Omit<ShareUrlSyncOptions, 'defaultConfig'
   sync: ShareUrlSync;
 } {
   const project = new FakeProject();
-  const sync = createShareUrlSync(project, { defaultConfig: DEFAULT_CONFIG, ...overrides });
+  const sync = new ShareUrlSync(project, { defaultConfig: DEFAULT_CONFIG, ...overrides });
   return { project, sync };
 }
 
@@ -70,7 +65,7 @@ afterEach(() => {
   vi.useRealTimers();
 });
 
-describe('createShareUrlSync', () => {
+describe('ShareUrlSync', () => {
   describe('applyHash', () => {
     it('should load the fallback without touching the URL when no snippet is present', async () => {
       const { project, sync } = createSync();
