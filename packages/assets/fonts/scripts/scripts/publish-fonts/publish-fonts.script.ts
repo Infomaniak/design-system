@@ -35,6 +35,7 @@ await runScript('publish-fonts', async (logger: Logger): Promise<void> => {
       logger,
       prerelease: publishConfig.mode !== 'prod',
       zip: true,
+      skipIfExists: true,
     });
   });
 });
