@@ -5,6 +5,8 @@ import { customElementVsCodePlugin } from 'custom-element-vs-code-integration';
 import { scanCustomAttributeSources } from './cem/custom-attribute-sources.ts';
 import { customAttributesIdePlugin } from './cem/custom-attributes-ide-contributions/custom-attributes-ide-contributions.plugin.ts';
 
+const customAttributeSources = scanCustomAttributeSources();
+
 export default {
   globs: ['src/**/*.component.ts', 'src/**/*.attr.ts'],
   outdir: '.',
@@ -30,7 +32,7 @@ export default {
       fileName: 'generated-jsx-types.d.ts',
       stronglyTypedEvents: true,
       globalTypePath: '@infomaniak-design-system/components',
-      exclude: scanCustomAttributeSources().map((customAttribute) => customAttribute.className),
+      exclude: customAttributeSources.map((customAttribute) => customAttribute.className),
     }),
     // https://www.npmjs.com/package/custom-element-jet-brains-integration
     // Generate JetBrains IDEs support -> web-types.json
@@ -48,6 +50,7 @@ export default {
     // native elements (e.g. `<a esds-button>`). Must stay AFTER the plugins generating those files.
     customAttributesIdePlugin({
       outdir: './dist',
+      sources: customAttributeSources,
     }),
   ],
   overrideModuleCreation({ ts, globs }) {

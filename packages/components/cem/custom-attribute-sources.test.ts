@@ -107,6 +107,20 @@ describe('custom-attribute-sources', () => {
         hostElements: ['a'],
         attributes: [],
       });
+      expect(textLink!.value).toBeUndefined();
+    });
+
+    it('parses the value of the shipped value-bearing attributes', () => {
+      const sources: readonly CustomAttributeSource[] = scanCustomAttributeSources();
+
+      expect(sources.find(({ className }) => className === 'EsdsBodyAttr')!.value).toEqual({
+        type: "'xs' | 'sm' | 'md' | 'lg'",
+        description: 'Selects the body text size (default: md)',
+      });
+      expect(sources.find(({ className }) => className === 'EsdsHeadingAttr')!.value).toEqual({
+        type: "'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl'",
+        description: 'Selects the heading text size (default: md)',
+      });
     });
 
     it('parses a fixture with a multi-class file and a non-attr declaration in between', () => {
@@ -162,6 +176,33 @@ describe('custom-attribute-sources', () => {
       expect(sources[0]!.attributes).toEqual([
         { name: 'baz', type: 'boolean', description: 'Enables baz\nwith a continuation line.' },
       ]);
+    });
+
+    it('parses a fixture with a @value tag and a continuation line', () => {
+      writeAttrSource(
+        'esds-foo.attr.ts',
+        [
+          '/**',
+          ' * A value-bearing attribute.',
+          ' *',
+          ' * @host a',
+          " * @value {'xs' | 'sm'} - Selects the foo size",
+          ' * (default: xs).',
+          ' */',
+          'export class EsdsFooAttr {',
+          "  static define(): void { registry.defineOptionally('esds-foo', EsdsFooAttr); }",
+          '}',
+        ].join('\n'),
+      );
+
+      const sources: readonly CustomAttributeSource[] = scanCustomAttributeSources({
+        srcDir: tmpDir,
+      });
+
+      expect(sources[0]!.value).toEqual({
+        type: "'xs' | 'sm'",
+        description: 'Selects the foo size\n(default: xs).',
+      });
     });
 
     it.each([
@@ -267,6 +308,19 @@ describe('custom-attribute-sources', () => {
           '}',
         ].join('\n'),
         expectedError: 'Malformed @attr tag of EsdsFooAttr',
+      },
+      {
+        name: 'a malformed @value tag',
+        content: [
+          '/**',
+          ' * @host a',
+          " * @value 'xs' | 'sm'",
+          ' */',
+          'export class EsdsFooAttr {',
+          "  static define(): void { registry.defineOptionally('esds-foo', EsdsFooAttr); }",
+          '}',
+        ].join('\n'),
+        expectedError: 'Malformed @value tag of EsdsFooAttr',
       },
       {
         name: 'an @attr tag documenting the attribute enabled by the class itself',
