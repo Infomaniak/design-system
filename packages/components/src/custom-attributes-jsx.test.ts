@@ -38,11 +38,13 @@ describe('custom attributes JSX typings', () => {
     type BodyProps = ComponentProps<'p'>;
     type HeadingProps = ComponentProps<'h3'>;
 
-    // `esds-body` and `esds-heading` select the typography size via their value (the bare
-    // attribute defaults to `md`), so their value-bearing form is typed with the supported sizes.
-    expectTypeOf<BodyProps['esds-body']>().toEqualTypeOf<'xs' | 'sm' | 'md' | 'lg' | undefined>();
+    // `esds-body` and `esds-heading` select the typography size via their value; the empty string
+    // (bare attribute) applies the default `md` styling of each attribute.
+    expectTypeOf<BodyProps['esds-body']>().toEqualTypeOf<
+      '' | 'xs' | 'sm' | 'md' | 'lg' | undefined
+    >();
     expectTypeOf<HeadingProps['esds-heading']>().toEqualTypeOf<
-      'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | undefined
+      '' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | undefined
     >();
   });
 
@@ -90,6 +92,9 @@ describe('custom attributes JSX typings', () => {
   });
 
   it('accepts the documented value-bearing usages and rejects invalid values', () => {
+    // The empty string is the bare-attribute form applying the default `md` styling.
+    const defaultSizeBody: ComponentProps<'p'> = { 'esds-body': '' };
+    const defaultSizeHeading: ComponentProps<'h3'> = { 'esds-heading': '' };
     const validBody: ComponentProps<'p'> = { 'esds-body': 'md' };
     const validHeading: ComponentProps<'h3'> = { 'esds-heading': '2xl' };
 
@@ -98,6 +103,8 @@ describe('custom attributes JSX typings', () => {
     // @ts-expect-error - 'huge' is not a valid heading text size
     const invalidHeading: ComponentProps<'h3'> = { 'esds-heading': 'huge' };
 
+    void defaultSizeBody;
+    void defaultSizeHeading;
     void validBody;
     void validHeading;
     void invalidBody;

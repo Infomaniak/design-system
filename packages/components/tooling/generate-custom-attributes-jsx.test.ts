@@ -64,16 +64,16 @@ describe('generate-custom-attributes-jsx', () => {
         createSource({
           tagName: 'esds-foo',
           value: {
-            type: "'xs' | 'sm' | 'md'",
-            description: 'Selects the foo size',
+            type: "'' | 'xs' | 'sm' | 'md'",
+            description: 'Selects the foo size (empty string: default size, md)',
           },
         }),
       ]);
 
       expect(content).toContain(
-        '  /** Applies the `esds-foo` custom attribute. Selects the foo size */',
+        '  /** Applies the `esds-foo` custom attribute. Selects the foo size (empty string: default size, md) */',
       );
-      expect(content).toContain("  'esds-foo'?: 'xs' | 'sm' | 'md' | undefined;");
+      expect(content).toContain("  'esds-foo'?: '' | 'xs' | 'sm' | 'md' | undefined;");
       expect(content).not.toContain('esds-foo=""');
     });
 

@@ -114,12 +114,12 @@ describe('custom-attribute-sources', () => {
       const sources: readonly CustomAttributeSource[] = scanCustomAttributeSources();
 
       expect(sources.find(({ className }) => className === 'EsdsBodyAttr')!.value).toEqual({
-        type: "'xs' | 'sm' | 'md' | 'lg'",
-        description: 'Selects the body text size (default: md)',
+        type: "'' | 'xs' | 'sm' | 'md' | 'lg'",
+        description: 'Selects the body text size (empty string: default size, md)',
       });
       expect(sources.find(({ className }) => className === 'EsdsHeadingAttr')!.value).toEqual({
-        type: "'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl'",
-        description: 'Selects the heading text size (default: md)',
+        type: "'' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl'",
+        description: 'Selects the heading text size (empty string: default size, md)',
       });
     });
 

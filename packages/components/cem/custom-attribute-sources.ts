@@ -18,7 +18,9 @@ import { fileURLToPath } from 'node:url';
  *   `boolean`.
  * - `@value {<type>} - <description>` (optional): the value accepted by the attribute enabled by
  *   the class itself (e.g. `@value {'xs' | 'sm'} - Selects the text size`). Without it, the
- *   attribute is a presence flag used without value.
+ *   attribute is a presence flag used without value. The type may include the empty string when
+ *   the bare attribute applies a styling of its own (e.g. the default size of the typography
+ *   attributes).
  *
  * The scanner is synchronous so it can be used from the CEM analyzer configuration.
  */
