@@ -16,6 +16,11 @@ import { fileURLToPath } from 'node:url';
  * - `@attr {<type>} <name> - <description>` (optional): an additional attribute accepted on the
  *   host elements. The type is optional; attributes without one are presence flags typed as
  *   `boolean`.
+ * - `@value {<type>} - <description>` (optional): the value accepted by the attribute enabled by
+ *   the class itself (e.g. `@value {'xs' | 'sm'} - Selects the text size`). Without it, the
+ *   attribute is a presence flag used without value. The type may include the empty string when
+ *   the bare attribute applies a styling of its own (e.g. the default size of the typography
+ *   attributes).
  *
  * The scanner is synchronous so it can be used from the CEM analyzer configuration.
  */
@@ -60,6 +65,22 @@ export interface CustomAttributeSourceAttribute {
 }
 
 /**
+ * The value accepted by the attribute enabled by a custom attribute class itself, from its
+ * `@value` JSDoc tag (e.g. the text size selected by `esds-body="md"`).
+ */
+export interface CustomAttributeValueSource {
+  /**
+   * Type of the value as declared in the JSDoc tag (e.g. `'xs' | 'sm' | 'md' | 'lg'`).
+   */
+  readonly type: string;
+
+  /**
+   * Description of the value.
+   */
+  readonly description: string;
+}
+
+/**
  * A custom attribute class declared in a `*.attr.ts` source file.
  */
 export interface CustomAttributeSource {
@@ -96,6 +117,12 @@ export interface CustomAttributeSource {
    * implied for every custom attribute.
    */
   readonly attributes: readonly CustomAttributeSourceAttribute[];
+
+  /**
+   * Value accepted by the attribute enabled by the class itself, from its `@value` JSDoc tag, or
+   * `undefined` when the attribute is a presence flag (e.g. `esds-button`).
+   */
+  readonly value: CustomAttributeValueSource | undefined;
 }
 
 /* PARSING */
@@ -110,6 +137,8 @@ const CLASS_PATTERN: RegExp =
 const TAG_PATTERN: RegExp = /^@(\S+)[ \t]*(.*)$/;
 
 const ATTR_TAG_PATTERN: RegExp = /^(?:\{(.+?)\}[ \t]+)?(\S+?)(?:[ \t]+-[ \t]+(.*))?$/;
+
+const VALUE_TAG_PATTERN: RegExp = /^\{(.+?)\}(?:[ \t]+-[ \t]+(.*))?$/;
 
 const DEFINE_CALL_PATTERN: RegExp = /define(?:Optionally)?\([ \t]*'([^']+)'/g;
 
@@ -229,6 +258,33 @@ function parseAttribute(
 }
 
 /**
+ * Parses a `@value` tag text (e.g. `{'xs' | 'sm'} - Selects the text size`). Continuation lines
+ * are appended to the description.
+ */
+function parseValue(text: string, filePath: string, className: string): CustomAttributeValueSource {
+  const [firstLine, ...continuationLines]: readonly string[] = text.split('\n');
+  const match: RegExpMatchArray | null = VALUE_TAG_PATTERN.exec(firstLine ?? '');
+
+  if (match === null) {
+    throw new Error(
+      `Malformed @value tag of ${className} (${filePath}): expected "@value {<type>} - <description>", got "@value ${firstLine}"`,
+    );
+  }
+
+  const description: string = [
+    (match[2] ?? '').trim(),
+    ...continuationLines.map((line) => line.trim()),
+  ]
+    .filter((part) => part.length > 0)
+    .join('\n');
+
+  return {
+    type: match[1]!,
+    description,
+  };
+}
+
+/**
  * Parses every custom attribute class declared in a `*.attr.ts` source.
  */
 function parseCustomAttributeSources(
@@ -271,6 +327,7 @@ function parseCustomAttributeSources(
     let summary: string = '';
     let elementName: string | undefined;
     let hostElements: readonly HostElement[] | undefined;
+    let value: CustomAttributeValueSource | undefined;
     const attributes: CustomAttributeSourceAttribute[] = [];
 
     for (const { tag, text } of docblock.tags) {
@@ -282,6 +339,8 @@ function parseCustomAttributeSources(
         hostElements = parseHostElements(text, filePath, className);
       } else if (tag === 'attr') {
         attributes.push(parseAttribute(text, filePath, className));
+      } else if (tag === 'value') {
+        value = parseValue(text, filePath, className);
       }
     }
 
@@ -311,6 +370,7 @@ function parseCustomAttributeSources(
       description: docblock.description,
       hostElements,
       attributes,
+      value,
     });
   }
 

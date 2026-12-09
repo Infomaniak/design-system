@@ -34,6 +34,20 @@ describe('custom attributes JSX typings', () => {
     expectTypeOf<ComponentProps<'kbd'>>().toHaveProperty('esds-kbd');
   });
 
+  it('types the value-bearing custom attributes with their documented sizes', () => {
+    type BodyProps = ComponentProps<'p'>;
+    type HeadingProps = ComponentProps<'h3'>;
+
+    // `esds-body` and `esds-heading` select the typography size via their value; the empty string
+    // (bare attribute) applies the default `md` styling of each attribute.
+    expectTypeOf<BodyProps['esds-body']>().toEqualTypeOf<
+      '' | 'xs' | 'sm' | 'md' | 'lg' | undefined
+    >();
+    expectTypeOf<HeadingProps['esds-heading']>().toEqualTypeOf<
+      '' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | undefined
+    >();
+  });
+
   it('restricts the custom attributes to the elements accepted at runtime', () => {
     expectTypeOf<ComponentProps<'div'>>().not.toHaveProperty('esds-button');
     expectTypeOf<ComponentProps<'div'>>().not.toHaveProperty('esds-avatar-button');
@@ -75,6 +89,26 @@ describe('custom attributes JSX typings', () => {
     void booleanLoading;
     void invalidType;
     void invalidSize;
+  });
+
+  it('accepts the documented value-bearing usages and rejects invalid values', () => {
+    // The empty string is the bare-attribute form applying the default `md` styling.
+    const defaultSizeBody: ComponentProps<'p'> = { 'esds-body': '' };
+    const defaultSizeHeading: ComponentProps<'h3'> = { 'esds-heading': '' };
+    const validBody: ComponentProps<'p'> = { 'esds-body': 'md' };
+    const validHeading: ComponentProps<'h3'> = { 'esds-heading': '2xl' };
+
+    // @ts-expect-error - 'banana' is not a valid body text size
+    const invalidBody: ComponentProps<'p'> = { 'esds-body': 'banana' };
+    // @ts-expect-error - 'huge' is not a valid heading text size
+    const invalidHeading: ComponentProps<'h3'> = { 'esds-heading': 'huge' };
+
+    void defaultSizeBody;
+    void defaultSizeHeading;
+    void validBody;
+    void validHeading;
+    void invalidBody;
+    void invalidHeading;
   });
 
   it('keeps the native attribute typings untouched', () => {

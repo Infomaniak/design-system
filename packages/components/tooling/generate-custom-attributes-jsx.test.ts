@@ -16,6 +16,7 @@ function createSource(overrides: Partial<CustomAttributeSource> = {}): CustomAtt
     description: 'A custom attribute for styling foo.',
     hostElements: ['button'],
     attributes: [],
+    value: undefined,
   };
 
   return { ...source, ...overrides };
@@ -56,6 +57,24 @@ describe('generate-custom-attributes-jsx', () => {
       expect(content).toContain("  'baz'?: '' | undefined;");
       expect(content).toContain('  /** Flavors the foo */');
       expect(content).toContain("  'data-esds-foo-flavor'?: 'sweet' | 'salty' | undefined;");
+    });
+
+    it('types a value-bearing tag attribute with its documented union of values', () => {
+      const content: string = renderCustomAttributesJsx([
+        createSource({
+          tagName: 'esds-foo',
+          value: {
+            type: "'' | 'xs' | 'sm' | 'md'",
+            description: 'Selects the foo size (empty string: default size, md)',
+          },
+        }),
+      ]);
+
+      expect(content).toContain(
+        '  /** Applies the `esds-foo` custom attribute. Selects the foo size (empty string: default size, md) */',
+      );
+      expect(content).toContain("  'esds-foo'?: '' | 'xs' | 'sm' | 'md' | undefined;");
+      expect(content).not.toContain('esds-foo=""');
     });
 
     it('describes the host elements of each source', () => {
@@ -167,8 +186,12 @@ describe('generate-custom-attributes-jsx', () => {
     it('generates the typings of every scanned custom attribute', async () => {
       const generatedContent: string = await generateCustomAttributesJsx();
 
-      for (const { tagName } of scanCustomAttributeSources()) {
-        expect(generatedContent).toContain(`'${tagName}'?: '' | undefined;`);
+      for (const { tagName, value } of scanCustomAttributeSources()) {
+        expect(generatedContent).toContain(
+          value === undefined
+            ? `'${tagName}'?: '' | undefined;`
+            : `'${tagName}'?: ${value.type} | undefined;`,
+        );
       }
     });
   });
