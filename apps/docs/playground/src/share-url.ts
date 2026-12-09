@@ -44,6 +44,7 @@ export function createShareUrlSync(
    * too — re-encoding is not guaranteed to reproduce the hash they loaded from.
    */
   let pristineUrl = currentUrl();
+  let loaded = false;
 
   let hashTimeout: number | undefined = undefined;
   let latestEncode = 0;
@@ -51,6 +52,7 @@ export function createShareUrlSync(
 
   const load = (config: PlaygroundProjectManifest): void => {
     project.config = config;
+    loaded = true;
     pristineUrl = currentUrl();
   };
 
@@ -92,7 +94,7 @@ export function createShareUrlSync(
     }
     if (incomingConfig !== undefined) {
       load(incomingConfig);
-    } else if (project.config === undefined) {
+    } else if (!loaded) {
       // Nothing is loaded yet (initial page load).
       load(structuredClone(defaultConfig));
     }

@@ -80,6 +80,14 @@ describe('createShareUrlSync', () => {
       expect(url()).toBe(BASE_PATH);
     });
 
+    it('should load the fallback even when the element reports an empty config', async () => {
+      const { project, sync } = createSync();
+      // The real element reports an empty config until loaded — never undefined.
+      project.config = { files: {} };
+      await sync.applyHash();
+      expect(project.config).toEqual(DEFAULT_CONFIG);
+    });
+
     it('should load the decoded snippet over the fallback when the hash carries one', async () => {
       history.replaceState(null, '', `${BASE_PATH}${SHARED_HASH}`);
       const decode = vi.fn(async (hash: string) =>
