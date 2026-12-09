@@ -24,6 +24,7 @@ import {
   type ModifierContextCssFiles,
 } from './helpers/build-modifier-context-css-files/build-modifier-context-css-files.ts';
 import { computeDynamicTokenNames } from './helpers/compute-dynamic-token-names/compute-dynamic-token-names.ts';
+import { computeModifierChangedTokenNames } from './helpers/compute-modifier-changed-token-names/compute-modifier-changed-token-names.ts';
 import { CSS_AUTO_GENERATED_FILE_HEADER } from './helpers/css-variable-declarations-to-two-block-string/css-variable-declarations-to-two-block-string.ts';
 
 export interface BuildCssTokensOptions {
@@ -84,10 +85,15 @@ export function buildCssTokens({
         await logger.asyncTask(modifier, async (logger: Logger): Promise<void> => {
           const modifierOutputDirectory: string = `${modifiersOutputDirectory}/${modifier}`;
 
-          await logger.asyncTask('context', async (logger: Logger): Promise<void> => {
-            for (const [context, collection] of contexts.entries()) {
-              await logger.asyncTask(context, async (): Promise<void> => {
-                const declarations: CssVariableDeclaration[] = Array.from(
+          const declarationsByContext: Map<string, readonly CssVariableDeclaration[]> = new Map(
+            Array.from(
+              contexts.entries(),
+              ([context, collection]: readonly [string, DesignTokensCollection]): readonly [
+                string,
+                readonly CssVariableDeclaration[],
+              ] => [
+                context,
+                Array.from(
                   collection.tokens(),
                   (token: GenericDesignTokensCollectionToken): CssVariableDeclaration =>
                     designTokensCollectionTokenToCssVariableDeclaration(
@@ -97,13 +103,31 @@ export function buildCssTokens({
                       },
                       cssOptions,
                     ),
-                );
+                ),
+              ],
+            ),
+          );
 
+          // Tokens another context of the same modifier overrides: every
+          // context file must keep declaring them (even when its own value is
+          // identical to the base) so a nested scope of this context resets
+          // the inherited override. Context-only tokens (absent from the
+          // base) are deliberately excluded: no reset can ever be needed for
+          // a token the base never declares.
+          const changedTokenNames: ReadonlySet<string> = computeModifierChangedTokenNames({
+            baseDeclarations,
+            contextDeclarations: declarationsByContext,
+          });
+
+          await logger.asyncTask('context', async (logger: Logger): Promise<void> => {
+            for (const [context, declarations] of declarationsByContext.entries()) {
+              await logger.asyncTask(context, async (): Promise<void> => {
                 const files: ModifierContextCssFiles = buildModifierContextCssFiles({
                   modifier,
                   context,
                   declarations,
                   baseDeclarations,
+                  changedTokenNames,
                 });
 
                 await Promise.all([
