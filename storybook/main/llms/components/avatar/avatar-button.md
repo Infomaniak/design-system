@@ -17,6 +17,7 @@ EsdsAvatarButtonAttr.define();
 ```html
 <button
   esds-avatar-button
+  type="button"
   data-esds-avatar-size="large"
 >
   <esds-avatar
@@ -43,8 +44,11 @@ It inherits the same behavior and properties as the [esds-button](../button.md).
 
 | Name | Type | Default | Required | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| disabled | — | — | No | Disables the button |
-| loading | — | — | No | No loading state |
+| disabled | boolean | — | No | Disables the button |
+| loading | — | — | No | Displays a loading state on the button |
+| square | — | — | No | Removes the padding and forces a square icon-only button |
+| data-esds-button-type | 'primary' \| 'primary-destructive' \| 'secondary' \| 'secondary-destructive' \| 'ghost-primary' \| 'ghost-secondary' \| 'ghost-destructive' | — | No | Applies a button type (`primary`, `secondary`, `ghost-*`, …) |
+| data-esds-button-size | 'small' \| 'medium' \| 'large' | — | No | Applies a button size (`small`, `medium`, `large`) |
 
 ## Examples
 

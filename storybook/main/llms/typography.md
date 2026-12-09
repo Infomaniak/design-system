@@ -26,7 +26,7 @@ It is available in different font weights.
 </table>
 
 > Installing the font locally to use it in Figma or another desktop app? Follow the
-> [Install the Font](designers-guide/install-the-font.md) guide.
+> [Install the Font](designers-guide/getting-started/install-the-font.md) guide.
 
 ### Usage
 
@@ -46,6 +46,17 @@ The fonts are distributed by our S3 server: `https://fonts.storage.infomaniak.co
 ```css
 @import 'https://fonts.storage.infomaniak.com/design-system/latest/infomaniak-sans.min.css';
 ```
+
+### Content Security Policy (Optional)
+
+Most Infomaniak applications enforce a strict Content Security Policy (CSP). Since the font is fetched from our S3 server, add its host to the `style-src` and `font-src` directives:
+
+```txt
+style-src 'self' https://fonts.storage.infomaniak.com;
+font-src 'self' https://fonts.storage.infomaniak.com;
+```
+
+If your application uses the shared `docker/default.conf` template, add the host to the `$CSP_STYLE` and `$CSP_FONT` variables.
 
 ### Applying the font
 
