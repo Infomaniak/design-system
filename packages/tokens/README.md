@@ -110,6 +110,9 @@ They're assembled into a list of tokens to apply styles to elements.
   - Each `context` can only be used once per modifier.
   - Multiple `modifiers` can be combined to create the final set of tokens.
 
+> [!WARNING]
+> Do **not** nest two scopes of the same modifier (e.g. `theme="light"` inside `theme="dark"`): the modifier contexts are applied with attribute selectors of equal specificity, so when both scopes match an element the **last-imported context file wins, regardless of the DOM nesting**. CSS cannot express "the nearest scope wins" without `@scope`; nesting a scope of the same modifier inside another one is therefore not supported (evaluated in [#555](https://github.com/Infomaniak/design-system/issues/555)).
+
 ### Example
 
 - `modifiers`:
@@ -167,11 +170,22 @@ The tokens are published as a npm package: `@infomaniak-design-system/tokens`.
 
 The `css/tokens.root.css` file contains all the _base_ tokens as CSS variables and must be imported in every project.
 
-The `css/modifiers/<modifier>/<context>.(root|attr).css` contains the tokens for the given modifier and context.
+The `css/modifiers/<modifier>/<context>.(root|attr).css` contains the tokens the given modifier and context **actually change** (their value differs from the base), plus explicit **reset declarations**: tokens another context of the same modifier overrides are re-declared with this context's value even when it is identical to the base, so a scope of this context nested inside another context's scope stops the inherited override. A token merely referencing a changed token is not re-emitted, it re-resolves itself.
+
+The generated CSS distinguishes two kinds of tokens:
+
+- **Leaf tokens** (literal values) and **static aliases** (aliases whose dependencies are never overridden by any modifier) are declared once, on `:root, :host`: they propagate by inheritance.
+- **Dynamic aliases** (aliases whose dependencies are overridden by at least one modifier) are declared under `:host, :where(*)`: they are re-resolved **per element**, so a modifier applied to a scope affects that element and all its descendants.
 
 > [!NOTE]
-> The `root` suffix contains the tokens wrapped by the selector: `:root, :host`
-> The `attr` suffix contains the tokens wrapped by the attribute selector: `[data-esds-<modifier>="<context>"]`
+> The `root` suffix contains the tokens wrapped by the selector: `:root, :host` (leaves and static aliases) and `:host, :where(*)` (dynamic aliases).
+> The `attr` suffix contains the tokens wrapped by the attribute selector `[data-esds-<modifier>="<context>"]`, followed by a reapplication block `[data-esds-<modifier>="<context>"] :where(*)` so the override reaches every descendant.
+
+> [!WARNING]
+> Do **not** import `tokens.root.css` inside a shadow root: its `:where(*)` block would re-declare the token defaults inside the component and break attribute-based theming. Import it at the document level; values inherit into shadow trees.
+
+> [!NOTE]
+> Do **not** override design system CSS variables directly: modifiers are the only supported override mechanism. Overriding a never-overridden token manually in a subtree is not guaranteed to propagate to the static aliases depending on it, and overriding a dynamic alias manually applies to the element carrying the override but is re-declared per element below it, so it does not reach its descendants. Modifier declarations whose value is identical to the base in every context of the same modifier are ignored by the CSS output; base-equal declarations for tokens changed by a sibling context are kept as explicit resets (see above).
 
 ##### Import
 

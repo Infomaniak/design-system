@@ -19,6 +19,8 @@ export interface EsdsHeadingAttrDefineOptions {
  *
  * @summary EsdsHeadingAttr custom attribute
  * @element esds-heading
+ * @host *
+ * @value {'' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl'} - Selects the heading text size (empty string: default size, md)
  * @cssproperty --esds-heading-margin-block The "block" margin to apply to the element (default: 0, only available for h1..h6).
  * @cssproperty --esds-heading-margin-inline The "inline" margin to apply to the element (default: 0, only available for h1..h6).
  */

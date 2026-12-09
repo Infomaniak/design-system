@@ -19,6 +19,7 @@ export interface EsdsKbdAttrDefineOptions {
  *
  * @summary Kbd attribute
  * @element esds-kbd
+ * @host kbd
  */
 export class EsdsKbdAttr extends CustomAttribute implements CustomAttributeDefinition {
   static define({ registry = AttributeRegistry.root }: EsdsKbdAttrDefineOptions = {}): void {

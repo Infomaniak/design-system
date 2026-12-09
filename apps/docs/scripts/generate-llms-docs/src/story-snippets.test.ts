@@ -541,6 +541,7 @@ describe('real component stories', () => {
       [
         '<button',
         '      esds-button',
+        '      type="button"',
         '      data-esds-button-type="primary"',
         '      data-esds-button-size="medium"',
         '    >',
@@ -559,7 +560,7 @@ describe('real component stories', () => {
         '      Link content',
         '    </a>',
       ].join('\n'),
-      '<button\n      esds-button\n    >\n      Text content\n    </button>',
+      '<button\n      esds-button\n      type="button"\n    >\n      Text content\n    </button>',
       '<button esds-button></button>',
       '<button esds-button></button>',
       [
@@ -574,6 +575,7 @@ describe('real component stories', () => {
         '      </a>',
         '      <button',
         '        esds-button',
+        '        type="button"',
         '        aria-label="open button"',
         '      >',
         '        <esds-icon name="esds:plus"></esds-icon>',
@@ -620,7 +622,7 @@ describe('real component stories', () => {
   it('renders the real kbd stories with host markup', () => {
     const snippets = buildFor('esds-kbd/esds-kbd.attr.stories.ts', KBD_CONTEXT, {});
     expect(snippets[0]?.code).toBe(
-      '<p>\n      Press\n      <kbd\n        esds-kbd>K</kbd>\n      to open the search.\n    </p>',
+      '<p>\n      Press\n      <kbd\n        esds-kbd\n        data-esds-kbd-size="medium">/</kbd>\n      to open the search.\n    </p>',
     );
     expect(snippets).toHaveLength(3);
   });

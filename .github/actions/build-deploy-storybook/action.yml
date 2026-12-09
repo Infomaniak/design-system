@@ -138,7 +138,9 @@ runs:
         STORYBOOK_SHOULD_BUILD: ${{ steps.prepare.outputs.should_build }}
         STORYBOOK_DECISION_REASON: ${{ steps.prepare.outputs.decision_reason }}
         STORYBOOK_CHANGED_FILES_COUNT: ${{ steps.prepare.outputs.changed_files_count }}
-        STORYBOOK_RELEVANT_FILES_JSON: ${{ steps.prepare.outputs.relevant_files_json }}
+        STORYBOOK_RELEVANT_FILES_COUNT: ${{ steps.prepare.outputs.relevant_files_count }}
+        STORYBOOK_RELEVANT_FILES_PREVIEW_JSON: ${{ steps.prepare.outputs.relevant_files_preview_json }}
+        STORYBOOK_RELEVANT_FILES_TRUNCATED: ${{ steps.prepare.outputs.relevant_files_truncated }}
         STORYBOOK_ARTIFACT_NAME: ${{ steps.upload_artifact.outcome == 'success' && (github.event_name == 'pull_request' && steps.prepare.outputs.artifact_name || format('storybook-{0}-{1}', steps.pages.outputs.target || 'manual', github.sha)) || '' }}
         STORYBOOK_ARTIFACT_RETENTION_DAYS: '3'
         STORYBOOK_BUILD_OUTCOME: ${{ steps.build.outcome }}

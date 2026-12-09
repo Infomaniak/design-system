@@ -236,6 +236,41 @@ describe('moveWebTypesElementsToAttributes', () => {
   it('should return false when the document has no elements', () => {
     expect(moveWebTypesElementsToAttributes({}, new Set(['esds-button']))).toBe(false);
   });
+
+  it('should document the accepted value of value-bearing attributes', () => {
+    const document = structuredClone(WEB_TYPES_DOCUMENT);
+    document.contributions!.html!.elements!.unshift({
+      name: 'esds-body',
+      description: 'Body attribute\n\n---\n',
+    });
+
+    expect(
+      moveWebTypesElementsToAttributes(
+        document,
+        new Set(['esds-button', 'esds-body']),
+        new Map([
+          [
+            'esds-body',
+            { type: "'xs' | 'sm' | 'md' | 'lg'", description: 'Selects the body text size' },
+          ],
+        ]),
+      ),
+    ).toBe(true);
+    expect(document.contributions?.html?.attributes).toEqual([
+      {
+        name: 'esds-body',
+        description:
+          "Body attribute\n\n- **value** - Selects the body text size; accepted values: 'xs' | 'sm' | 'md' | 'lg'",
+        value: { kind: 'plain' },
+      },
+      {
+        name: 'esds-button',
+        description:
+          'Button attribute\n\n- **disabled** - Disables the button\n- **loading** - Displays a loading state on the button',
+        value: { kind: 'no-value' },
+      },
+    ]);
+  });
 });
 
 describe('moveVsCodeTagsToGlobalAttributes', () => {
@@ -261,6 +296,34 @@ describe('moveVsCodeTagsToGlobalAttributes', () => {
 
   it('should return false when the document has no tags', () => {
     expect(moveVsCodeTagsToGlobalAttributes({}, new Set(['esds-button']))).toBe(false);
+  });
+
+  it('should fold the accepted value into the description of value-bearing attributes', () => {
+    const document = structuredClone(VS_CODE_DOCUMENT);
+    document.tags!.push({ name: 'esds-heading', description: 'Heading attribute\n---\n' });
+
+    moveVsCodeTagsToGlobalAttributes(
+      document,
+      new Set(['esds-button', 'esds-heading']),
+      new Map([
+        [
+          'esds-heading',
+          { type: "'xs' | 'sm' | 'md'", description: 'Selects the heading text size' },
+        ],
+      ]),
+    );
+
+    expect(document.globalAttributes).toEqual([
+      {
+        name: 'esds-button',
+        description: 'Button attribute\n\n- **disabled** - Disables the button',
+      },
+      {
+        name: 'esds-heading',
+        description:
+          "Heading attribute\n\n- **value** - Selects the heading text size; accepted values: 'xs' | 'sm' | 'md'",
+      },
+    ]);
   });
 });
 
@@ -294,11 +357,28 @@ describe('buildAttributeDescription', () => {
     );
   });
 
+  it('should fold the accepted value of a value-bearing attribute into the description', () => {
+    expect(
+      buildAttributeDescription(
+        { description: 'Body attribute' },
+        {
+          type: "'xs' | 'sm' | 'md' | 'lg'",
+          description: 'Selects the body text size (default: md)',
+        },
+      ),
+    ).toBe(
+      "Body attribute\n\n- **value** - Selects the body text size (default: md); accepted values: 'xs' | 'sm' | 'md' | 'lg'",
+    );
+  });
+
   it('should handle missing description', () => {
     expect(buildAttributeDescription({ attributes: [{ name: 'disabled' }] })).toBe(
       '- **disabled**',
     );
     expect(buildAttributeDescription({})).toBe('');
+    expect(buildAttributeDescription({}, { type: 'string', description: 'Arbitrary value' })).toBe(
+      '- **value** - Arbitrary value; accepted values: string',
+    );
   });
 });
 
@@ -342,6 +422,50 @@ describe('customAttributesIdePlugin', () => {
     customAttributesIdePlugin({ outdir }).packageLinkPhase({ customElementsManifest: {} });
 
     expect(readFileSync(webTypesPath, 'utf8')).toBe(JSON.stringify(WEB_TYPES_DOCUMENT));
+  });
+
+  it('should document the value of value-bearing attributes from the provided sources', () => {
+    const webTypesPath = join(outdir, 'web-types.json');
+    const document = structuredClone(WEB_TYPES_DOCUMENT);
+    document.contributions!.html!.elements!.push({
+      name: 'esds-body',
+      description: 'Body attribute\n\n---\n',
+    });
+    writeFileSync(webTypesPath, JSON.stringify(document));
+
+    customAttributesIdePlugin({
+      outdir,
+      sources: [
+        {
+          className: 'EsdsBodyAttr',
+          tagName: 'esds-body',
+          summary: 'Body attribute',
+          description: 'A custom attribute for applying body text styles to elements.',
+          hostElements: ['*'],
+          attributes: [],
+          value: {
+            type: "'xs' | 'sm' | 'md' | 'lg'",
+            description: 'Selects the body text size',
+          },
+        },
+      ],
+    }).packageLinkPhase({
+      customElementsManifest: {
+        modules: [
+          { declarations: [{ tagName: 'esds-body', superclass: { name: 'CustomAttribute' } }] },
+        ],
+      },
+    });
+
+    const webTypes = JSON.parse(readFileSync(webTypesPath, 'utf8'));
+    expect(webTypes.contributions.html.attributes).toEqual([
+      {
+        name: 'esds-body',
+        description:
+          "Body attribute\n\n- **value** - Selects the body text size; accepted values: 'xs' | 'sm' | 'md' | 'lg'",
+        value: { kind: 'plain' },
+      },
+    ]);
   });
 
   it('should ignore missing IDE files', () => {
