@@ -1,14 +1,27 @@
 import {
+  GENERATION_SWITCH_KEYS,
+  hasAnyGenerationSwitch,
+  type GenerationSwitches,
+} from '../src/generation-options.ts';
+import {
   GENERATED_SUFFIX,
   parseUiMessage,
   type DetectedStrokeVariable,
+  type IconValidation,
   type InvalidReason,
   type PluginMessage,
 } from '../src/messages.ts';
+import {
+  cleanTypedName,
+  ICON_NAME_PREFIX,
+  iconNameRemarks,
+  suggestIconName,
+} from '../src/naming.ts';
+import { FILLED_TAG, parseTags, TAGS_MAX, TAGS_MIN } from '../src/tag-format.ts';
 import { DEFAULT_STROKE_WEIGHTS, type StrokeConfig } from '../src/tokens.ts';
 
 const REASON_LABELS: Record<InvalidReason, string> = {
-  'not-a-component': 'La sélection doit être un Component ou ComponentSet',
+  'not-a-component': 'La sélection doit être un Component, ComponentSet, Frame ou Groupe',
   'already-generated': `Ce composant est déjà généré (contient ${GENERATED_SUFFIX})`,
   'no-24x24-variant': 'Le ComponentSet doit contenir un variant de 24×24px',
   'not-24x24': 'Le composant doit faire exactement 24×24px',
@@ -80,6 +93,9 @@ window.onmessage = (event: MessageEvent) => {
   log(`Received message from plugin: ${message.type}`);
 
   switch (message.type) {
+    case 'options':
+      applySwitches(message.options);
+      break;
     case 'validation-result':
       showValidationResult(message.result);
       break;
@@ -142,15 +158,8 @@ window.onmessage = (event: MessageEvent) => {
 // Validation rendering
 // ---------------------------------------------------------------------------
 
-function showValidationResult(result: {
-  name: string;
-  type: string;
-  valid: boolean;
-  reason: InvalidReason | null;
-  currentSize?: string;
-}): void {
+function showValidationResult(result: IconValidation): void {
   const list = requireElement('validation-list');
-  const generateButton = requireElement<HTMLButtonElement>('btn-generate');
   showState('state-validation');
 
   const item = createElement('div', `validation-item ${result.valid ? 'success' : 'error'}`);
@@ -165,6 +174,7 @@ function showValidationResult(result: {
         `${result.type || 'Component'} • 24×24px • Contient des strokes`,
       ),
     );
+    appendIconFields(content, result);
   } else {
     content.appendChild(createElement('div', 'validation-label', 'Erreur de validation'));
     const reason = result.reason ?? 'not-a-component';
@@ -177,11 +187,9 @@ function showValidationResult(result: {
   list.replaceChildren(item);
 
   if (result.valid) {
-    generateButton.disabled = false;
-    generateButton.textContent = 'Générer les icônes';
+    setGenerateLabel('Générer les icônes');
   } else {
-    generateButton.disabled = true;
-    generateButton.textContent = 'Corrigez la sélection';
+    blockGenerate('Corrigez la sélection');
   }
 }
 
@@ -189,10 +197,9 @@ function showValidationResults(summary: {
   total: number;
   validCount: number;
   invalidCount: number;
-  icons: readonly { name: string; type: string; valid: boolean; reason: InvalidReason | null }[];
+  icons: readonly IconValidation[];
 }): void {
   const list = requireElement('validation-list');
-  const generateButton = requireElement<HTMLButtonElement>('btn-generate');
   showState('state-validation');
 
   const header = createElement('div', 'multi-validation-header');
@@ -216,6 +223,7 @@ function showValidationResults(summary: {
       content.appendChild(
         createElement('span', 'multi-validation-type', `${icon.type || 'Component'} • 24×24px`),
       );
+      appendIconFields(content, icon);
     } else {
       content.appendChild(
         createElement('span', 'multi-validation-error', reasonLabel(icon.reason)),
@@ -228,13 +236,168 @@ function showValidationResults(summary: {
   list.replaceChildren(header, rows);
 
   if (summary.validCount > 0) {
-    generateButton.disabled = false;
     const plural = summary.validCount > 1 ? 's' : '';
-    generateButton.textContent = `Générer ${summary.validCount} icône${plural}`;
+    setGenerateLabel(`Générer ${summary.validCount} icône${plural}`);
   } else {
-    generateButton.disabled = true;
-    generateButton.textContent = 'Aucune icône valide';
+    blockGenerate('Aucune icône valide');
   }
+}
+
+// ---------------------------------------------------------------------------
+// Generate button and generation switches
+// ---------------------------------------------------------------------------
+
+/** Label of the generate button when the selection is valid; `null` when it is invalid. */
+let generateLabel: string | null = null;
+
+function switchInput(key: keyof GenerationSwitches): HTMLInputElement {
+  return requireElement<HTMLInputElement>(`opt-${key}`);
+}
+
+function readSwitches(): GenerationSwitches {
+  return {
+    designerOutline: switchInput('designerOutline').checked,
+    designerFilled: switchInput('designerFilled').checked,
+    devOutline: switchInput('devOutline').checked,
+    devFilled: switchInput('devFilled').checked,
+  };
+}
+
+function applySwitches(switches: GenerationSwitches): void {
+  for (const key of GENERATION_SWITCH_KEYS) {
+    switchInput(key).checked = switches[key];
+  }
+  refreshGenerateButton();
+}
+
+function setGenerateLabel(label: string): void {
+  generateLabel = label;
+  refreshGenerateButton();
+}
+
+function blockGenerate(label: string): void {
+  generateLabel = null;
+  const generateButton = requireElement<HTMLButtonElement>('btn-generate');
+  generateButton.disabled = true;
+  generateButton.textContent = label;
+}
+
+function refreshGenerateButton(): void {
+  if (generateLabel === null) {
+    return;
+  }
+  const generateButton = requireElement<HTMLButtonElement>('btn-generate');
+  const enabled = hasAnyGenerationSwitch(readSwitches());
+  generateButton.disabled = !enabled;
+  generateButton.textContent = enabled ? generateLabel : 'Activez au moins une option';
+}
+
+for (const key of GENERATION_SWITCH_KEYS) {
+  switchInput(key).addEventListener('change', refreshGenerateButton);
+}
+
+// ---------------------------------------------------------------------------
+// Name and tags fields (one of each per valid icon, keyed by source node id)
+// ---------------------------------------------------------------------------
+
+function appendIconFields(container: HTMLElement, icon: IconValidation): void {
+  if (!icon.id) {
+    return;
+  }
+  container.append(
+    createNameField(icon.id, icon.suggestedName ?? ''),
+    ...createTagsField(icon.id, icon.suggestedTags ?? ''),
+  );
+}
+
+function createNameField(id: string, suggested: string): HTMLElement {
+  const field = createElement('div', 'name-field');
+  const wrap = createElement('div', 'name-input-wrap');
+  const input = createElement('input', 'name-input');
+  input.type = 'text';
+  input.spellcheck = false;
+  input.dataset['id'] = id;
+  input.value = suggested;
+  input.setAttribute('aria-label', 'Nom de l’icône');
+  wrap.append(createElement('span', 'name-prefix', ICON_NAME_PREFIX), input);
+  const hint = createElement('div', 'name-hint');
+  hint.hidden = true;
+  field.append(wrap, hint);
+
+  input.addEventListener('input', () => checkNameField(input, hint));
+  checkNameField(input, hint);
+  return field;
+}
+
+/** Show a suggestion when the typed name does not follow the naming convention. */
+function checkNameField(input: HTMLInputElement, hint: HTMLElement): void {
+  const value = cleanTypedName(input.value);
+  const suggestion = suggestIconName(value);
+  const remarks = iconNameRemarks(suggestion || value);
+
+  hint.replaceChildren();
+  hint.hidden = false;
+  if (!value) {
+    hint.textContent = 'Nom vide : le nom du calque source sera utilisé.';
+  } else if (suggestion && suggestion !== value) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = suggestion;
+    button.onclick = () => {
+      input.value = suggestion;
+      checkNameField(input, hint);
+    };
+    hint.append('Suggestion (convention objet-aspect-direction-élément) : ', button);
+    for (const remark of remarks) {
+      hint.append(document.createElement('br'), remark);
+    }
+  } else if (remarks.length > 0) {
+    hint.textContent = remarks.join(' ');
+  } else {
+    hint.hidden = true;
+  }
+}
+
+function createTagsField(id: string, tags: string): HTMLElement[] {
+  const label = createElement('div', 'tags-label', 'Tags ');
+  label.appendChild(
+    createElement('span', 'tags-prefix', `(${FILLED_TAG} ajouté sur les versions filled)`),
+  );
+  const area = createElement('textarea', 'tags-input');
+  area.rows = 3;
+  area.spellcheck = false;
+  area.dataset['id'] = id;
+  area.value = tags;
+  area.setAttribute('aria-label', 'Tags');
+  const meta = createElement('div', 'tags-meta');
+
+  area.addEventListener('input', () => checkTagsField(area, meta));
+  checkTagsField(area, meta);
+  return [label, area, meta];
+}
+
+function checkTagsField(area: HTMLTextAreaElement, meta: HTMLElement): void {
+  const count = parseTags(area.value).length;
+  let hint = '';
+  if (count < TAGS_MIN) {
+    hint = ` — ajoutez-en pour arriver à ${TAGS_MIN} minimum`;
+  } else if (count > TAGS_MAX) {
+    hint = ` — ${TAGS_MAX} maximum conseillé`;
+  }
+  meta.textContent = `${count} tag${count > 1 ? 's' : ''}${hint}`;
+  meta.className = `tags-meta${hint ? ' warn' : ''}`;
+}
+
+/** Collect the values typed in the fields of a class, keyed by source node id. */
+function collectFieldValues(selector: string): Record<string, string> {
+  const values: Record<string, string> = {};
+  for (const field of document.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>(selector)) {
+    const id = field.dataset['id'];
+    if (id) {
+      values[id] = field.value.trim();
+    }
+  }
+  return values;
 }
 
 function reasonLabel(reason: InvalidReason | null): string {
@@ -249,6 +412,7 @@ function showError(message: string): void {
   content.appendChild(createElement('div', 'validation-desc', message));
   item.appendChild(content);
   requireElement('validation-list').replaceChildren(item);
+  blockGenerate('Corrigez la sélection');
   showState('state-validation');
 }
 
@@ -333,8 +497,13 @@ requireElement<HTMLButtonElement>('btn-analyze').onclick = analyze;
 requireElement<HTMLButtonElement>('btn-regenerate').onclick = analyze;
 
 requireElement<HTMLButtonElement>('btn-generate').onclick = () => {
+  const options = {
+    ...readSwitches(),
+    names: collectFieldValues('.name-input'),
+    tags: collectFieldValues('.tags-input'),
+  };
   showState('state-progress');
-  sendToPlugin({ type: 'generate' });
+  sendToPlugin({ type: 'generate', options });
 };
 
 requireElement<HTMLButtonElement>('btn-cancel').onclick = () => {
@@ -377,3 +546,6 @@ requireElement<HTMLButtonElement>('btn-detect-variables').onclick = () => {
 // ---------------------------------------------------------------------------
 
 log('UI fully loaded and ready');
+
+// The startup `options` message may arrive before this script runs: ask again.
+sendToPlugin({ type: 'get-options' });
