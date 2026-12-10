@@ -1,0 +1,15 @@
+{
+  "$type": "transition",
+  "transition": {
+    "fast": {
+      "$value": {
+        "duration": "{duration.fast}",
+        "delay": "{delay.none}",
+        "timingFunction": "{timing-function.ease-in}"
+      },
+      "$extensions": {
+        "scopes": []
+      }
+    }
+  }
+}

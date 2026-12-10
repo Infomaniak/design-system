@@ -1,0 +1,35 @@
+{
+  "$type": "cubicBezier",
+  "timing-function": {
+    "linear": {
+      "$value": [0, 0, 1, 1],
+      "$extensions": {
+        "scopes": []
+      }
+    },
+    "ease": {
+      "$value": [0.25, 0.1, 0.25, 1],
+      "$extensions": {
+        "scopes": []
+      }
+    },
+    "ease-in": {
+      "$value": [0.42, 0, 1, 1],
+      "$extensions": {
+        "scopes": []
+      }
+    },
+    "ease-out": {
+      "$value": [0, 0, 0.58, 1],
+      "$extensions": {
+        "scopes": []
+      }
+    },
+    "ease-in-out": {
+      "$value": [0.42, 0, 0.58, 1],
+      "$extensions": {
+        "scopes": []
+      }
+    }
+  }
+}
