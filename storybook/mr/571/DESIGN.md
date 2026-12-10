@@ -480,7 +480,7 @@ This design tokens reference is part of the Infomaniak Design System. It contain
 | color.content.dataviz.emerald | #15864e | #3cb572 | var(--esds-color-content-dataviz-emerald) | Emerald data-viz foreground color. |
 | color.content.dataviz.orange | #f97207 | #ffa032 | var(--esds-color-content-dataviz-orange) | Orange data-viz foreground color. |
 | color.content.dataviz.pink | #e91e63 | #ff7693 | var(--esds-color-content-dataviz-pink) | Pink data-viz foreground color. |
-| color.content.dataviz.cyan | #0f6e77 | #009fad | var(--esds-color-content-dataviz-cyan) | Citrus data-viz foreground color. |
+| color.content.dataviz.cyan | #0f6e77 | #009fad | var(--esds-color-content-dataviz-cyan) | Cyan data-viz foreground color. |
 | color.content.dataviz.purple | #8f30f7 | #b185ff | var(--esds-color-content-dataviz-purple) | Purple data-viz foreground color. |
 | color.content.dataviz.yellow | #ecb306 | #fccf20 | var(--esds-color-content-dataviz-yellow) | Yellow data-viz foreground color. |
 | color.content.dataviz.gray | #45556c | #90a1b9 | var(--esds-color-content-dataviz-gray) | Gray data-viz foreground color. |
@@ -583,7 +583,7 @@ This design tokens reference is part of the Infomaniak Design System. It contain
 | color.border.dataviz.emerald | #15864e | #3cb572 | var(--esds-color-border-dataviz-emerald) | Emerald data-viz border color. |
 | color.border.dataviz.orange | #f97207 | #ffa032 | var(--esds-color-border-dataviz-orange) | Orange data-viz border color. |
 | color.border.dataviz.pink | #e91e63 | #ff7693 | var(--esds-color-border-dataviz-pink) | Pink data-viz border color. |
-| color.border.dataviz.cyan | #0f6e77 | #009fad | var(--esds-color-border-dataviz-cyan) | Citrus data-viz border color. |
+| color.border.dataviz.cyan | #0f6e77 | #009fad | var(--esds-color-border-dataviz-cyan) | Cyan data-viz border color. |
 | color.border.dataviz.purple | #8f30f7 | #b185ff | var(--esds-color-border-dataviz-purple) | Purple data-viz border color. |
 | color.border.dataviz.yellow | #ecb306 | #fccf20 | var(--esds-color-border-dataviz-yellow) | Yellow data-viz border color. |
 | color.border.dataviz.gray | #45556c | #90a1b9 | var(--esds-color-border-dataviz-gray) | Gray data-viz border color. |

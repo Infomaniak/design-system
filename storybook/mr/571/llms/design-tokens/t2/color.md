@@ -2585,7 +2585,7 @@ T2 Color tokens provide semantic color definitions for backgrounds, text, border
           CSS: <button class="token-value" data-clipboard="var(--esds-color-content-dataviz-cyan)" type="button">var(--esds-color-content-dataviz-cyan)</button>
         </div>
         <div class="token-row">Tailwind: <button class="token-value" data-clipboard="text-dataviz-cyan" type="button">text-dataviz-cyan</button></div>
-        <div class="token-row token-description">Citrus data-viz foreground color.</div>
+        <div class="token-row token-description">Cyan data-viz foreground color.</div>
       </td>
     </tr>
     <tr>
@@ -3924,7 +3924,7 @@ T2 Color tokens provide semantic color definitions for backgrounds, text, border
           CSS: <button class="token-value" data-clipboard="var(--esds-color-border-dataviz-cyan)" type="button">var(--esds-color-border-dataviz-cyan)</button>
         </div>
         <div class="token-row">Tailwind: <button class="token-value" data-clipboard="border-dataviz-cyan" type="button">border-dataviz-cyan</button> <button class="token-value" data-clipboard="outline-dataviz-cyan" type="button">outline-dataviz-cyan</button></div>
-        <div class="token-row token-description">Citrus data-viz border color.</div>
+        <div class="token-row token-description">Cyan data-viz border color.</div>
       </td>
     </tr>
     <tr>
