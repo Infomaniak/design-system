@@ -2,7 +2,7 @@
   "prefix": "esds",
   "info": {
     "name": "Infomaniak \"esds\" icons",
-    "version": "0.0.38",
+    "version": "0.0.39",
     "author": {
       "name": "Infomaniak"
     },
@@ -10,9 +10,9 @@
       "title": "GPL-3.0-only",
       "spdx": "GPL-3.0-only"
     },
-    "total": 282
+    "total": 283
   },
-  "lastModified": 1796908206,
+  "lastModified": 1796913808,
   "icons": {
     "a-large-small": {
       "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"calc((1em / 32) + 1px)\" d=\"m15 16 2.536-7.328a1.02 1.02 0 011.928 0L22 16m-6.303-2h5.606M2 16l4.039-9.69a.5.5 0 01.923 0L11 16m-7.696-3h6.392\" vector-effect=\"non-scaling-stroke\"/>"
@@ -749,6 +749,9 @@
     "star-filled": {
       "body": "<path fill=\"currentColor\" d=\"M12.196 1.139q.193.028.373.106l.172.09.159.116c.15.125.272.28.359.456l2.31 4.68a1.25 1.25 0 00.937.682l5.167.755a1.4 1.4 0 011.161 1.727 1.4 1.4 0 01-.383.669l-3.737 3.639a1.25 1.25 0 00-.358 1.103l.881 5.14a1.405 1.405 0 01-2.044 1.48l-4.614-2.426a1.25 1.25 0 00-1.159 0l-4.615 2.426v.001a1.41 1.41 0 01-1.484-.105 1.4 1.4 0 01-.577-1.184l.02-.195.88-5.136a1.25 1.25 0 00-.358-1.104L1.55 10.422v-.001a1.4 1.4 0 01-.358-1.44l.074-.183c.086-.176.207-.333.358-.46l.16-.115c.165-.104.352-.173.547-.2l5.161-.754.001-.001a1.25 1.25 0 00.939-.681l2.308-4.68a1.4 1.4 0 01.519-.571l.173-.09c.178-.08.372-.121.568-.121z\"/>"
     },
+    "star-slash": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"calc((1em / 32) + 1px)\" d=\"m10.344 4.688 1.181-2.393a.53.53 0 01.95 0l2.31 4.679a2.12 2.12 0 001.595 1.16l5.166.756a.53.53 0 01.294.904l-3.237 3.152m-.658 4.999.43 2.505a.53.53 0 01-.771.56l-4.618-2.428a2.12 2.12 0 00-1.973 0L6.396 21.01a.53.53 0 01-.77-.56l.881-5.139a2.12 2.12 0 00-.611-1.879L2.16 9.795a.53.53 0 01.294-.906l5.165-.755q.202-.045.4-.099M2 2l20 20\" vector-effect=\"non-scaling-stroke\"/>"
+    },
     "store": {
       "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"calc((1em / 32) + 1px)\" d=\"M15 21v-5a1 1 0 00-1-1h-4a1 1 0 00-1 1v5m8.774-10.69a1.12 1.12 0 00-1.549 0 2.5 2.5 0 01-3.451 0 1.12 1.12 0 00-1.548 0 2.5 2.5 0 01-3.452 0 1.12 1.12 0 00-1.549 0 2.5 2.5 0 01-3.77-3.248l2.889-4.184A2 2 0 017 2h10a2 2 0 011.653.873l2.895 4.192a2.5 2.5 0 01-3.774 3.244M4 10.95V19a2 2 0 002 2h12a2 2 0 002-2v-8.05\" vector-effect=\"non-scaling-stroke\"/>"
     },
@@ -1116,6 +1119,7 @@
       "squares-stacked-plus",
       "star",
       "star-filled",
+      "star-slash",
       "store",
       "strikethrough",
       "sun",
@@ -1668,6 +1672,7 @@
       "flag",
       "star",
       "star-filled",
+      "star-slash",
       "tag"
     ],
     "#boost": [
@@ -2534,7 +2539,8 @@
     ],
     "#disabled": [
       "cloud-slash",
-      "heart-slash"
+      "heart-slash",
+      "star-slash"
     ],
     "#disagree": [
       "thumbs-down"
@@ -2986,15 +2992,20 @@
       "heart-slash",
       "star",
       "star-filled",
+      "star-slash",
       "thumbs-up"
     ],
     "#favoriteuser": [
       "user-star"
     ],
+    "#favourite": [
+      "star-slash"
+    ],
     "#featured": [
       "sparkles",
       "star",
       "star-filled",
+      "star-slash",
       "user-star"
     ],
     "#feedback": [
@@ -3389,7 +3400,8 @@
     ],
     "#hidden": [
       "eye-slash",
-      "heart-slash"
+      "heart-slash",
+      "star-slash"
     ],
     "#hide": [
       "chevron-up",
@@ -3411,6 +3423,7 @@
       "rectangle-underline-dashed",
       "star",
       "star-filled",
+      "star-slash",
       "user-star"
     ],
     "#highlighter": [
@@ -3524,7 +3537,8 @@
       "arrows-two-diagonal-in"
     ],
     "#inactive": [
-      "heart-slash"
+      "heart-slash",
+      "star-slash"
     ],
     "#inbox": [
       "bell",
@@ -4881,6 +4895,7 @@
       "heart-filled",
       "star",
       "star-filled",
+      "star-slash",
       "thumbs-down",
       "thumbs-up"
     ],
@@ -5258,6 +5273,7 @@
       "pin",
       "star",
       "star-filled",
+      "star-slash",
       "tray-arrow-down"
     ],
     "#scale": [
@@ -5659,6 +5675,9 @@
     ],
     "#star": [
       "user-star"
+    ],
+    "#starred": [
+      "star-slash"
     ],
     "#start": [
       "house",
@@ -6389,7 +6408,8 @@
       "heart",
       "heart-filled",
       "star",
-      "star-filled"
+      "star-filled",
+      "star-slash"
     ],
     "#work": [
       "briefcase"
