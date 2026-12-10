@@ -10,6 +10,10 @@ inputs:
     description: 'Fonts CSS URL injected at build time. Empty keeps the default dev stylesheet.'
     required: false
     default: ''
+  fonts_css_url_mono:
+    description: 'Fonts CSS URL injected at build time. Empty keeps the default dev stylesheet.'
+    required: false
+    default: ''
   kchat_webhook_id:
     description: 'KChat webhook id used by the build to announce deployments.'
     required: true
@@ -81,6 +85,7 @@ runs:
       env:
         VITE_ICONIFY_API_URL: ${{ inputs.iconify_api_url }}
         VITE_FONTS_CSS_URL: ${{ inputs.fonts_css_url != '' && inputs.fonts_css_url || 'https://fonts.storage.infomaniak.com/design-system/dev/infomaniak-sans.min.css' }}
+        VITE_FONTS_CSS_URL_MONO: ${{ inputs.fonts_css_url_mono != '' && inputs.fonts_css_url_mono || 'https://fonts.storage.infomaniak.com/design-system/dev/infomaniak-mono.min.css' }}
         KCHAT_WEBHOOK_ID: ${{ inputs.kchat_webhook_id }}
 
     - name: Normalize Storybook build for subpath hosting

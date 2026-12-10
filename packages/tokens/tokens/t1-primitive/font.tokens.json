@@ -241,6 +241,12 @@
         "$extensions": {
           "scopes": []
         }
+      },
+      "infomaniak-mono": {
+        "$value": "Infomaniak Mono",
+        "$extensions": {
+          "scopes": []
+        }
       }
     }
   }
