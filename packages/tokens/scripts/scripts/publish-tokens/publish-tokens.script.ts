@@ -14,6 +14,8 @@ const ROOT_DIR: string = join(dirname(fileURLToPath(import.meta.url)), '../../..
 
 const OUTPUT_DIR: string = join(ROOT_DIR, 'dist');
 
+// CI only runs this when the publish pipeline deems the package "impacted" AND its version is
+// missing on npm.
 await runScript('publish-tokens', async (logger: Logger): Promise<void> => {
   const publishConfig: PublishConfig = getEnvPublishConfig();
 
