@@ -1647,9 +1647,9 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@infomaniak-design-system/svg-assets@workspace:packages/assets/images/svg":
+"@infomaniak-design-system/icons@workspace:packages/assets/images/icons":
   version: 0.0.0-use.local
-  resolution: "@infomaniak-design-system/svg-assets@workspace:packages/assets/images/svg"
+  resolution: "@infomaniak-design-system/icons@workspace:packages/assets/images/icons"
   dependencies:
     "@iconify/tools": "npm:^5.0.14"
     "@iconify/utils": "npm:^3.1.7"
