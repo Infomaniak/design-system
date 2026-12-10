@@ -38,29 +38,28 @@ Before reaching for a fixed size, make the layout fluid:
 
 ### As a designer
 
-You may fix a dimension only for product-specific cases the DS does not cover. When you do, define it as a
-named token rather than a loose value, with a semantic name describing its intent:
+You may fix a dimension only for product-specific cases the DS does not cover. First check whether an existing T2/T3 sizing token fits. If one does, use it.
 
-```txt
-kdrive.table.column.max-width
-```
+If none fits, use a hardcoded value. _Do not create variables in product files: all variables live in the Design System library._
 
-Keep these tokens in the product's own library — they do not belong to the Design System — and hand the
-token name and its value to the developers so it can be mirrored in code.
+Annotate the value in Figma so developers know it is intentional and not a drift from the DS.
+
+Give it a short description of its intent, for example: _"Max width of table columns in kDrive"_.
+
+If the same value comes up in several places or across products, and is generalizable, raise it with the DS team so they can decide whether it deserves a token.
 
 ### As a developer
 
-You may use a fixed dimension only if it is also fixed in the mockup, and it should exist there as the
-designer's token.
+You may use a fixed dimension only if it is also fixed in the mockup and annotated as intentional (see above).
 
-Avoid raw arbitrary values:
+Avoid scattering raw arbitrary values:
 
 ```tsx
 // Discouraged: an unnamed magic value, hard to find and to maintain
 <div className="w-[56px]" />
 ```
 
-Instead, mirror the design token as a CSS variable and consume it through a utility:
+Instead, turn hardcoded values into named constants in the product code when it helps readability or reuse, for example:
 
 ```css
 :root {
@@ -75,8 +74,7 @@ Instead, mirror the design token as a CSS variable and consume it through a util
 `w-(--kdrive-table-column-max-width)` is the Tailwind v4 shorthand for `w-[var(--kdrive-table-column-max-width)]`. The
 same approach applies to `h-*`, `min-w-*`, `max-w-*` and `size-*` utilities.
 
-If the fixed size happens to match a DS spacing token value, reference the token variable explicitly
-instead of re-declaring the value (e.g. `w-(--esds-spacing-md)`).
+These constants stay in the product codebase. They are not part of the Design System.
 
 ## What the DS covers today
 
