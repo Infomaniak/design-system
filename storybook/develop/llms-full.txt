@@ -12223,7 +12223,7 @@ T2 Icon tokens provide icon-related definitions for sizing and styling icons.
         <div class="token-row">
           CSS: <button class="token-value" data-clipboard="var(--esds-icon-size-xs)" type="button">var(--esds-icon-size-xs)</button>
         </div>
-
+        <div class="token-row">Tailwind: <button class="token-value" data-clipboard="text-icon-xs" type="button">text-icon-xs</button></div>
         <div class="token-row token-description">Extra-small icon size for dense, inline iconography.</div>
       </td>
     </tr>
@@ -12236,7 +12236,7 @@ T2 Icon tokens provide icon-related definitions for sizing and styling icons.
         <div class="token-row">
           CSS: <button class="token-value" data-clipboard="var(--esds-icon-size-sm)" type="button">var(--esds-icon-size-sm)</button>
         </div>
-
+        <div class="token-row">Tailwind: <button class="token-value" data-clipboard="text-icon-sm" type="button">text-icon-sm</button></div>
         <div class="token-row token-description">Small icon size for compact UI icons.</div>
       </td>
     </tr>
@@ -12249,7 +12249,7 @@ T2 Icon tokens provide icon-related definitions for sizing and styling icons.
         <div class="token-row">
           CSS: <button class="token-value" data-clipboard="var(--esds-icon-size-md)" type="button">var(--esds-icon-size-md)</button>
         </div>
-
+        <div class="token-row">Tailwind: <button class="token-value" data-clipboard="text-icon-md" type="button">text-icon-md</button></div>
         <div class="token-row token-description">Medium (default) icon size for standard UI icons.</div>
       </td>
     </tr>
@@ -12262,7 +12262,7 @@ T2 Icon tokens provide icon-related definitions for sizing and styling icons.
         <div class="token-row">
           CSS: <button class="token-value" data-clipboard="var(--esds-icon-size-lg)" type="button">var(--esds-icon-size-lg)</button>
         </div>
-
+        <div class="token-row">Tailwind: <button class="token-value" data-clipboard="text-icon-lg" type="button">text-icon-lg</button></div>
         <div class="token-row token-description">Large icon size for emphasized or feature icons.</div>
       </td>
     </tr>
@@ -12275,7 +12275,7 @@ T2 Icon tokens provide icon-related definitions for sizing and styling icons.
         <div class="token-row">
           CSS: <button class="token-value" data-clipboard="var(--esds-icon-size-xl)" type="button">var(--esds-icon-size-xl)</button>
         </div>
-
+        <div class="token-row">Tailwind: <button class="token-value" data-clipboard="text-icon-xl" type="button">text-icon-xl</button></div>
         <div class="token-row token-description">Extra-large icon size for prominent display icons.</div>
       </td>
     </tr>
@@ -13819,7 +13819,7 @@ T3 tokens are component-specific design tokens that reference T1 (primitive) and
       </td>
     </tr>
     <tr>
-      <td><div style=" background: #f3f4f6; padding: 8px 12px; border-radius: 4px; border: 1px solid #e5e7eb; font-family: monospace; font-size: 14px; color: #9ca3af; display: inline-block; min-width: 60px; text-align: center; " > var(--esds-avatar-opacity-disabled) </div></td>
+      <td><div style=" position: relative; width: 100px; height: 100px; display: inline-block; border-radius: 4px; overflow: hidden; border: 1px solid #e5e7eb; " > <div style=" position: absolute; top: 0; left: 0; right: 0; bottom: 0; background-color: #f0f0f0; background-image: linear-gradient(45deg, #ccc 25%, transparent 25%), linear-gradient(-45deg, #ccc 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #ccc 75%), linear-gradient(-45deg, transparent 75%, #ccc 75%); background-size: 12px 12px; background-position: 0 0, 0 6px, 6px -6px, -6px 0px; " ></div> <div style=" position: absolute; top: 0; left: 0; right: 0; bottom: 0; background-color: #22c55e; opacity: var(--esds-avatar-opacity-disabled); " ></div> </div> <div data-preview-value="--esds-avatar-opacity-disabled"></div></td>
       <td>
         <div class="token-row">
           <button class="token-value" data-clipboard="avatar.opacity.disabled" type="button">avatar.opacity.disabled</button>
