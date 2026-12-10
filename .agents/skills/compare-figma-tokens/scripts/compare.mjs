@@ -233,7 +233,7 @@ const GROUPS = [
   { fig: 't3', repoGroup: 't3', modes: [['Mode 1', 'Mode 1']] },
   { fig: 'theme', repoGroup: 'modifiers/theme', modes: [['light', 'light'], ['dark', 'dark']] },
   { fig: 'product', repoGroup: 'modifiers/product', modes: [['infomaniak', 'infomaniak'], ['calendar', 'calendar'], ['contacts', 'contacts'], ['euria', 'euria'], ['kchat', 'kchat'], ['kdrive', 'kdrive'], ['knote', 'knote'], ['mail', 'mail'], ['security', 'security'], ['swisstransfer', 'swisstransfer']] },
-  { fig: 'dataviz', repoGroup: 'modifiers/dataviz', modes: [['blue', 'blue'], ['emerald', 'emerald'], ['gray', 'gray'], ['orange', 'orange'], ['pink', 'pink'], ['citrus', 'citrus'], ['violet', 'violet'], ['yellow', 'yellow'], ['brown', 'brown'], ['magenta', 'magenta']] },
+  { fig: 'dataviz', repoGroup: 'modifiers/dataviz', modes: [['blue', 'blue'], ['emerald', 'emerald'], ['gray', 'gray'], ['orange', 'orange'], ['pink', 'pink'], ['cyan', 'cyan'], ['violet', 'violet'], ['yellow', 'yellow'], ['brown', 'brown'], ['magenta', 'magenta']] },
   { fig: 'button-type', repoGroup: 'modifiers/button-type', modes: [['primary', 'primary'], ['secondary', 'secondary'], ['ghost-primary', 'ghost-primary'], ['ghost-secondary', 'ghost-secondary'], ['primary-destructive', 'primary-destructive'], ['secondary-destructive', 'secondary-destructive'], ['ghost-destructive', 'ghost-destructive']] },
   { fig: 'button-size', repoGroup: 'modifiers/button-size', modes: [['small', 'small'], ['medium', 'medium'], ['large', 'large']] },
   { fig: 'badge-type', repoGroup: 'modifiers/badge-type', modes: [['neutral', 'neutral'], ['primary', 'primary']] },
