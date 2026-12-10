@@ -400,7 +400,7 @@
           }
         },
         "cyan": {
-          "$description": "Citrus data-viz background colors.",
+          "$description": "Cyan data-viz background colors.",
           "dim1": {
             "$value": "{color.cyan.500}",
             "$description": "Strong cyan data-viz background (dim1).",
@@ -1580,7 +1580,7 @@
         },
         "cyan": {
           "$value": "{color.cyan.600}",
-          "$description": "Citrus data-viz foreground color.",
+          "$description": "Cyan data-viz foreground color.",
           "$extensions": {
             "scopes": ["ALL_FILLS"]
           }
@@ -2376,7 +2376,7 @@
         },
         "cyan": {
           "$value": "{color.cyan.600}",
-          "$description": "Citrus data-viz border color.",
+          "$description": "Cyan data-viz border color.",
           "$extensions": {
             "scopes": []
           }
