@@ -113,13 +113,19 @@ Tailwind tokens are scoped by their respective namespace.
         <code>p-*</code>
         <code>m-*</code>
         <code>gap-*</code>
-        <code>w-*</code>
       </>,
       <code>--esds-spacing-*</code>,
       'Spacings',
     ],
   ]}
 />
+
+#### Sizing
+
+Sizing utilities (`w-*`, `h-*`, `min-w-*`, `max-w-*`, `size-*`) intentionally resolve no DS token: sizes
+should adapt to their content and container, and fixed dimensions are a product-specific decision — see
+the [Sizing guide](../../t2/sizing.md). Note that variant-prefixed forms (e.g.
+`hover:w-md`) may still compile due to an engine limitation — avoid them.
 
 #### States
 

@@ -53,6 +53,7 @@ For complete single-file context ingestion, see [Full Design System Documentatio
 - [Design Tokens/T2/Opacity](llms/design-tokens/t2/opacity.md): T2 Opacity tokens provide semantic opacities for elements and components.
 - [Design Tokens/T2/Radius](llms/design-tokens/t2/radius.md): T2 Radius tokens provide semantic border radius definitions for rounded corners.
 - [Design Tokens/T2/Shadow](llms/design-tokens/t2/shadow.md): T2 Shadow tokens provide semantic shadow definitions for elements.
+- [Design Tokens/T2/Sizing](llms/design-tokens/t2/sizing.md): The Design System intentionally does not expose general-purpose dimension tokens (widths and heights). This page expl...
 - [Design Tokens/T2/Spacing](llms/design-tokens/t2/spacing.md): T2 Spacing tokens provide semantic spacing definitions for margins, padding, and gaps.
 - [Design Tokens/T2/Text](llms/design-tokens/t2/text.md): T2 Text tokens provide text styling definitions for typography elements.
 - [Design Tokens/T2/Typography](llms/design-tokens/t2/typography.md)
