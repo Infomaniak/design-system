@@ -1,7 +1,12 @@
 import { describe, expect, it } from 'vitest';
 
-import type { DetectedStrokeVariable } from './messages.ts';
-import { parsePluginMessage, parseUiMessage } from './messages.ts';
+import { DEFAULT_GENERATION_OPTIONS, DEFAULT_GENERATION_SWITCHES } from './generation-options.ts';
+import {
+  generationOutcome,
+  parsePluginMessage,
+  parseUiMessage,
+  type DetectedStrokeVariable,
+} from './messages.ts';
 import { DEFAULT_STROKE_WEIGHTS, type StrokeConfig } from './tokens.ts';
 
 const VARIABLE: DetectedStrokeVariable = {
@@ -16,7 +21,7 @@ const WRAPPED = (payload: unknown): unknown => ({ pluginMessage: payload });
 describe('parsePluginMessage', () => {
   it.each([
     'validate',
-    'generate',
+    'get-options',
     'cancel',
     'close',
     'get-stroke-config',
@@ -25,6 +30,40 @@ describe('parsePluginMessage', () => {
   ] as const)('accepts the %s message (bare payload)', (type) => {
     expect(parsePluginMessage(WRAPPED({ type }))).toEqual({ type });
     expect(parsePluginMessage({ type })).toEqual({ type });
+  });
+
+  it('accepts generate with options, keeping only explicit switches and string entries', () => {
+    expect(
+      parsePluginMessage(
+        WRAPPED({
+          type: 'generate',
+          options: {
+            designerOutline: true,
+            designerFilled: 'yes',
+            devFilled: true,
+            names: { '1:2': 'eye-slash', '1:3': 42 },
+            tags: { '1:2': '#hidden #private' },
+          },
+        }),
+      ),
+    ).toEqual({
+      type: 'generate',
+      options: {
+        designerOutline: true,
+        designerFilled: false,
+        devOutline: false,
+        devFilled: true,
+        names: { '1:2': 'eye-slash' },
+        tags: { '1:2': '#hidden #private' },
+      },
+    });
+  });
+
+  it('falls back to the default options when generate has none', () => {
+    expect(parsePluginMessage({ type: 'generate' })).toEqual({
+      type: 'generate',
+      options: DEFAULT_GENERATION_OPTIONS,
+    });
   });
 
   it('accepts save-stroke-config with a valid config', () => {
@@ -79,6 +118,43 @@ describe('parsePluginMessage', () => {
 });
 
 describe('parseUiMessage', () => {
+  it('parses the options message, completing missing switches with defaults', () => {
+    expect(parseUiMessage({ type: 'options', options: { devFilled: true } })).toEqual({
+      type: 'options',
+      options: { ...DEFAULT_GENERATION_SWITCHES, devFilled: true },
+    });
+    expect(parseUiMessage({ type: 'options' })).toBeNull();
+  });
+
+  it('keeps the id and suggestions of a validation result', () => {
+    expect(
+      parseUiMessage({
+        type: 'validation-result',
+        result: {
+          id: '1:2',
+          name: 'EyeOff',
+          type: 'Frame',
+          valid: true,
+          reason: null,
+          suggestedName: 'eye-slash',
+          suggestedTags: '#hidden',
+        },
+      }),
+    ).toEqual({
+      type: 'validation-result',
+      result: {
+        id: '1:2',
+        name: 'EyeOff',
+        type: 'Frame',
+        valid: true,
+        reason: null,
+        currentSize: undefined,
+        suggestedName: 'eye-slash',
+        suggestedTags: '#hidden',
+      },
+    });
+  });
+
   it('accepts validation-result messages', () => {
     const result = { name: 'eye', type: 'COMPONENT', valid: true, reason: null };
     expect(parseUiMessage({ type: 'validation-result', result })).toEqual({
@@ -263,5 +339,21 @@ describe('parseUiMessage', () => {
     expect(parseUiMessage({ type: 'nope' })).toBeNull();
     expect(parseUiMessage(null)).toBeNull();
     expect(parseUiMessage('complete')).toBeNull();
+  });
+});
+
+describe('generationOutcome', () => {
+  it('reports an error when generation created nothing', () => {
+    expect(generationOutcome(3, 0)).toEqual({
+      type: 'error',
+      message: "Aucune version n'a pu être générée pour 3 icône(s)",
+    });
+  });
+
+  it('reports completion with the processed icon count when nodes were created', () => {
+    expect(generationOutcome(2, 7)).toEqual({
+      type: 'complete',
+      message: '2 icône(s) traitée(s)',
+    });
   });
 });

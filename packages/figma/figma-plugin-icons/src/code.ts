@@ -1,5 +1,14 @@
+import {
+  DEFAULT_GENERATION_SWITCHES,
+  hasAnyGenerationSwitch,
+  loadGenerationSwitches,
+  pickGenerationSwitches,
+  saveGenerationSwitches,
+  type GenerationOptions,
+  type GenerationSwitches,
+} from './generation-options.ts';
 import { describeError, generateIconSet, selectValidIcons } from './generation.ts';
-import { parsePluginMessage } from './messages.ts';
+import { generationOutcome, parsePluginMessage } from './messages.ts';
 import {
   loadStrokeConfig,
   resetStrokeConfig,
@@ -8,9 +17,10 @@ import {
 } from './stroke-config.ts';
 import { applyStrokeVariables, detectStrokeVariables } from './stroke-variables.ts';
 import { DEFAULT_STROKE_WEIGHTS, type StrokeConfig } from './tokens.ts';
-import { isComponentOrSet, validateSelection } from './validation.ts';
+import { describeSelectedIcon, validateSelection } from './validation.ts';
 
 let strokeConfig: StrokeConfig = { ...DEFAULT_STROKE_WEIGHTS };
+let generationSwitches: GenerationSwitches = { ...DEFAULT_GENERATION_SWITCHES };
 
 const clientStorage: KeyValueStore = {
   get: (key) => figma.clientStorage.getAsync(key),
@@ -18,6 +28,8 @@ const clientStorage: KeyValueStore = {
 };
 
 async function initialize(): Promise<void> {
+  generationSwitches = await loadGenerationSwitches(clientStorage);
+  figma.ui.postMessage({ type: 'options', options: generationSwitches });
   strokeConfig = await loadStrokeConfig(clientStorage);
   log('Stroke config loaded, ready');
 }
@@ -45,7 +57,7 @@ function handleValidate(): void {
     return;
   }
 
-  if (selection.length !== 1 || !isComponentOrSet(selection[0])) {
+  if (selection.length !== 1) {
     figma.ui.postMessage({
       type: 'validation-result',
       result: { name: '', type: '', valid: false, reason: 'not-a-component' },
@@ -53,13 +65,26 @@ function handleValidate(): void {
     return;
   }
 
-  figma.ui.postMessage({
-    type: 'validation-result',
-    result: validateSelection([selection[0]]).icons[0],
-  });
+  figma.ui.postMessage({ type: 'validation-result', result: describeSelectedIcon(selection[0]) });
 }
 
-async function handleGenerate(): Promise<void> {
+/**
+ * Let the plugin process pending UI messages between generation steps, so a
+ * cancel request (which closes the plugin) is handled during a long generation.
+ */
+function yieldToUi(): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, 0));
+}
+
+async function handleGenerate(options: GenerationOptions): Promise<void> {
+  generationSwitches = pickGenerationSwitches(options);
+  void saveGenerationSwitches(clientStorage, generationSwitches);
+
+  if (!hasAnyGenerationSwitch(options)) {
+    figma.ui.postMessage({ type: 'error', message: 'Activez au moins une version à générer' });
+    return;
+  }
+
   const selection = figma.currentPage.selection;
   const validIcons = selectValidIcons(selection);
 
@@ -71,16 +96,24 @@ async function handleGenerate(): Promise<void> {
   log(`Generating ${validIcons.length} icon(s)...`);
 
   try {
+    const created: SceneNode[] = [];
     for (const [index, icon] of validIcons.entries()) {
-      await generateIconSet(icon, {
-        index: index + 1,
-        total: validIcons.length,
-        strokeConfig,
-        onProgress: (update) => figma.ui.postMessage({ type: 'progress', ...update }),
-      });
+      created.push(
+        ...(await generateIconSet(icon, {
+          index: index + 1,
+          total: validIcons.length,
+          strokeConfig,
+          generation: options,
+          onProgress: (update) => figma.ui.postMessage({ type: 'progress', ...update }),
+          yieldToUi,
+        })),
+      );
       log(`Icon ${index + 1}/${validIcons.length} complete`);
     }
-    figma.ui.postMessage({ type: 'complete', message: `${validIcons.length} icône(s) traitée(s)` });
+    if (created.length > 0) {
+      figma.currentPage.selection = created;
+    }
+    figma.ui.postMessage(generationOutcome(validIcons.length, created.length));
   } catch (error) {
     log(`ERROR in handleGenerate: ${describeError(error)}`);
     figma.ui.postMessage({ type: 'error', message: `Erreur: ${describeError(error)}` });
@@ -100,7 +133,10 @@ figma.ui.onmessage = (event: unknown) => {
       handleValidate();
       break;
     case 'generate':
-      void handleGenerate();
+      void handleGenerate(message.options);
+      break;
+    case 'get-options':
+      figma.ui.postMessage({ type: 'options', options: generationSwitches });
       break;
     case 'cancel':
       figma.closePlugin('Génération annulée');

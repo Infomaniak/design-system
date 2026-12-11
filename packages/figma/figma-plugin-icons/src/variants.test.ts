@@ -28,6 +28,11 @@ describe('detectVariants', () => {
     expect(detectVariants(component)).toEqual({ outlined: component, filled: null });
   });
 
+  it.each(['FRAME', 'GROUP'])('uses a plain %s as the outlined source', (type) => {
+    const node = fakeNode({ type, name: 'alarm-clock' }) as FrameNode | GroupNode;
+    expect(detectVariants(node)).toEqual({ outlined: node, filled: null });
+  });
+
   it('detects Filled=true and Filled=false variants', () => {
     const outlined = fakeComponent({ name: 'size=24, filled=false' });
     const filled = fakeComponent({ name: 'size=24, filled=true' });

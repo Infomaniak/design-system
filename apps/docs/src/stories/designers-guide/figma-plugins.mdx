@@ -8,14 +8,25 @@ Infomaniak's design system Figma plugins are distributed as zip files built auto
 every merge to `develop`. They are installed locally in Figma Desktop as development plugins and
 are not published to the Figma Community.
 
-- **ESDS icons** — generates multi-size variants (16, 20, 24, 32, 40 px) of a 24×24px system icon.
+- **ESDS icons** — generates the designer (16, 20, 24, 32, 40 px) and dev (24 px) versions of a 24×24px system icon.
 
 ---
 
 ## ESDS icons
 
-The **ESDS icons** plugin generates multi-size variants of a 24×24px system icon (16, 20, 24, 32,
-40 px). It is distributed as a zip file built automatically by CI on every merge to `develop` —
+The **ESDS icons** plugin generates, from a 24×24px system icon (Component, ComponentSet, or a Frame
+inserted by the Lucide plugin):
+
+- the **designer version**: an `esds/icon/<name>` ComponentSet with all sizes (16, 20, 24, 32,
+  40 px), Outline and/or Filled;
+- the **dev version**: 24px components `esds/icon/<name>` and `esds/icon/<name>-filled` with
+  editable strokes.
+
+It suggests a name following the icon naming convention and 10 to 12 tags for the description,
+both editable before generating. Filled versions are derived automatically from the outline when
+the source has no Filled variant. The source icon is never modified.
+
+The plugin is distributed as a zip file built automatically by CI on every merge to `develop` —
 install it locally in Figma Desktop as a development plugin.
 
 ### 1. Download the plugin
