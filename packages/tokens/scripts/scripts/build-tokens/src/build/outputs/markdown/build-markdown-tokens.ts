@@ -170,11 +170,11 @@ export function renderTokenToRow(
 
     if (isNumberDesignTokensCollectionToken(tokenWithType)) {
       // Special handling for opacity tokens - show with transparent grid preview
-      if (tokenWithType.name[0] === 'opacity') {
+      if (tokenName.includes('opacity')) {
         return opacityDesignTokensCollectionTokenToMarkdown(tokenWithType, context);
       }
       // Line-height tokens - show multi-line text paired with corresponding font-size
-      if (tokenWithType.name[0] === 'font' && tokenWithType.name[1] === 'line-height') {
+      if (tokenName.startsWith('font.line-height')) {
         return lineHeightDesignTokensCollectionTokenToMarkdown(tokenWithType, context);
       }
       return numberDesignTokensCollectionTokenToMarkdown(tokenWithType, context);

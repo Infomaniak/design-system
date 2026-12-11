@@ -19,6 +19,7 @@ import { arrayDesignTokenNameToCssVariableSegments } from '../css/token/name/arr
  * | `text.*.size` | `text-{rest}` |
  * | `text.*.line-height` | `leading-{rest}` |
  * | `text.*.letter-spacing` | `tracking-{rest}` |
+ * | `icon.size.*` | `text-icon-{rest}` |
  * | `radius.*` | `rounded-{rest}` |
  * | `blur.*` | `blur-{rest}` |
  * | `spacing.*` | `p-{rest}` / `m-{rest}` / `gap-{rest}` |
@@ -85,6 +86,10 @@ export function getTailwindClass(tokenName: ArrayDesignTokenName): string[] | nu
     }
 
     return null;
+  }
+
+  if (tokenNameStr.startsWith('icon.size.')) {
+    return [`text-icon-${arrayDesignTokenNameToCssVariableSegments(tokenName.slice(2))}`];
   }
 
   if (tokenNameStr.startsWith('radius.')) {
