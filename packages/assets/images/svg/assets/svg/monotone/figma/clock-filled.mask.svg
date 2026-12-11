@@ -1,0 +1,15 @@
+<svg width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+  <g transform="translate(1.125 1.125)">
+    <defs>
+      <mask id="mask-989-79" fill="transparent">
+        <rect x="0" y="0" width="999" height="999" fill="white"/>
+        <g transform="translate(10.875 4.875)">
+          <path d="M 0 0 L 0 6 L 4 8" stroke="black" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+        </g>
+      </mask>
+    </defs>
+    <g mask="url(#mask-989-79)">
+      <path d="M10.875 0C16.8811 0 21.75 4.8689 21.75 10.875C21.75 16.8811 16.8811 21.75 10.875 21.75C4.8689 21.75 0 16.8811 0 10.875C0 4.8689 4.8689 0 10.875 0Z" fill="#000000" />
+    </g>
+  </g>
+</svg>

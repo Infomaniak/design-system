@@ -62,13 +62,13 @@
         },
         "kchat": {
           "dim1": {
-            "$value": "{color.cyan.600}"
+            "$value": "{color.aqua.600}"
           },
           "dim2": {
-            "$value": "{color.cyan.200}"
+            "$value": "{color.aqua.200}"
           },
           "dim3": {
-            "$value": "{color.cyan.50}"
+            "$value": "{color.aqua.50}"
           }
         },
         "security": {
@@ -84,13 +84,13 @@
         },
         "calendar": {
           "dim1": {
-            "$value": "{color.aqua.500}"
+            "$value": "{color.cyan.500}"
           },
           "dim2": {
-            "$value": "{color.aqua.200}"
+            "$value": "{color.cyan.200}"
           },
           "dim3": {
-            "$value": "{color.aqua.50}"
+            "$value": "{color.cyan.50}"
           }
         },
         "contacts": {
@@ -172,15 +172,15 @@
             "$value": "{color.purple.50}"
           }
         },
-        "citrus": {
+        "cyan": {
           "dim1": {
-            "$value": "{color.citrus.500}"
+            "$value": "{color.cyan.500}"
           },
           "dim2": {
-            "$value": "{color.citrus.200}"
+            "$value": "{color.cyan.200}"
           },
           "dim3": {
-            "$value": "{color.citrus.50}"
+            "$value": "{color.cyan.50}"
           }
         },
         "pink": {
@@ -330,10 +330,10 @@
               "$value": "{color.white}"
             },
             "dim2": {
-              "$value": "{color.aqua.900}"
+              "$value": "{color.cyan.900}"
             },
             "dim3": {
-              "$value": "{color.aqua.700}"
+              "$value": "{color.cyan.700}"
             }
           },
           "contacts": {
@@ -363,10 +363,10 @@
               "$value": "{color.white}"
             },
             "dim2": {
-              "$value": "{color.cyan.900}"
+              "$value": "{color.aqua.900}"
             },
             "dim3": {
-              "$value": "{color.cyan.700}"
+              "$value": "{color.aqua.700}"
             }
           },
           "kdrive": {
@@ -470,15 +470,15 @@
               "$value": "{color.purple.700}"
             }
           },
-          "citrus": {
+          "cyan": {
             "dim1": {
-              "$value": "{color.citrus.950}"
+              "$value": "{color.cyan.50}"
             },
             "dim2": {
-              "$value": "{color.citrus.900}"
+              "$value": "{color.cyan.900}"
             },
             "dim3": {
-              "$value": "{color.citrus.700}"
+              "$value": "{color.cyan.700}"
             }
           },
           "pink": {
@@ -609,13 +609,13 @@
           "$value": "{color.ocean.600}"
         },
         "kchat": {
-          "$value": "{color.cyan.600}"
+          "$value": "{color.aqua.600}"
         },
         "security": {
           "$value": "{color.indigo.600}"
         },
         "calendar": {
-          "$value": "{color.aqua.700}"
+          "$value": "{color.cyan.700}"
         },
         "contacts": {
           "$value": "{color.purple.500}"
@@ -678,8 +678,8 @@
         "purple": {
           "$value": "{color.purple.600}"
         },
-        "citrus": {
-          "$value": "{color.citrus.600}"
+        "cyan": {
+          "$value": "{color.cyan.600}"
         },
         "pink": {
           "$value": "{color.pink.600}"
@@ -750,10 +750,10 @@
               "$value": "{color.transparent}"
             },
             "dim2": {
-              "$value": "{color.cyan.900}"
+              "$value": "{color.aqua.900}"
             },
             "dim3": {
-              "$value": "{color.cyan.700}"
+              "$value": "{color.aqua.700}"
             }
           },
           "security": {
@@ -772,10 +772,10 @@
               "$value": "{color.transparent}"
             },
             "dim2": {
-              "$value": "{color.aqua.900}"
+              "$value": "{color.cyan.900}"
             },
             "dim3": {
-              "$value": "{color.aqua.700}"
+              "$value": "{color.cyan.700}"
             }
           },
           "contacts": {
@@ -857,15 +857,15 @@
               "$value": "{color.purple.700}"
             }
           },
-          "citrus": {
+          "cyan": {
             "dim1": {
               "$value": "{color.transparent}"
             },
             "dim2": {
-              "$value": "{color.citrus.900}"
+              "$value": "{color.cyan.900}"
             },
             "dim3": {
-              "$value": "{color.citrus.700}"
+              "$value": "{color.cyan.700}"
             }
           },
           "pink": {
@@ -996,13 +996,13 @@
           "$value": "{color.ocean.700}"
         },
         "kchat": {
-          "$value": "{color.cyan.600}"
+          "$value": "{color.aqua.600}"
         },
         "security": {
           "$value": "{color.indigo.600}"
         },
         "calendar": {
-          "$value": "{color.aqua.500}"
+          "$value": "{color.cyan.500}"
         },
         "knote": {
           "$value": "{color.coral.600}"
@@ -1027,8 +1027,8 @@
         "purple": {
           "$value": "{color.purple.600}"
         },
-        "citrus": {
-          "$value": "{color.citrus.600}"
+        "cyan": {
+          "$value": "{color.cyan.600}"
         },
         "pink": {
           "$value": "{color.pink.600}"
