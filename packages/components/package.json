@@ -36,7 +36,7 @@
   ],
   "private": true,
   "dependencies": {
-    "@lit-labs/signals": "^0.3.0",
+    "@lit-labs/signals": "patch:@lit-labs/signals@npm%3A0.3.0#~/.yarn/patches/@lit-labs-signals-npm-0.3.0-740b88ed67.patch",
     "idb": "^8.0.4",
     "lit": "^3.3.3",
     "signal-polyfill": "^0.2.2",
