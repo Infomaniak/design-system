@@ -114,6 +114,29 @@ export function moveToFrameRoot(node: SceneNode, frame: FrameNode): void {
 }
 
 /**
+ * Detach instances recursively on a copy: detaching an outer instance keeps
+ * the instances nested inside it linked, and layers inside an attached
+ * instance cannot be moved out or merged later (Figma forbids re-parenting
+ * out of instances). The copy is never the source itself, so the source is
+ * never modified.
+ */
+export function detachInstances(node: SceneNode): SceneNode {
+  if (node.type === 'INSTANCE') {
+    const detached = node.detachInstance();
+    for (const child of [...detached.children]) {
+      detachInstances(child);
+    }
+    return detached;
+  }
+  if ('children' in node) {
+    for (const child of [...node.children]) {
+      detachInstances(child);
+    }
+  }
+  return node;
+}
+
+/**
  * Copy the visible layers of a 24px source into the frame. Instances are
  * detached on the copies, never on the source.
  */
@@ -122,10 +145,7 @@ export function cloneSourceInto(source: BaseNode & ChildrenMixin, frame: FrameNo
     if (!child.visible) {
       continue;
     }
-    const clone = attachToFrame(child.clone(), frame);
-    if (clone.type === 'INSTANCE') {
-      clone.detachInstance();
-    }
+    detachInstances(attachToFrame(child.clone(), frame));
   }
 }
 

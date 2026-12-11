@@ -6,6 +6,7 @@ import {
 import { createDevFilled, createDevOutline } from './dev-icons.ts';
 import type { GenerationOptions } from './generation-options.ts';
 import { DEV_FILLED_SUFFIX, finalIconName } from './naming.ts';
+import { detachInstances } from './shapes.ts';
 import { iconDescription, parseTags } from './tag-format.ts';
 import { initialTags } from './tags.ts';
 import {
@@ -61,7 +62,9 @@ export interface GenerateOptions {
  * placed to the right of the source (which is never modified):
  * - designer: a ComponentSet `esds/icon/<name>` 16 → 40px, Outline row and/or
  *   Filled row (from the manual Filled variant, or derived automatically),
- * - dev: 24px components `esds/icon/<name>` / `esds/icon/<name>-filled` with live strokes.
+ * - dev: 24px components `esds/icon/<name>` / `esds/icon/<name>-filled` with
+ *   live strokes (the Filled one reuses the authored Filled glyph when the
+ *   source provides one).
  *
  * Returns the created nodes.
  */
@@ -102,10 +105,17 @@ export async function generateIconSet(
     await options.yieldToUi?.();
   };
 
-  let nextX = source.x + source.width + PLACEMENT_GAP;
+  // The generated nodes are created on the current page, while the source may
+  // sit anywhere (e.g. inside a translated frame): placement must use the
+  // source's page-space (absolute) bounds, not its parent-relative x/y.
+  const sourceBounds = source.absoluteBoundingBox;
+  if (!sourceBounds) {
+    throw new Error(`Impossible de lire la position de "${source.name}"`);
+  }
+  let nextX = sourceBounds.x + sourceBounds.width + PLACEMENT_GAP;
   const placeNext = (node: SceneNode, width: number): void => {
     node.x = nextX;
-    node.y = source.y;
+    node.y = sourceBounds.y;
     nextX += width + PLACEMENT_GAP;
   };
   const created: SceneNode[] = [];
@@ -152,12 +162,23 @@ export async function generateIconSet(
   if (generation.devFilled) {
     await progress('Dev / Filled...');
     try {
-      const devFilled = createDevFilled(
-        outlined,
-        `${iconName}${DEV_FILLED_SUFFIX}`,
-        filledDescription,
-        devStrokeWeight,
-      );
+      let devFilled: ComponentNode;
+      if (filled !== null) {
+        // Authored Filled variant: reuse the same 24px glyph as the designer
+        // Filled row, so the designer and dev Filled versions stay identical.
+        devFilled = createScaledVariant(filled, CANVAS_SIZE, 'Filled', strokeConfig);
+        devFilled.name = `${iconName}${DEV_FILLED_SUFFIX}`;
+        devFilled.description = filledDescription;
+        devFilled.clipsContent = true;
+      } else {
+        // No authored Filled variant: derive the Filled glyph from the outline.
+        devFilled = createDevFilled(
+          outlined,
+          `${iconName}${DEV_FILLED_SUFFIX}`,
+          filledDescription,
+          devStrokeWeight,
+        );
+      }
       placeNext(devFilled, CANVAS_SIZE);
       created.push(devFilled);
     } catch (error) {
@@ -193,8 +214,10 @@ function createScaledVariant(
       tempFrame.appendChild(clone);
 
       // Detaching the source's own instance children would mutate the source
-      // component, so clones are detached instead (inside the temp frame).
-      const processedChild: SceneNode = clone.type === 'INSTANCE' ? clone.detachInstance() : clone;
+      // component, so instances are detached on the clones instead (inside
+      // the temp frame) — nested ones too, otherwise their layers could not
+      // be restyled or merged while attached.
+      const processedChild: SceneNode = detachInstances(clone);
 
       if ('resize' in processedChild) {
         processedChild.resize(processedChild.width * scale, processedChild.height * scale);
