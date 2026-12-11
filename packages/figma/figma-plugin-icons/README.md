@@ -93,7 +93,7 @@ packages/figma/figma-plugin-icons/
 │   ├── naming.ts              # esds/icon/<name> naming convention
 │   ├── tag-format.ts          # Description format (#tags, @filled)
 │   ├── tags.ts                # Tag suggestions (synonyms + Lucide metadata)
-│   ├── lucide-data.ts         # Packed Lucide tags and categories (generated)
+│   ├── lucide-data.ts         # Packed Lucide tags and categories (snapshot, see "Lucide data")
 │   ├── stroke-config.ts
 │   └── stroke-variables.ts
 ├── ui/              # Plugin iframe (bundled + inlined into dist/ui.html)
@@ -105,6 +105,25 @@ packages/figma/figma-plugin-icons/
 │       └── publish-figma-plugin-icons/  # GitHub Release publishing (CI)
 └── dist/            # Build output (gitignored)
 ```
+
+### Lucide data
+
+`src/lucide-data.ts` bundles a packed snapshot of the
+[Lucide](https://lucide.dev) icon metadata (tags and categories) used to
+suggest icon tags. It is decoded at runtime by `unpackIndex()` in `tags.ts`:
+per group, a `|`-separated vocabulary followed by an `icon:idx,idx;...` index
+of base-36 word indexes.
+
+The snapshot was produced from the `tags.json` of the `lucide-static` npm
+package (tags) and the `icons/*.json` of the
+[lucide repository](https://github.com/lucide-icons/lucide) (categories, with
+`$extends:` references resolved to the base icon's metadata). Tags are
+normalized to lowercase kebab-case and deduplicated; tags reduced to a single
+letter or to symbols only (e.g. `+`, `/`) are dropped.
+
+The generator is not part of this repository: the file is a manual snapshot of
+one upstream state. Refreshing it when Lucide evolves is a manual operation,
+and the output must stay compatible with `unpackIndex()`.
 
 ## Usage
 
