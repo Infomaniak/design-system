@@ -52,7 +52,7 @@ export function baseIconName(raw: string): string {
     .map((part) => part.trim())
     .filter((part) => part.length > 0);
   name = parts.at(-1) ?? '';
-  name = name.normalize('NFD').replace(/[̀-ͯ]/g, '');
+  name = name.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
   name = name.replace(/([a-z0-9])([A-Z])/g, '$1-$2');
   name = name
     .toLowerCase()
