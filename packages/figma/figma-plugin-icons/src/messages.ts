@@ -82,6 +82,24 @@ export type UiMessage =
   | { type: 'stroke-variables-applied'; success: boolean; config: StrokeConfig }
   | { type: 'stroke-variables-error'; message: string };
 
+/** Final message of a generation run: success report, or error when nothing was created. */
+export type GenerationOutcome = Extract<UiMessage, { type: 'complete' | 'error' }>;
+
+/**
+ * Message to post to the UI when a generation run ended, based on what was
+ * actually created: per-step creation errors are logged inside
+ * `generateIconSet`, so an empty result means every version failed.
+ */
+export function generationOutcome(validCount: number, createdCount: number): GenerationOutcome {
+  if (createdCount === 0) {
+    return {
+      type: 'error',
+      message: `Aucune version n'a pu être générée pour ${validCount} icône(s)`,
+    };
+  }
+  return { type: 'complete', message: `${validCount} icône(s) traitée(s)` };
+}
+
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
 }

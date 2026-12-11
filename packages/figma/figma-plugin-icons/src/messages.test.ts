@@ -1,8 +1,12 @@
 import { describe, expect, it } from 'vitest';
 
 import { DEFAULT_GENERATION_OPTIONS, DEFAULT_GENERATION_SWITCHES } from './generation-options.ts';
-import type { DetectedStrokeVariable } from './messages.ts';
-import { parsePluginMessage, parseUiMessage } from './messages.ts';
+import {
+  generationOutcome,
+  parsePluginMessage,
+  parseUiMessage,
+  type DetectedStrokeVariable,
+} from './messages.ts';
 import { DEFAULT_STROKE_WEIGHTS, type StrokeConfig } from './tokens.ts';
 
 const VARIABLE: DetectedStrokeVariable = {
@@ -335,5 +339,21 @@ describe('parseUiMessage', () => {
     expect(parseUiMessage({ type: 'nope' })).toBeNull();
     expect(parseUiMessage(null)).toBeNull();
     expect(parseUiMessage('complete')).toBeNull();
+  });
+});
+
+describe('generationOutcome', () => {
+  it('reports an error when generation created nothing', () => {
+    expect(generationOutcome(3, 0)).toEqual({
+      type: 'error',
+      message: "Aucune version n'a pu être générée pour 3 icône(s)",
+    });
+  });
+
+  it('reports completion with the processed icon count when nodes were created', () => {
+    expect(generationOutcome(2, 7)).toEqual({
+      type: 'complete',
+      message: '2 icône(s) traitée(s)',
+    });
   });
 });

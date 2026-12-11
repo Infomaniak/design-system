@@ -8,7 +8,7 @@ import {
   type GenerationSwitches,
 } from './generation-options.ts';
 import { describeError, generateIconSet, selectValidIcons } from './generation.ts';
-import { parsePluginMessage } from './messages.ts';
+import { generationOutcome, parsePluginMessage } from './messages.ts';
 import {
   loadStrokeConfig,
   resetStrokeConfig,
@@ -113,7 +113,7 @@ async function handleGenerate(options: GenerationOptions): Promise<void> {
     if (created.length > 0) {
       figma.currentPage.selection = created;
     }
-    figma.ui.postMessage({ type: 'complete', message: `${validIcons.length} icône(s) traitée(s)` });
+    figma.ui.postMessage(generationOutcome(validIcons.length, created.length));
   } catch (error) {
     log(`ERROR in handleGenerate: ${describeError(error)}`);
     figma.ui.postMessage({ type: 'error', message: `Erreur: ${describeError(error)}` });
