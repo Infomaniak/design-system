@@ -1,0 +1,53 @@
+{
+  "color": {
+    "border": {
+      "dataviz": {
+        "$value": "{color.border.dataviz.cyan}"
+      },
+      "on": {
+        "dataviz": {
+          "dim1": {
+            "$value": "{color.border.on.dataviz.cyan.dim1}"
+          },
+          "dim2": {
+            "$value": "{color.border.on.dataviz.cyan.dim2}"
+          },
+          "dim3": {
+            "$value": "{color.border.on.dataviz.cyan.dim3}"
+          }
+        }
+      }
+    },
+    "content": {
+      "dataviz": {
+        "$value": "{color.content.dataviz.cyan}"
+      },
+      "on": {
+        "dataviz": {
+          "dim1": {
+            "$value": "{color.content.on.dataviz.cyan.dim1}"
+          },
+          "dim2": {
+            "$value": "{color.content.on.dataviz.cyan.dim2}"
+          },
+          "dim3": {
+            "$value": "{color.content.on.dataviz.cyan.dim3}"
+          }
+        }
+      }
+    },
+    "background": {
+      "dataviz": {
+        "dim1": {
+          "$value": "{color.background.dataviz.cyan.dim1}"
+        },
+        "dim2": {
+          "$value": "{color.background.dataviz.cyan.dim2}"
+        },
+        "dim3": {
+          "$value": "{color.background.dataviz.cyan.dim3}"
+        }
+      }
+    }
+  }
+}
