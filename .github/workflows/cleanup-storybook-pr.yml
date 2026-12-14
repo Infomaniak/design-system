@@ -59,6 +59,9 @@ jobs:
     # while queued (head branch deleted on merge), and a still-queued deploy
     # can even re-publish a preview after a successful cleanup. The sweep
     # removes the previews of every closed pull request on a weekly basis.
+    # Known race: a deploy pushing while the sweep pushes makes the sweep's
+    # rebase conflict (delete/modify) and fails that run; the orphan then
+    # survives until the next weekly sweep.
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     permissions:

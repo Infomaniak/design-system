@@ -206,4 +206,61 @@ describe('pushWithRetry', () => {
 
     expect(syncCount).toBe(0);
   });
+
+  it('rejects a max attempts value below one', async () => {
+    await expect(
+      pushWithRetry({
+        maxAttempts: 0,
+        push: async (): Promise<void> => {
+          throw new Error('should never be called');
+        },
+        syncRemote: async (): Promise<void> => {
+          throw new Error('should never be called');
+        },
+      }),
+    ).rejects.toThrow('maxAttempts must be at least 1');
+  });
+
+  it('waits between attempts when a delay is configured', async () => {
+    const events: string[] = [];
+
+    await pushWithRetry({
+      delay: async (durationMs: number): Promise<void> => {
+        events.push(`delay(${String(durationMs)})`);
+      },
+      delayBeforeRetryMs: 5000,
+      maxAttempts: 2,
+      push: async (): Promise<void> => {
+        events.push('push');
+        if (events.filter((event: string): boolean => event === 'push').length < 2) {
+          throw new Error('remote rejected');
+        }
+      },
+      syncRemote: async (): Promise<void> => {
+        events.push('sync');
+      },
+    });
+
+    expect(events).toEqual(['push', 'sync', 'delay(5000)', 'push']);
+  });
+
+  it('does not delay before the first attempt', async () => {
+    const events: string[] = [];
+
+    await pushWithRetry({
+      delay: async (durationMs: number): Promise<void> => {
+        events.push(`delay(${String(durationMs)})`);
+      },
+      delayBeforeRetryMs: 5000,
+      maxAttempts: 3,
+      push: async (): Promise<void> => {
+        events.push('push');
+      },
+      syncRemote: async (): Promise<void> => {
+        events.push('sync');
+      },
+    });
+
+    expect(events).toEqual(['push']);
+  });
 });

@@ -1,3 +1,5 @@
+import { sleep } from '../../../helpers/misc/async/sleep.ts';
+
 export type PullRequestStateValue = 'open' | 'closed' | 'not-found';
 
 export interface FilterStalePreviewNumbersOptions {
@@ -15,6 +17,10 @@ export interface PushWithRetryOptions {
   readonly maxAttempts: number;
   readonly push: () => Promise<void>;
   readonly syncRemote: () => Promise<void>;
+  /** Duration in milliseconds to wait before retrying after a failed attempt. @default 0 */
+  readonly delayBeforeRetryMs?: number;
+  /** Sleeps for the given duration; injectable for tests. @default sleep */
+  readonly delay?: (durationMs: number) => Promise<void>;
 }
 
 export function parsePrPreviewDirectoryNames(lsTreeStdout: string): readonly string[] {
@@ -87,7 +93,13 @@ export async function pushWithRetry({
   maxAttempts,
   push,
   syncRemote,
+  delayBeforeRetryMs = 0,
+  delay = sleep,
 }: PushWithRetryOptions): Promise<void> {
+  if (maxAttempts < 1) {
+    throw new Error('maxAttempts must be at least 1.');
+  }
+
   for (let attempt: number = 1; attempt <= maxAttempts; attempt += 1) {
     try {
       await push();
@@ -99,6 +111,7 @@ export async function pushWithRetry({
       }
 
       await syncRemote();
+      await delay(delayBeforeRetryMs);
     }
   }
 }

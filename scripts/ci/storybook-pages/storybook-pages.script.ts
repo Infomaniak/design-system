@@ -48,6 +48,7 @@ const GH_PAGES_JUNK_DIRECTORIES: readonly string[] = [
 const logger = Logger.root({ logLevel: DEFAULT_LOG_LEVEL });
 
 const GH_PAGES_PUSH_MAX_ATTEMPTS: number = 3;
+const GH_PAGES_PUSH_RETRY_DELAY_MS: number = 5000;
 const PR_STATE_CHUNK_SIZE: number = 10;
 
 interface PullRequestApiResponse {
@@ -125,6 +126,7 @@ async function runPostbuildMode(): Promise<void> {
 
 async function pushGhPagesWithRetry(logger: Logger): Promise<void> {
   return pushWithRetry({
+    delayBeforeRetryMs: GH_PAGES_PUSH_RETRY_DELAY_MS,
     maxAttempts: GH_PAGES_PUSH_MAX_ATTEMPTS,
     push: async (): Promise<void> => {
       await gitPush({ branchName: 'gh-pages', logger });
@@ -269,6 +271,16 @@ async function runSweepStalePrsMode(): Promise<void> {
     pullRequestNumbers: previewNumbers,
   });
 
+  const notFoundPreviewNumbers: readonly string[] = previewNumbers.filter(
+    (pullRequestNumber: string): boolean => pullRequestStates[pullRequestNumber] === 'not-found',
+  );
+
+  if (notFoundPreviewNumbers.length > 0) {
+    logger.warn(
+      `Kept ${String(notFoundPreviewNumbers.length)} preview(s) with no matching pull request: ${notFoundPreviewNumbers.join(', ')}`,
+    );
+  }
+
   const stalePreviewNumbers: readonly string[] = filterStalePreviewNumbers({
     previewNumbers,
     pullRequestStates,
@@ -276,13 +288,12 @@ async function runSweepStalePrsMode(): Promise<void> {
 
   if (stalePreviewNumbers.length === 0) {
     logger.info('No stale storybook preview to sweep.');
-    return;
-  }
+  } else {
+    logger.info(`Sweeping stale previews for closed prs: ${stalePreviewNumbers.join(', ')}`);
 
-  logger.info(`Sweeping stale previews for closed prs: ${stalePreviewNumbers.join(', ')}`);
-
-  for (const pullRequestNumber of stalePreviewNumbers) {
-    await execCommandInherit(logger, 'rm', ['-rf', `storybook/mr/${pullRequestNumber}`]);
+    for (const pullRequestNumber of stalePreviewNumbers) {
+      await execCommandInherit(logger, 'rm', ['-rf', `storybook/mr/${pullRequestNumber}`]);
+    }
   }
 
   // Remove accidentally published dependency directories from gh-pages.
@@ -303,7 +314,10 @@ async function runSweepStalePrsMode(): Promise<void> {
     message: createSweepCommitMessage(stalePreviewNumbers),
   });
   await pushGhPagesWithRetry(logger);
-  logger.info(`Swept ${String(stalePreviewNumbers.length)} stale storybook preview(s).`);
+
+  if (stalePreviewNumbers.length > 0) {
+    logger.info(`Swept ${String(stalePreviewNumbers.length)} stale storybook preview(s).`);
+  }
 }
 
 export async function storybookPagesScript(): Promise<void> {
