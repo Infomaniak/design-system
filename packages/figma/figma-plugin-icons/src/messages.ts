@@ -1,3 +1,10 @@
+import {
+  DEFAULT_GENERATION_OPTIONS,
+  parseGenerationOptions,
+  parseGenerationSwitches,
+  type GenerationOptions,
+  type GenerationSwitches,
+} from './generation-options.ts';
 import { parseStrokeConfig } from './stroke-config.ts';
 import type { StrokeConfig } from './tokens.ts';
 import { isIconSize, type IconSize } from './tokens.ts';
@@ -25,6 +32,12 @@ export interface IconValidation {
   readonly reason: InvalidReason | null;
   /** Rendered size of the node when the reason is `not-24x24` (e.g. `16×16`). */
   readonly currentSize?: string;
+  /** Id of the source node: key of the name and tags typed in the UI. */
+  readonly id?: string;
+  /** Suggested icon name (without the `esds/icon/` prefix), for valid icons. */
+  readonly suggestedName?: string;
+  /** Suggested tags (`#a #b ...`), for valid icons. */
+  readonly suggestedTags?: string;
 }
 
 export interface SelectionSummary {
@@ -44,7 +57,8 @@ export interface DetectedStrokeVariable {
 /** Messages sent from the plugin UI (iframe) to the sandbox. */
 export type PluginMessage =
   | { type: 'validate' }
-  | { type: 'generate' }
+  | { type: 'generate'; options: GenerationOptions }
+  | { type: 'get-options' }
   | { type: 'cancel' }
   | { type: 'close' }
   | { type: 'get-stroke-config' }
@@ -57,6 +71,7 @@ export type PluginMessage =
 export type UiMessage =
   | { type: 'validation-result'; result: IconValidation }
   | { type: 'validation-results'; summary: SelectionSummary }
+  | { type: 'options'; options: GenerationSwitches }
   | { type: 'progress'; step: number; total: number; message: string }
   | { type: 'complete'; message: string }
   | { type: 'error'; message: string }
@@ -66,6 +81,24 @@ export type UiMessage =
   | { type: 'stroke-variables-detected'; variables: readonly DetectedStrokeVariable[] }
   | { type: 'stroke-variables-applied'; success: boolean; config: StrokeConfig }
   | { type: 'stroke-variables-error'; message: string };
+
+/** Final message of a generation run: success report, or error when nothing was created. */
+export type GenerationOutcome = Extract<UiMessage, { type: 'complete' | 'error' }>;
+
+/**
+ * Message to post to the UI when a generation run ended, based on what was
+ * actually created: per-step creation errors are logged inside
+ * `generateIconSet`, so an empty result means every version failed.
+ */
+export function generationOutcome(validCount: number, createdCount: number): GenerationOutcome {
+  if (createdCount === 0) {
+    return {
+      type: 'error',
+      message: `Aucune version n'a pu être générée pour ${validCount} icône(s)`,
+    };
+  }
+  return { type: 'complete', message: `${validCount} icône(s) traitée(s)` };
+}
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -98,13 +131,22 @@ export function parsePluginMessage(input: unknown): PluginMessage | null {
   const raw = isRecord(input['pluginMessage']) ? input['pluginMessage'] : input;
   switch (raw['type']) {
     case 'validate':
-    case 'generate':
+    case 'get-options':
     case 'cancel':
     case 'close':
     case 'get-stroke-config':
     case 'reset-stroke-config':
     case 'detect-stroke-variables':
       return { type: raw['type'] };
+    case 'generate':
+      // Omitted options fall back to the defaults; provided options are parsed strictly.
+      return {
+        type: 'generate',
+        options:
+          raw['options'] === undefined
+            ? DEFAULT_GENERATION_OPTIONS
+            : parseGenerationOptions(raw['options']),
+      };
     case 'save-stroke-config': {
       const config = parseStrokeConfig(raw['config']);
       return config ? { type: 'save-stroke-config', config } : null;
@@ -138,8 +180,10 @@ export function parseUiMessage(input: unknown): UiMessage | null {
               type: typeof result['type'] === 'string' ? result['type'] : '',
               valid: result['valid'] === true,
               reason: result['valid'] === true ? null : result['reason'],
-              currentSize:
-                typeof result['currentSize'] === 'string' ? result['currentSize'] : undefined,
+              currentSize: optionalString(result['currentSize']),
+              id: optionalString(result['id']),
+              suggestedName: optionalString(result['suggestedName']),
+              suggestedTags: optionalString(result['suggestedTags']),
             },
           }
         : null;
@@ -166,6 +210,10 @@ export function parseUiMessage(input: unknown): UiMessage | null {
         },
       };
     }
+    case 'options':
+      return isRecord(input['options'])
+        ? { type: 'options', options: parseGenerationSwitches(input['options']) }
+        : null;
     case 'progress': {
       const { step, total, message } = input;
       return typeof step === 'number' && typeof total === 'number' && typeof message === 'string'
@@ -216,6 +264,10 @@ export function parseUiMessage(input: unknown): UiMessage | null {
     default:
       return null;
   }
+}
+
+function optionalString(value: unknown): string | undefined {
+  return typeof value === 'string' ? value : undefined;
 }
 
 function isIconValidation(value: unknown): value is IconValidation {

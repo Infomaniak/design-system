@@ -68,6 +68,8 @@ export function buildTailwindTokens({
     outputDirectory = removeTrailingSlash(outputDirectory);
     componentsSourceDirectory = removeTrailingSlash(componentsSourceDirectory);
 
+    const spacingTokenKeys: string[] = [];
+
     const theme: string = block((): string => {
       const cssOptions: DesignTokensCollectionTokenToCssVariableDeclarationOptions = {
         generateCssVariableName: createCssVariableNameGenerator({
@@ -350,6 +352,8 @@ export function buildTailwindTokens({
                   ];
                 } else if (tokenName.startsWith('spacing')) {
                   // --spacing-*
+                  spacingTokenKeys.push(token.name.slice(1).join('-'));
+
                   return [
                     generateTailwindToken(
                       token,
@@ -386,6 +390,16 @@ export function buildTailwindTokens({
       ].join('\n');
     });
 
+    const valueGuards: readonly string[] = [
+      ...NUMERIC_VALUE_GUARDS,
+      ...block((): readonly string[] => {
+        const namedSizingValueGuard: string | undefined =
+          buildNamedSizingValueGuard(spacingTokenKeys);
+
+        return namedSizingValueGuard === undefined ? [] : [namedSizingValueGuard];
+      }),
+    ];
+
     const components: string = await logger.asyncTask('components', async () => {
       let content: string = '';
 
@@ -419,10 +433,10 @@ export function buildTailwindTokens({
           ${theme}
           
           /*
-            NUMERIC VALUE GUARDS
+            VALUE GUARDS
           */
           
-          ${NUMERIC_VALUE_GUARDS.join('\n')}
+          ${valueGuards.join('\n')}
           
           /*
             COMPONENTS
@@ -452,4 +466,33 @@ function isThemeInvariant(declaration: CssVariableDeclaration): boolean {
     declaration.name.startsWith('--border-width') ||
     declaration.name.startsWith('--outline-width')
   );
+}
+
+// NOTE: named spacing tokens (`--spacing-md`, ...) feed the spacing utilities (`p-md`,
+// `gap-md`, ...) AND the sizing utilities (`w-md`, `h-lg`, `size-2xl`, ...): the sizing
+// utilities resolve `--width-*` → `--spacing-*` → `--container-*` in order. The DS keeps
+// dimensions token-free (see the T2/Sizing docs page), so sizing utilities must not
+// resolve from the spacing namespace. Namespace keys cannot block that resolution
+// (`initial` keys are skipped by the engine, which falls through to `--spacing-*`), so
+// we block the plain candidates' generation with `@source not inline()`, like the
+// numeric guards above. The candidate list is generated from the spacing tokens so it
+// stays in sync with the scale. Known limitations, same as the numeric guards:
+// variant-prefixed forms (`hover:w-md`) still compile, and editors keep suggesting the
+// utilities.
+const NAMED_SIZING_UTILITY_PREFIXES: readonly string[] = [
+  'w',
+  'min-w',
+  'max-w',
+  'h',
+  'min-h',
+  'max-h',
+  'size',
+];
+
+function buildNamedSizingValueGuard(spacingKeys: readonly string[]): string | undefined {
+  if (spacingKeys.length === 0) {
+    return undefined;
+  }
+
+  return `@source not inline("{${NAMED_SIZING_UTILITY_PREFIXES.join(',')}}-{${spacingKeys.join(',')}}");`;
 }
