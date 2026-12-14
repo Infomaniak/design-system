@@ -1,15 +1,13 @@
 import { Meta } from '@storybook/addon-docs/blocks';
 import SystemIconsStep1 from './assets/system-icons-step1.png';
 import SystemIconsStep2 from './assets/system-icons-step2.png';
-import SystemIconsStep3 from './assets/system-icons-step3.png';
+import SystemIconsStep3a from './assets/system-icons-step3a.png';
+import SystemIconsStep3b from './assets/system-icons-step3b.png';
 import SystemIconsStep4_1 from './assets/system-icons-step4-1.png';
-import SystemIconsStep4_2 from './assets/system-icons-step4-2.webp';
-import SystemIconsStep5_1a from './assets/system-icons-step5-1a.webp';
-import SystemIconsStep5_1b from './assets/system-icons-step5-1b.webp';
-import SystemIconsStep7a from './assets/system-icons-step7a.webp';
-import SystemIconsStep7b from './assets/system-icons-step7b.webp';
-import SystemIconsStep7c from './assets/system-icons-step7c.png';
-import SystemIconsStep8 from './assets/system-icons-step8.webp';
+import SystemIconsStep4_2 from './assets/system-icons-step4-2.png';
+import SystemIconsStep5_2 from './assets/system-icons-step5-2.png';
+import SystemIconsStep7 from './assets/system-icons-step7.png';
+import SystemIconsStep8 from './assets/system-icons-step8.png';
 
 <Meta title="Icons/Icon Contribution" />
 
@@ -20,6 +18,8 @@ Each icon is delivered in two versions, one for developers and one for designers
 
 - **Developer icon**: keeps its strokes. Developers can then use an equation to adjust the stroke width to the icon size, so every size gets the right thickness.
 - **Designer icon**: flattened, so the strokes become filled shapes. Since Figma can't scale stroke width with icon size, the designer icon comes in a fixed set of sizes, each with its own correct stroke.
+
+The [ESDS icons plugin](./?path=/docs/designers-guide-figma-plugins--docs#esds-icons) generates both versions, outline and filled, with their names, layers and descriptions. Your role is to check what it proposes and verify the result.
 
 **[Contribution Figma file](https://www.figma.com/design/GiBEx5gisOnNe3cikN0z1U/ESDS-Team---System-icons---Contribution?node-id=2-8276&p=f&t=T3CL24pct9LcIv0K-0)**
 
@@ -41,62 +41,72 @@ Each icon is delivered in two versions, one for developers and one for designers
   width="500px"
 />
 
-### 3. Convert the icon into a component
+### 3. Generate the icons with the ESDS icons plugin
+
+- Keep the inserted frame as is: no need to convert it into a component or change its stroke.
+- Select it (several icons at once is fine), run the [ESDS icons plugin](./?path=/docs/designers-guide-figma-plugins--docs#esds-icons) and click **Analyser la sélection**.
 
 <img
-  src={SystemIconsStep3}
-  alt="Convert the icon into a component"
-  width="500px"
+  src={SystemIconsStep3a}
+  alt="Run the ESDS icons plugin from the Development plugins"
+  width="700px"
 />
+
+<img
+  src={SystemIconsStep3b}
+  alt="ESDS icons plugin: analyse the selection, check name and tags, choose the versions, then generate the icons"
+/>
+
+- Check the proposed **name** (step 6) and **tags** (step 7).
+- Generate **Version designer** and **Version dev** with the **Outline** variant at least. The **Filled** variant is optional.
+- Click **Générer les icônes**. The generated components are placed next to your frame, which stays untouched. Then check them as described in steps 4 to 7.
 
 ### 4. Dev icon
 
-#### 4.1 Keep it as imported and set the stroke to 1.75px
+#### 4.1 Check the strokes
 
-- Don't flatten or outline it, because developers need the original strokes.
-
-> 💡 Tip: set the plugin's default stroke to 1.75px to skip this step in the future
+- The plugin keeps the strokes and sets them to 1.75px. Check that the `glyph` isn't flattened or outlined, because developers need the original strokes.
 
 <img
   src={SystemIconsStep4_1}
-  alt="Lucide Icons plugin settings with stroke width set to 1.75"
+  alt="Stroke width set to 1.75"
   width="500px"
 />
 
-#### 4.2 Create the filled version if needed
+#### 4.2 Check the filled version
 
 - For developers, the filled and stroke versions of an icon are separate components, because they're built and handled differently.
-- When a filled icon has inner details, like the `i` in `circle-info-filled`, draw those details as **strokes**, then use **Subtract** in the pathfinder to cut them out of the filled shape. Don't flatten the details. Because the cut-out is still a stroke, the equation keeps controlling its thickness, and the "i" adapts to every size the same way an outline icon does.
+- When a filled icon has inner details, like the `i` in `circle-info-filled`, the plugin keeps those details as **strokes** (`glyph`) and cuts them out of the filled shape (`shape`) with **Subtract**. Because the cut-out is still a stroke, the equation keeps controlling its thickness, and the "i" adapts to every size the same way an outline icon does.
+- Details outside the shape, like the bells of an alarm clock, stay strokes on top: the plugin merges them with **Union**. Every stroke layer is named `glyph`.
 
 <img
   src={SystemIconsStep4_2}
-  alt="circle-info-filled dev component: the i is a stroke subtracted from the filled circle"
+  alt="Dev components: house with a single glyph layer, and alarm-clock-filled with a Union of a glyph and a Subtract of a glyph from the shape"
   width="700px"
 />
 
 ### 5. Designer icon
 
-#### 5.1 Generate all sizes
+#### 5.1 Check all sizes
 
-- Select the stroke dev icon and run the [ESDS icons plugin](./?path=/docs/designers-guide-figma-plugins--docs#esds-icons) to generate the designer version (by default, the plugin works on a copy, so your dev icon stays untouched).
-
-<img
-  src={SystemIconsStep5_1a}
-  alt="Run the ESDS icons plugin"
-  width="700px"
-/>
-
-<img
-  src={SystemIconsStep5_1b}
-  alt="Follow the ESDS icons plugin steps to generate all sizes"
-/>
+- The plugin generates every size, outline row first, filled row below. Check that each size looks right: strokes neither too thick nor too thin, nothing cut or shifted.
 
 #### 5.2 Variants
 
 - **size**: make sure all sizes are included (`16, 20, 24, 32, 40`).
 - **filled**: The designer version must always include a `filled` variant property, set to `false` even when the icon has no filled version. This avoids problems when swapping icons in Figma.
 
+<img
+  src={SystemIconsStep5_2}
+  alt="Designer component esds/icon/house with size and filled variant properties"
+  width="700px"
+/>
+
+> ⚠️ The filled versions can be generated automatically. Redraw them by hand when two closed shapes overlap (they merge into one solid block), and don't keep a filled version for icons made only of open lines (it looks the same as the outline).
+
 ### 6. Name the dev and designer components
+
+The plugin pre-fills the name with `esds/icon/` and a suggestion that follows the naming convention below. Check it before generating.
 
 #### 6.1 Name structure example:
 
@@ -117,36 +127,24 @@ Filled icon (_dev only_): `esds/icon/house-filled`
 Name an icon after what it shows, not what it's used for, following the
 [internal icon naming convention](https://infomaniak.pages.infomaniak.com/handbook/activites/frontend/convention-nommage-icones/). The key rules:
 
+- **Order**: `object-aspect-direction-element…`, for example `file-dashed`, `arrow-bend-up-right`, `calendar-heart`. The plugin applies this order and the convention vocabulary (`off` → `slash`, `x` → `cross`), but it keeps the source's words: rename when they describe a use, and replace Lucide's numbers (`trash-2`) with an aspect.
 - **Describe, don't prescribe**: the name says what the icon shows (`envelope`), not what it means in a given context (`mail`).
 - **Modifiers come as a suffix**: a detail completing the object goes after it. An envelope with a small checkmark is `envelope-check`, not `check-envelope`.
 - **Multiple objects follow their order of importance**: the most prominent element comes first, smaller details or badges after.
 - **Search works through tags**: the uses ("mail", "email", "message"…) go in the description tags (see step 7). People can still find the icon by searching "mail" without it being its name.
 
-### 7. Final adjustments on both dev and designer components
+### 7. Final checks on both dev and designer components
 
-- Remove the `Fill` setting.
-
-<img
-  src={SystemIconsStep7a}
-  alt="Remove the Fill setting"
-/>
-
-- Give the component layers clear names.
+- The plugin removes the `Fill` setting and names the layers. Check the layers.
 
 <img
-  src={SystemIconsStep7b}
-  alt="Component layers named clearly"
+  src={SystemIconsStep7}
+  alt="The Fill setting is removed from the component"
   width="700px"
 />
 
-- Add 10–12 relevant tags to the component description following the same naming convention as the icon name.
+- The plugin proposes 10–12 tags before generating, in a single field for all versions, and writes them in the component descriptions (`@filled` is added in front for filled versions). The words of the name are never added as tags: tags give context. Check them, and remove the less relevant ones.
 - **Renaming only:** if you need to rename a component, then add the old name as an alias at the start of the list, with an exclamation mark in front: `!old-icon-name`. Then update and save the version as described in step 9.
-
-<img
-  src={SystemIconsStep7c}
-  alt="Add relevant tags to the component description"
-  width="500px"
-/>
 
 ### 8. Send for approval
 
@@ -158,7 +156,7 @@ Use the [template layout](https://www.figma.com/design/GiBEx5gisOnNe3cikN0z1U/ES
   width="700px"
 />
 
-### 9. Release to production
+### 9. Release to production (DS team only)
 
 > 👑 **Golden rule:** any change, even a typo fix or a tiny adjustment, needs a new version. Never overwrite an existing version.
 
@@ -177,6 +175,6 @@ Use the [template layout](https://www.figma.com/design/GiBEx5gisOnNe3cikN0z1U/ES
 - Update the section name with the **same version number** as the dev file. The two files must always stay in sync, in both content and version number.
 - Publish the library.
 
-### 10. Let the DS team know
+### 10. Share what's new (DS team only)
 
-Tell the DS team the release is done so they can share what's new.
+Share the new icons in the internal channels, specifying which version is used in the dev build, and include a preview of the new icons for the designers.
