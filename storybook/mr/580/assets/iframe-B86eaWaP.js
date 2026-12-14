@@ -1,0 +1,1 @@
+import{t as e}from"./iframe-0ovD2teg.js";e();
