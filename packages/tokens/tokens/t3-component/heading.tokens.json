@@ -114,6 +114,66 @@
           }
         }
       }
+    },
+    "mono": {
+      "$description": "Component tokens for monospace heading text across sizes.",
+      "xs": {
+        "$description": "Extra-small heading monospace style.",
+        "font": {
+          "base": {
+            "$value": "{typography.mono.xl.base}",
+            "$description": "Extra-small heading monospace typography (regular weight).",
+            "$extensions": {
+              "scopes": []
+            }
+          },
+          "emphasized": {
+            "$value": "{typography.mono.xl.emphasized}",
+            "$description": "Extra-small heading monospace typography (semibold weight).",
+            "$extensions": {
+              "scopes": []
+            }
+          }
+        }
+      },
+      "sm": {
+        "$description": "Small heading monospace style.",
+        "font": {
+          "base": {
+            "$value": "{typography.mono.2xl.base}",
+            "$description": "Small heading monospace typography (regular weight).",
+            "$extensions": {
+              "scopes": []
+            }
+          },
+          "emphasized": {
+            "$value": "{typography.mono.2xl.emphasized}",
+            "$description": "Small heading monospace typography (semibold weight).",
+            "$extensions": {
+              "scopes": []
+            }
+          }
+        }
+      },
+      "md": {
+        "$description": "Medium heading monospace style.",
+        "font": {
+          "base": {
+            "$value": "{typography.mono.3xl.base}",
+            "$description": "Medium heading monospace typography (regular weight).",
+            "$extensions": {
+              "scopes": []
+            }
+          },
+          "emphasized": {
+            "$value": "{typography.mono.3xl.emphasized}",
+            "$description": "Medium heading monospace typography (semibold weight).",
+            "$extensions": {
+              "scopes": []
+            }
+          }
+        }
+      }
     }
   }
 }
