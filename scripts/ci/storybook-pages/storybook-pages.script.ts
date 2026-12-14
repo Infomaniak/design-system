@@ -124,7 +124,17 @@ async function runPostbuildMode(): Promise<void> {
   logger.info(`Applied iframe normalization for subpath hosting: ${iframePath}`);
 }
 
-async function pushGhPagesWithRetry(logger: Logger): Promise<void> {
+interface PushGhPagesDeletionsWithRetryOptions {
+  readonly commitMessage: string;
+  readonly logger: Logger;
+  readonly targetDirectories: readonly string[];
+}
+
+async function pushGhPagesDeletionsWithRetry({
+  commitMessage,
+  logger,
+  targetDirectories,
+}: PushGhPagesDeletionsWithRetryOptions): Promise<void> {
   return pushWithRetry({
     delayBeforeRetryMs: GH_PAGES_PUSH_RETRY_DELAY_MS,
     maxAttempts: GH_PAGES_PUSH_MAX_ATTEMPTS,
@@ -132,9 +142,27 @@ async function pushGhPagesWithRetry(logger: Logger): Promise<void> {
       await gitPush({ branchName: 'gh-pages', logger });
     },
     syncRemote: async (): Promise<void> => {
-      logger.warn('gh-pages push rejected. Syncing with remote before retrying.');
+      logger.warn(
+        'gh-pages push rejected. Reapplying deletions on the remote tip before retrying.',
+      );
       await execCommandInherit(logger, 'git', ['fetch', 'origin', 'gh-pages']);
-      await execCommandInherit(logger, 'git', ['rebase', 'origin/gh-pages']);
+      // Rebasing a deletion commit onto a deployment that re-published (or
+      // touched) the deleted files raises modify/delete conflicts. Recreating
+      // the deletion commit on the fetched tip cannot conflict: re-deleting a
+      // directory the remote already removed is a no-op, and re-deleting one a
+      // concurrent deploy re-published is exactly what we want.
+      await execCommandInherit(logger, 'git', ['reset', '--hard', 'origin/gh-pages']);
+      for (const targetDirectory of targetDirectories) {
+        await execCommandInherit(logger, 'rm', ['-rf', targetDirectory]);
+      }
+
+      // Remove accidentally published dependency directories from gh-pages.
+      await execCommandInherit(logger, 'rm', ['-rf', ...GH_PAGES_JUNK_DIRECTORIES]);
+      await execCommandInherit(logger, 'git', ['add', '-u']);
+
+      if (await doGitStagedChangesExist()) {
+        await gitCommit({ logger, message: commitMessage });
+      }
     },
   });
 }
@@ -204,7 +232,11 @@ async function runCleanupPrMode(): Promise<void> {
     logger,
     message: createCleanupCommitMessage(pullRequestNumber),
   });
-  await pushGhPagesWithRetry(logger);
+  await pushGhPagesDeletionsWithRetry({
+    commitMessage: createCleanupCommitMessage(pullRequestNumber),
+    logger,
+    targetDirectories: [targetDirectory],
+  });
 }
 
 async function runSweepStalePrsMode(): Promise<void> {
@@ -313,7 +345,13 @@ async function runSweepStalePrsMode(): Promise<void> {
     logger,
     message: createSweepCommitMessage(stalePreviewNumbers),
   });
-  await pushGhPagesWithRetry(logger);
+  await pushGhPagesDeletionsWithRetry({
+    commitMessage: createSweepCommitMessage(stalePreviewNumbers),
+    logger,
+    targetDirectories: stalePreviewNumbers.map(
+      (pullRequestNumber: string): string => `storybook/mr/${pullRequestNumber}`,
+    ),
+  });
 
   if (stalePreviewNumbers.length > 0) {
     logger.info(`Swept ${String(stalePreviewNumbers.length)} stale storybook preview(s).`);
