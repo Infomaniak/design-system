@@ -1,0 +1,210 @@
+{
+  "components": {
+    "components-button": {
+      "id": "components-button",
+      "name": "esds-button",
+      "path": "../../packages/components/src/components/esds-button/esds-button.attr.stories.ts",
+      "description": "A custom attribute for styling buttons while preserving native anchor behavior.\n\nThe element's native semantics are never overridden: no `role` is set (an `<a href>`\nkeeps its implicit `link` role), and an author-defined accessible name is preserved.",
+      "summary": "Button attribute",
+      "jsDocTags": {
+        "summary": [
+          "Button attribute"
+        ]
+      },
+      "argTypes": {
+        "disabled": {
+          "name": "disabled",
+          "description": "Disables the button",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "loading": {
+          "name": "loading",
+          "description": "Displays a loading state on the button",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {},
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "square": {
+          "name": "square",
+          "description": "Removes the padding and forces a square icon-only button",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {},
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "data-esds-button-type": {
+          "name": "data-esds-button-type",
+          "description": "Applies a button type (`primary`, `secondary`, `ghost-*`, …)",
+          "type": {
+            "name": "enum",
+            "value": [
+              "primary",
+              "primary-destructive",
+              "secondary",
+              "secondary-destructive",
+              "ghost-primary",
+              "ghost-secondary",
+              "ghost-destructive"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "'primary' | 'primary-destructive' | 'secondary' | 'secondary-destructive' | 'ghost-primary' | 'ghost-secondary' | 'ghost-destructive'"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "data-esds-button-size": {
+          "name": "data-esds-button-size",
+          "description": "Applies a button size (`small`, `medium`, `large`)",
+          "type": {
+            "name": "enum",
+            "value": [
+              "small",
+              "medium",
+              "large"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "'small' | 'medium' | 'large'"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type EsdsButtonAttrAttributes = {\n  /** Disables the button */\n  disabled?: boolean;\n  /** Displays a loading state on the button */\n  loading?: string;\n  /** Removes the padding and forces a square icon-only button */\n  square?: string;\n  /** Applies a button type (`primary`, `secondary`, `ghost-*`, …) */\n  'data-esds-button-type'?: 'primary' | 'primary-destructive' | 'secondary' | 'secondary-destructive' | 'ghost-primary' | 'ghost-secondary' | 'ghost-destructive';\n  /** Applies a button size (`small`, `medium`, `large`) */\n  'data-esds-button-size'?: 'small' | 'medium' | 'large';\n}\n```",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "../../packages/components/custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "A custom attribute for styling buttons while preserving native anchor behavior.\n\nThe element's native semantics are never overridden: no `role` is set (an `<a href>`\nkeeps its implicit `link` role), and an author-defined accessible name is preserved.",
+          "name": "EsdsButtonAttr",
+          "members": [
+            {
+              "kind": "method",
+              "name": "define",
+              "static": true,
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "{ registry = AttributeRegistry.root }",
+                  "default": "{}",
+                  "type": {
+                    "text": "EsdsButtonAttrDefineOptions"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "#cleanup",
+              "privacy": "private",
+              "type": {
+                "text": "CleanUpFunction | undefined"
+              },
+              "parsedType": {
+                "text": "{  } | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#observer",
+              "privacy": "private",
+              "type": {
+                "text": "MutationObserver"
+              },
+              "readonly": true,
+              "default": "new MutationObserver((): void => { this.#updateElementState(); })"
+            },
+            {
+              "kind": "field",
+              "name": "#userDefinedTabIndexValue",
+              "privacy": "private",
+              "type": {
+                "text": "string | null | undefined"
+              },
+              "default": "undefined",
+              "parsedType": {
+                "text": "null | string | undefined"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#updateElementState",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables the button",
+              "name": "disabled"
+            },
+            {
+              "description": "Displays a loading state on the button",
+              "name": "loading"
+            },
+            {
+              "description": "Removes the padding and forces a square icon-only button",
+              "name": "square"
+            },
+            {
+              "type": {
+                "text": "'primary' | 'primary-destructive' | 'secondary' | 'secondary-destructive' | 'ghost-primary' | 'ghost-secondary' | 'ghost-destructive'"
+              },
+              "description": "Applies a button type (`primary`, `secondary`, `ghost-*`, …)",
+              "name": "data-esds-button-type"
+            },
+            {
+              "type": {
+                "text": "'small' | 'medium' | 'large'"
+              },
+              "description": "Applies a button size (`small`, `medium`, `large`)",
+              "name": "data-esds-button-size"
+            }
+          ],
+          "superclass": {
+            "name": "CustomAttribute",
+            "module": "/src/helpers/custom-attribute/custom-attribute.ts"
+          },
+          "tagName": "esds-button",
+          "customElement": true,
+          "summary": "Button attribute"
+        }
+      }
+    }
+  }
+}

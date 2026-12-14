@@ -1,0 +1,316 @@
+{
+  "components": {
+    "components-avatar": {
+      "id": "components-avatar",
+      "name": "esds-avatar",
+      "path": "../../packages/components/src/components/esds-avatar/esds-avatar.component.stories.ts",
+      "description": "EsdsAvatarComponent web component.",
+      "summary": "EsdsAvatarComponent component",
+      "jsDocTags": {
+        "summary": [
+          "EsdsAvatarComponent component"
+        ]
+      },
+      "argTypes": {
+        "image": {
+          "name": "image",
+          "description": "Image source url.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | undefined"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "icon": {
+          "name": "icon",
+          "description": "Icon identifier in `prefix:name` format.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | undefined"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "initials": {
+          "name": "initials",
+          "description": "Initials to display.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | undefined"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Label for assistive technologies.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | undefined"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "shape": {
+          "name": "shape",
+          "description": "Avatar's shape.",
+          "type": {
+            "name": "enum",
+            "value": [
+              "circle",
+              "square"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "'circle' | 'square'"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "data-image-state": {
+          "name": "data-image-state",
+          "description": "Image loading state, absent when no image is provided.",
+          "type": {
+            "name": "enum",
+            "value": [
+              "loading",
+              "loaded",
+              "error"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "'loading' | 'loaded' | 'error'"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type EsdsAvatarComponentAttributes = {\n  /** Image source url. */\n  image?: string | undefined;\n  /** Icon identifier in `prefix:name` format. */\n  icon?: string | undefined;\n  /** Initials to display. */\n  initials?: string | undefined;\n  /** Label for assistive technologies. */\n  label?: string | undefined;\n  /** Avatar's shape. */\n  shape?: 'circle' | 'square';\n  /** Image loading state, absent when no image is provided. */\n  'data-image-state'?: 'loading' | 'loaded' | 'error';\n}\n```",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "../../packages/components/custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "EsdsAvatarComponent web component.",
+          "name": "EsdsAvatarComponent",
+          "members": [
+            {
+              "kind": "method",
+              "name": "define",
+              "static": true
+            },
+            {
+              "kind": "field",
+              "name": "image",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Image source url.",
+              "attribute": "image",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "#image",
+              "privacy": "private",
+              "type": {
+                "text": "WritableSignal<string | undefined>"
+              },
+              "readonly": true,
+              "parsedType": {
+                "text": "{ #private: any, get: {  }, set: {  }, __@NODE@1503: { value?: string, version: number & { __brand: 'Version' }, lastCleanEpoch: number & { __brand: 'Version' }, dirty: boolean, producerNode?: { version: number & { __brand: 'Version' }, lastCleanEpoch: number & { __brand: 'Version' }, dirty: boolean, producerNode?: ReactiveNode[], producerLastReadVersion?: number & { __brand: 'Version' }[], producerIndexOfThis?: number[], nextProducerIndex: number, liveConsumerNode?: ReactiveNode[], liveConsumerIndexOfThis?: number[], consumerAllowSignalWrites: boolean, consumerIsAlwaysLive: boolean, producerMustRecompute: {  }, producerRecomputeValue: {  }, consumerMarkedDirty: {  }, consumerOnSignalRead: {  }, watched?: {  }, unwatched?: {  }, wrapper: any }[], producerLastReadVersion?: number & { __brand: 'Version' }[], producerIndexOfThis?: number[], nextProducerIndex: number, liveConsumerNode?: { version: number & { __brand: 'Version' }, lastCleanEpoch: number & { __brand: 'Version' }, dirty: boolean, producerNode?: ReactiveNode[], producerLastReadVersion?: number & { __brand: 'Version' }[], producerIndexOfThis?: number[], nextProducerIndex: number, liveConsumerNode?: ReactiveNode[], liveConsumerIndexOfThis?: number[], consumerAllowSignalWrites: boolean, consumerIsAlwaysLive: boolean, producerMustRecompute: {  }, producerRecomputeValue: {  }, consumerMarkedDirty: {  }, consumerOnSignalRead: {  }, watched?: {  }, unwatched?: {  }, wrapper: any }[], liveConsumerIndexOfThis?: number[], consumerAllowSignalWrites: boolean, consumerIsAlwaysLive: boolean, producerMustRecompute: {  }, producerRecomputeValue: {  }, consumerMarkedDirty: {  }, consumerOnSignalRead: {  }, watched?: {  }, unwatched?: {  }, wrapper: any, equal: {  } } }"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#imageState",
+              "privacy": "private",
+              "type": {
+                "text": "WritableSignal<EsdsAvatarComponentImageState | undefined>"
+              },
+              "readonly": true,
+              "description": "Image loading state, reflected as the `data-image-state` attribute on the host.\n\nIt is `undefined` while no image is provided, `'loading'` while the image is loading,\n`'loaded'` once loaded, and `'error'` if loading failed. While the image is not loaded,\na fallback content is displayed instead (initials, icon or default user icon).",
+              "parsedType": {
+                "text": "{ #private: any, get: {  }, set: {  }, __@NODE@1503: { value?: 'loading' | 'error' | 'loaded', version: number & { __brand: 'Version' }, lastCleanEpoch: number & { __brand: 'Version' }, dirty: boolean, producerNode?: { version: number & { __brand: 'Version' }, lastCleanEpoch: number & { __brand: 'Version' }, dirty: boolean, producerNode?: ReactiveNode[], producerLastReadVersion?: number & { __brand: 'Version' }[], producerIndexOfThis?: number[], nextProducerIndex: number, liveConsumerNode?: ReactiveNode[], liveConsumerIndexOfThis?: number[], consumerAllowSignalWrites: boolean, consumerIsAlwaysLive: boolean, producerMustRecompute: {  }, producerRecomputeValue: {  }, consumerMarkedDirty: {  }, consumerOnSignalRead: {  }, watched?: {  }, unwatched?: {  }, wrapper: any }[], producerLastReadVersion?: number & { __brand: 'Version' }[], producerIndexOfThis?: number[], nextProducerIndex: number, liveConsumerNode?: { version: number & { __brand: 'Version' }, lastCleanEpoch: number & { __brand: 'Version' }, dirty: boolean, producerNode?: ReactiveNode[], producerLastReadVersion?: number & { __brand: 'Version' }[], producerIndexOfThis?: number[], nextProducerIndex: number, liveConsumerNode?: ReactiveNode[], liveConsumerIndexOfThis?: number[], consumerAllowSignalWrites: boolean, consumerIsAlwaysLive: boolean, producerMustRecompute: {  }, producerRecomputeValue: {  }, consumerMarkedDirty: {  }, consumerOnSignalRead: {  }, watched?: {  }, unwatched?: {  }, wrapper: any }[], liveConsumerIndexOfThis?: number[], consumerAllowSignalWrites: boolean, consumerIsAlwaysLive: boolean, producerMustRecompute: {  }, producerRecomputeValue: {  }, consumerMarkedDirty: {  }, consumerOnSignalRead: {  }, watched?: {  }, unwatched?: {  }, wrapper: any, equal: {  } } }"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "icon",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Icon identifier in `prefix:name` format.",
+              "attribute": "icon",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "#icon",
+              "privacy": "private",
+              "type": {
+                "text": "WritableSignal<string | undefined>"
+              },
+              "readonly": true,
+              "parsedType": {
+                "text": "{ #private: any, get: {  }, set: {  }, __@NODE@1503: { value?: string, version: number & { __brand: 'Version' }, lastCleanEpoch: number & { __brand: 'Version' }, dirty: boolean, producerNode?: { version: number & { __brand: 'Version' }, lastCleanEpoch: number & { __brand: 'Version' }, dirty: boolean, producerNode?: ReactiveNode[], producerLastReadVersion?: number & { __brand: 'Version' }[], producerIndexOfThis?: number[], nextProducerIndex: number, liveConsumerNode?: ReactiveNode[], liveConsumerIndexOfThis?: number[], consumerAllowSignalWrites: boolean, consumerIsAlwaysLive: boolean, producerMustRecompute: {  }, producerRecomputeValue: {  }, consumerMarkedDirty: {  }, consumerOnSignalRead: {  }, watched?: {  }, unwatched?: {  }, wrapper: any }[], producerLastReadVersion?: number & { __brand: 'Version' }[], producerIndexOfThis?: number[], nextProducerIndex: number, liveConsumerNode?: { version: number & { __brand: 'Version' }, lastCleanEpoch: number & { __brand: 'Version' }, dirty: boolean, producerNode?: ReactiveNode[], producerLastReadVersion?: number & { __brand: 'Version' }[], producerIndexOfThis?: number[], nextProducerIndex: number, liveConsumerNode?: ReactiveNode[], liveConsumerIndexOfThis?: number[], consumerAllowSignalWrites: boolean, consumerIsAlwaysLive: boolean, producerMustRecompute: {  }, producerRecomputeValue: {  }, consumerMarkedDirty: {  }, consumerOnSignalRead: {  }, watched?: {  }, unwatched?: {  }, wrapper: any }[], liveConsumerIndexOfThis?: number[], consumerAllowSignalWrites: boolean, consumerIsAlwaysLive: boolean, producerMustRecompute: {  }, producerRecomputeValue: {  }, consumerMarkedDirty: {  }, consumerOnSignalRead: {  }, watched?: {  }, unwatched?: {  }, wrapper: any, equal: {  } } }"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "initials",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Initials to display.",
+              "attribute": "initials",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "#initials",
+              "privacy": "private",
+              "type": {
+                "text": "WritableSignal<string | undefined>"
+              },
+              "readonly": true,
+              "parsedType": {
+                "text": "{ #private: any, get: {  }, set: {  }, __@NODE@1503: { value?: string, version: number & { __brand: 'Version' }, lastCleanEpoch: number & { __brand: 'Version' }, dirty: boolean, producerNode?: { version: number & { __brand: 'Version' }, lastCleanEpoch: number & { __brand: 'Version' }, dirty: boolean, producerNode?: ReactiveNode[], producerLastReadVersion?: number & { __brand: 'Version' }[], producerIndexOfThis?: number[], nextProducerIndex: number, liveConsumerNode?: ReactiveNode[], liveConsumerIndexOfThis?: number[], consumerAllowSignalWrites: boolean, consumerIsAlwaysLive: boolean, producerMustRecompute: {  }, producerRecomputeValue: {  }, consumerMarkedDirty: {  }, consumerOnSignalRead: {  }, watched?: {  }, unwatched?: {  }, wrapper: any }[], producerLastReadVersion?: number & { __brand: 'Version' }[], producerIndexOfThis?: number[], nextProducerIndex: number, liveConsumerNode?: { version: number & { __brand: 'Version' }, lastCleanEpoch: number & { __brand: 'Version' }, dirty: boolean, producerNode?: ReactiveNode[], producerLastReadVersion?: number & { __brand: 'Version' }[], producerIndexOfThis?: number[], nextProducerIndex: number, liveConsumerNode?: ReactiveNode[], liveConsumerIndexOfThis?: number[], consumerAllowSignalWrites: boolean, consumerIsAlwaysLive: boolean, producerMustRecompute: {  }, producerRecomputeValue: {  }, consumerMarkedDirty: {  }, consumerOnSignalRead: {  }, watched?: {  }, unwatched?: {  }, wrapper: any }[], liveConsumerIndexOfThis?: number[], consumerAllowSignalWrites: boolean, consumerIsAlwaysLive: boolean, producerMustRecompute: {  }, producerRecomputeValue: {  }, consumerMarkedDirty: {  }, consumerOnSignalRead: {  }, watched?: {  }, unwatched?: {  }, wrapper: any, equal: {  } } }"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Label for assistive technologies.",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "#label",
+              "privacy": "private",
+              "type": {
+                "text": "WritableSignal<string | undefined>"
+              },
+              "readonly": true,
+              "parsedType": {
+                "text": "{ #private: any, get: {  }, set: {  }, __@NODE@1503: { value?: string, version: number & { __brand: 'Version' }, lastCleanEpoch: number & { __brand: 'Version' }, dirty: boolean, producerNode?: { version: number & { __brand: 'Version' }, lastCleanEpoch: number & { __brand: 'Version' }, dirty: boolean, producerNode?: ReactiveNode[], producerLastReadVersion?: number & { __brand: 'Version' }[], producerIndexOfThis?: number[], nextProducerIndex: number, liveConsumerNode?: ReactiveNode[], liveConsumerIndexOfThis?: number[], consumerAllowSignalWrites: boolean, consumerIsAlwaysLive: boolean, producerMustRecompute: {  }, producerRecomputeValue: {  }, consumerMarkedDirty: {  }, consumerOnSignalRead: {  }, watched?: {  }, unwatched?: {  }, wrapper: any }[], producerLastReadVersion?: number & { __brand: 'Version' }[], producerIndexOfThis?: number[], nextProducerIndex: number, liveConsumerNode?: { version: number & { __brand: 'Version' }, lastCleanEpoch: number & { __brand: 'Version' }, dirty: boolean, producerNode?: ReactiveNode[], producerLastReadVersion?: number & { __brand: 'Version' }[], producerIndexOfThis?: number[], nextProducerIndex: number, liveConsumerNode?: ReactiveNode[], liveConsumerIndexOfThis?: number[], consumerAllowSignalWrites: boolean, consumerIsAlwaysLive: boolean, producerMustRecompute: {  }, producerRecomputeValue: {  }, consumerMarkedDirty: {  }, consumerOnSignalRead: {  }, watched?: {  }, unwatched?: {  }, wrapper: any }[], liveConsumerIndexOfThis?: number[], consumerAllowSignalWrites: boolean, consumerIsAlwaysLive: boolean, producerMustRecompute: {  }, producerRecomputeValue: {  }, consumerMarkedDirty: {  }, consumerOnSignalRead: {  }, watched?: {  }, unwatched?: {  }, wrapper: any, equal: {  } } }"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#onImageLoad",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#onImageError",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "#renderFallbackContent",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "TemplateResult"
+                }
+              },
+              "description": "Renders the best available non-image content: the initials, the icon, or a default user icon.\n\nIt is displayed as-is when no image is provided, and as a fallback while the image is\nloading or when it failed to load."
+            }
+          ],
+          "attributes": [
+            {
+              "name": "image",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Image source url.",
+              "fieldName": "image",
+              "attribute": "image"
+            },
+            {
+              "name": "icon",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Icon identifier in `prefix:name` format.",
+              "fieldName": "icon",
+              "attribute": "icon"
+            },
+            {
+              "name": "initials",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Initials to display.",
+              "fieldName": "initials",
+              "attribute": "initials"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Label for assistive technologies.",
+              "fieldName": "label",
+              "attribute": "label"
+            },
+            {
+              "type": {
+                "text": "'circle' | 'square'"
+              },
+              "description": "Avatar's shape.",
+              "name": "shape"
+            },
+            {
+              "type": {
+                "text": "'loading' | 'loaded' | 'error'"
+              },
+              "description": "Image loading state, absent when no image is provided.",
+              "name": "data-image-state"
+            }
+          ],
+          "mixins": [
+            {
+              "name": "SignalWatcher",
+              "package": "@lit-labs/signals"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "esds-avatar",
+          "customElement": true,
+          "summary": "EsdsAvatarComponent component"
+        }
+      }
+    }
+  }
+}

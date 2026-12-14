@@ -1,0 +1,65 @@
+{
+  "components": {
+    "components-kbd": {
+      "id": "components-kbd",
+      "name": "esds-kbd",
+      "path": "../../packages/components/src/components/esds-kbd/esds-kbd.attr.stories.ts",
+      "description": "A custom attribute for styling keyboard keys while preserving native semantics.",
+      "summary": "Kbd attribute",
+      "jsDocTags": {
+        "summary": [
+          "Kbd attribute"
+        ]
+      },
+      "argTypes": {},
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "../../packages/components/custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "A custom attribute for styling keyboard keys while preserving native semantics.",
+          "name": "EsdsKbdAttr",
+          "members": [
+            {
+              "kind": "method",
+              "name": "define",
+              "static": true,
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "{ registry = AttributeRegistry.root }",
+                  "default": "{}",
+                  "type": {
+                    "text": "EsdsKbdAttrDefineOptions"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "#cleanup",
+              "privacy": "private",
+              "type": {
+                "text": "CleanUpFunction | undefined"
+              },
+              "parsedType": {
+                "text": "{  } | undefined"
+              }
+            }
+          ],
+          "superclass": {
+            "name": "CustomAttribute",
+            "module": "/src/helpers/custom-attribute/custom-attribute.ts"
+          },
+          "tagName": "esds-kbd",
+          "customElement": true,
+          "summary": "Kbd attribute"
+        }
+      }
+    }
+  }
+}

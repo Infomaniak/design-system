@@ -1,0 +1,65 @@
+{
+  "components": {
+    "components-text-link": {
+      "id": "components-text-link",
+      "name": "esds-text-link",
+      "path": "../../packages/components/src/components/esds-text-link/esds-text-link.attr.stories.ts",
+      "description": "A custom attribute for styling links while preserving native anchor behavior.",
+      "summary": "Link attribute",
+      "jsDocTags": {
+        "summary": [
+          "Link attribute"
+        ]
+      },
+      "argTypes": {},
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "../../packages/components/custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "A custom attribute for styling links while preserving native anchor behavior.",
+          "name": "EsdsTextLinkAttr",
+          "members": [
+            {
+              "kind": "method",
+              "name": "define",
+              "static": true,
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "{ registry = AttributeRegistry.root }",
+                  "default": "{}",
+                  "type": {
+                    "text": "EsdsLinkAttrDefineOptions"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "#cleanup",
+              "privacy": "private",
+              "type": {
+                "text": "CleanUpFunction | undefined"
+              },
+              "parsedType": {
+                "text": "{  } | undefined"
+              }
+            }
+          ],
+          "superclass": {
+            "name": "CustomAttribute",
+            "module": "/src/helpers/custom-attribute/custom-attribute.ts"
+          },
+          "tagName": "esds-text-link",
+          "customElement": true,
+          "summary": "Link attribute"
+        }
+      }
+    }
+  }
+}

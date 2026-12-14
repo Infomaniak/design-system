@@ -1,0 +1,75 @@
+{
+  "components": {
+    "components-avatar-avatar-group": {
+      "id": "components-avatar-avatar-group",
+      "name": "esds-avatar-group",
+      "path": "../../packages/components/src/components/esds-avatar/esds-avatar-group/esds-avatar-group.component.stories.ts",
+      "description": "EsdsAvatarGroupComponent web component.",
+      "summary": "EsdsAvatarGroupComponent component",
+      "jsDocTags": {
+        "summary": [
+          "EsdsAvatarGroupComponent component"
+        ]
+      },
+      "argTypes": {
+        "shape": {
+          "name": "shape",
+          "description": "Avatar's shape.",
+          "type": {
+            "name": "enum",
+            "value": [
+              "circle",
+              "square"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "'circle' | 'square'"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type EsdsAvatarGroupComponentAttributes = {\n  /** Avatar's shape. */\n  shape?: 'circle' | 'square';\n}\n```",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "../../packages/components/custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "EsdsAvatarGroupComponent web component.",
+          "name": "EsdsAvatarGroupComponent",
+          "members": [
+            {
+              "kind": "method",
+              "name": "define",
+              "static": true
+            }
+          ],
+          "attributes": [
+            {
+              "type": {
+                "text": "'circle' | 'square'"
+              },
+              "description": "Avatar's shape.",
+              "name": "shape"
+            }
+          ],
+          "mixins": [
+            {
+              "name": "SignalWatcher",
+              "package": "@lit-labs/signals"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "esds-avatar-group",
+          "customElement": true,
+          "summary": "EsdsAvatarGroupComponent component"
+        }
+      }
+    }
+  }
+}

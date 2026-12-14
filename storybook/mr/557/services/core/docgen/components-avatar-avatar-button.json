@@ -1,0 +1,250 @@
+{
+  "components": {
+    "components-avatar-avatar-button": {
+      "id": "components-avatar-avatar-button",
+      "name": "esds-avatar-button",
+      "path": "../../packages/components/src/components/esds-avatar/esds-avatar-button/esds-avatar-button.attr.stories.ts",
+      "description": "A custom attribute for styling avatar buttons while preserving native anchor behavior.",
+      "summary": "Avatar Button attribute",
+      "jsDocTags": {
+        "summary": [
+          "Avatar Button attribute"
+        ]
+      },
+      "argTypes": {
+        "disabled": {
+          "name": "disabled",
+          "description": "Disables the button",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "loading": {
+          "name": "loading",
+          "description": "Displays a loading state on the button",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {},
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "square": {
+          "name": "square",
+          "description": "Removes the padding and forces a square icon-only button",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {},
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "data-esds-button-type": {
+          "name": "data-esds-button-type",
+          "description": "Applies a button type (`primary`, `secondary`, `ghost-*`, …)",
+          "type": {
+            "name": "enum",
+            "value": [
+              "primary",
+              "primary-destructive",
+              "secondary",
+              "secondary-destructive",
+              "ghost-primary",
+              "ghost-secondary",
+              "ghost-destructive"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "'primary' | 'primary-destructive' | 'secondary' | 'secondary-destructive' | 'ghost-primary' | 'ghost-secondary' | 'ghost-destructive'"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "data-esds-button-size": {
+          "name": "data-esds-button-size",
+          "description": "Applies a button size (`small`, `medium`, `large`)",
+          "type": {
+            "name": "enum",
+            "value": [
+              "small",
+              "medium",
+              "large"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "'small' | 'medium' | 'large'"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type EsdsAvatarButtonAttrAttributes = {\n  /** Disables the button */\n  disabled?: boolean;\n  /** Displays a loading state on the button */\n  loading?: string;\n  /** Removes the padding and forces a square icon-only button */\n  square?: string;\n  /** Applies a button type (`primary`, `secondary`, `ghost-*`, …) */\n  'data-esds-button-type'?: 'primary' | 'primary-destructive' | 'secondary' | 'secondary-destructive' | 'ghost-primary' | 'ghost-secondary' | 'ghost-destructive';\n  /** Applies a button size (`small`, `medium`, `large`) */\n  'data-esds-button-size'?: 'small' | 'medium' | 'large';\n}\n```",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "../../packages/components/custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "A custom attribute for styling avatar buttons while preserving native anchor behavior.",
+          "name": "EsdsAvatarButtonAttr",
+          "members": [
+            {
+              "kind": "method",
+              "name": "define",
+              "static": true,
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "{\n    registry = AttributeRegistry.root,\n  }",
+                  "default": "{}",
+                  "type": {
+                    "text": "EsdsAvatarButtonAttrDefineOptions"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "EsdsButtonAttr",
+                "module": "src/components/esds-button/esds-button.attr.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#cleanup",
+              "privacy": "private",
+              "type": {
+                "text": "CleanUpFunction | undefined"
+              },
+              "parsedType": {
+                "text": "{  } | undefined"
+              },
+              "inheritedFrom": {
+                "name": "EsdsButtonAttr",
+                "module": "src/components/esds-button/esds-button.attr.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#observer",
+              "privacy": "private",
+              "type": {
+                "text": "MutationObserver"
+              },
+              "readonly": true,
+              "default": "new MutationObserver((): void => { this.#updateElementState(); })",
+              "inheritedFrom": {
+                "name": "EsdsButtonAttr",
+                "module": "src/components/esds-button/esds-button.attr.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#userDefinedTabIndexValue",
+              "privacy": "private",
+              "type": {
+                "text": "string | null | undefined"
+              },
+              "default": "undefined",
+              "parsedType": {
+                "text": "null | string | undefined"
+              },
+              "inheritedFrom": {
+                "name": "EsdsButtonAttr",
+                "module": "src/components/esds-button/esds-button.attr.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#updateElementState",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "inheritedFrom": {
+                "name": "EsdsButtonAttr",
+                "module": "src/components/esds-button/esds-button.attr.ts"
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables the button",
+              "name": "disabled",
+              "inheritedFrom": {
+                "name": "EsdsButtonAttr",
+                "module": "src/components/esds-button/esds-button.attr.ts"
+              }
+            },
+            {
+              "description": "Displays a loading state on the button",
+              "name": "loading",
+              "inheritedFrom": {
+                "name": "EsdsButtonAttr",
+                "module": "src/components/esds-button/esds-button.attr.ts"
+              }
+            },
+            {
+              "description": "Removes the padding and forces a square icon-only button",
+              "name": "square",
+              "inheritedFrom": {
+                "name": "EsdsButtonAttr",
+                "module": "src/components/esds-button/esds-button.attr.ts"
+              }
+            },
+            {
+              "type": {
+                "text": "'primary' | 'primary-destructive' | 'secondary' | 'secondary-destructive' | 'ghost-primary' | 'ghost-secondary' | 'ghost-destructive'"
+              },
+              "description": "Applies a button type (`primary`, `secondary`, `ghost-*`, …)",
+              "name": "data-esds-button-type",
+              "inheritedFrom": {
+                "name": "EsdsButtonAttr",
+                "module": "src/components/esds-button/esds-button.attr.ts"
+              }
+            },
+            {
+              "type": {
+                "text": "'small' | 'medium' | 'large'"
+              },
+              "description": "Applies a button size (`small`, `medium`, `large`)",
+              "name": "data-esds-button-size",
+              "inheritedFrom": {
+                "name": "EsdsButtonAttr",
+                "module": "src/components/esds-button/esds-button.attr.ts"
+              }
+            }
+          ],
+          "superclass": {
+            "name": "EsdsButtonAttr",
+            "module": "/src/components/esds-button/esds-button.attr.ts"
+          },
+          "tagName": "esds-avatar-button",
+          "customElement": true,
+          "summary": "Avatar Button attribute"
+        }
+      }
+    }
+  }
+}

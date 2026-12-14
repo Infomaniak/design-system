@@ -1,0 +1,46 @@
+{
+  "components": {
+    "components-badge": {
+      "id": "components-badge",
+      "name": "esds-badge",
+      "path": "../../packages/components/src/components/esds-badge/esds-badge.component.stories.ts",
+      "stories": {
+        "components-badge--default": {
+          "id": "components-badge--default",
+          "name": "Default",
+          "snippet": "html`<esds-badge data-esds-badge-type=${ifDefined('primary')}\n  >${'3'}</esds-badge\n>`",
+          "template": [
+            "html`<esds-badge data-esds-badge-type=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "badgeType",
+              "text": "'primary'"
+            },
+            ")}\n  >${",
+            {
+              "kind": "code",
+              "arg": "default-slot",
+              "text": "'3'"
+            },
+            "}</esds-badge\n>`"
+          ]
+        },
+        "components-badge--empty": {
+          "id": "components-badge--empty",
+          "name": "Empty",
+          "snippet": "html`<esds-badge data-esds-badge-type=${ifDefined('primary')}></esds-badge>`",
+          "template": [
+            "html`<esds-badge data-esds-badge-type=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "badgeType",
+              "text": "'primary'"
+            },
+            ")}></esds-badge>`"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

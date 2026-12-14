@@ -1,0 +1,90 @@
+{
+  "components": {
+    "components-separator": {
+      "id": "components-separator",
+      "name": "esds-separator",
+      "path": "../../packages/components/src/components/esds-separator/esds-separator.component.stories.ts",
+      "stories": {
+        "components-separator--default": {
+          "id": "components-separator--default",
+          "name": "Default",
+          "snippet": "html`\n  <div\n    style=\"display: flex; align-items: center; min-height: 3rem; flex-direction: ${\n      undefined === 'vertical' ? 'row' : 'column'\n    }\"\n  >\n    <span>before</span>\n    <esds-separator\n      .orientation=${undefined}\n      ?decorative=${undefined}\n    ></esds-separator>\n    <span>after</span>\n  </div>\n`",
+          "template": [
+            "html`\n  <div\n    style=\"display: flex; align-items: center; min-height: 3rem; flex-direction: ${\n      ",
+            {
+              "kind": "code",
+              "arg": "orientation",
+              "text": "undefined"
+            },
+            " === 'vertical' ? 'row' : 'column'\n    }\"\n  >\n    <span>before</span>\n    <esds-separator\n      .orientation=${",
+            {
+              "kind": "code",
+              "arg": "orientation",
+              "text": "undefined"
+            },
+            "}\n      ?decorative=${",
+            {
+              "kind": "code",
+              "arg": "decorative",
+              "text": "undefined"
+            },
+            "}\n    ></esds-separator>\n    <span>after</span>\n  </div>\n`"
+          ]
+        },
+        "components-separator--vertical": {
+          "id": "components-separator--vertical",
+          "name": "Vertical",
+          "snippet": "html`\n  <div\n    style=\"display: flex; align-items: center; min-height: 3rem; flex-direction: ${\n      'vertical' === 'vertical' ? 'row' : 'column'\n    }\"\n  >\n    <span>before</span>\n    <esds-separator\n      .orientation=${'vertical'}\n      ?decorative=${undefined}\n    ></esds-separator>\n    <span>after</span>\n  </div>\n`",
+          "template": [
+            "html`\n  <div\n    style=\"display: flex; align-items: center; min-height: 3rem; flex-direction: ${\n      ",
+            {
+              "kind": "code",
+              "arg": "orientation",
+              "text": "'vertical'"
+            },
+            " === 'vertical' ? 'row' : 'column'\n    }\"\n  >\n    <span>before</span>\n    <esds-separator\n      .orientation=${",
+            {
+              "kind": "code",
+              "arg": "orientation",
+              "text": "'vertical'"
+            },
+            "}\n      ?decorative=${",
+            {
+              "kind": "code",
+              "arg": "decorative",
+              "text": "undefined"
+            },
+            "}\n    ></esds-separator>\n    <span>after</span>\n  </div>\n`"
+          ]
+        },
+        "components-separator--decorative": {
+          "id": "components-separator--decorative",
+          "name": "Decorative",
+          "snippet": "html`\n  <div\n    style=\"display: flex; align-items: center; min-height: 3rem; flex-direction: ${\n      undefined === 'vertical' ? 'row' : 'column'\n    }\"\n  >\n    <span>before</span>\n    <esds-separator\n      .orientation=${undefined}\n      ?decorative=${true}\n    ></esds-separator>\n    <span>after</span>\n  </div>\n`",
+          "template": [
+            "html`\n  <div\n    style=\"display: flex; align-items: center; min-height: 3rem; flex-direction: ${\n      ",
+            {
+              "kind": "code",
+              "arg": "orientation",
+              "text": "undefined"
+            },
+            " === 'vertical' ? 'row' : 'column'\n    }\"\n  >\n    <span>before</span>\n    <esds-separator\n      .orientation=${",
+            {
+              "kind": "code",
+              "arg": "orientation",
+              "text": "undefined"
+            },
+            "}\n      ?decorative=${",
+            {
+              "kind": "code",
+              "arg": "decorative",
+              "text": "true"
+            },
+            "}\n    ></esds-separator>\n    <span>after</span>\n  </div>\n`"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

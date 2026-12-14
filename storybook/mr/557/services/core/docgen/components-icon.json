@@ -1,0 +1,229 @@
+{
+  "components": {
+    "components-icon": {
+      "id": "components-icon",
+      "name": "esds-icon",
+      "path": "../../packages/components/src/components/esds-icon/esds-icon.component.stories.ts",
+      "description": "Web component for displaying icons from the Infomaniak Design System icon library.",
+      "summary": "Icon component",
+      "jsDocTags": {
+        "summary": [
+          "Icon component"
+        ]
+      },
+      "argTypes": {
+        "status": {
+          "name": "status",
+          "description": "Read-only loading state of the icon.",
+          "type": {
+            "name": "enum",
+            "value": [
+              "loading",
+              "rendered",
+              "error"
+            ]
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "EsdsIconComponentStatus"
+            },
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "name": {
+          "name": "name",
+          "description": "Icon identifier in `prefix:name` format.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "inline": {
+          "name": "inline",
+          "description": "Adjusts vertical alignment for inline use (shifts by -0.125em).",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type EsdsIconComponentAttributes = {\n  /** Icon identifier in `prefix:name` format. */\n  name?: string;\n  /** Adjusts vertical alignment for inline use (shifts by -0.125em). */\n  inline?: boolean = false;\n}\n```\n\n## Properties\n\n```\nexport type EsdsIconComponentProperties = {\n  /** Read-only loading state of the icon. */\n  readonly status: 'loading' | 'rendered' | 'error';\n}\n```",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "../../packages/components/custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "Web component for displaying icons from the Infomaniak Design System icon library.",
+          "name": "EsdsIconComponent",
+          "members": [
+            {
+              "kind": "method",
+              "name": "define",
+              "static": true
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "Icon identifier in `prefix:name` format.",
+              "attribute": "name"
+            },
+            {
+              "kind": "field",
+              "name": "#name",
+              "privacy": "private",
+              "type": {
+                "text": "WritableSignal<string>"
+              },
+              "readonly": true,
+              "parsedType": {
+                "text": "{ #private: any, get: {  }, set: {  }, __@NODE@1503: { value: string, version: number & { __brand: 'Version' }, lastCleanEpoch: number & { __brand: 'Version' }, dirty: boolean, producerNode?: { version: number & { __brand: 'Version' }, lastCleanEpoch: number & { __brand: 'Version' }, dirty: boolean, producerNode?: ReactiveNode[], producerLastReadVersion?: number & { __brand: 'Version' }[], producerIndexOfThis?: number[], nextProducerIndex: number, liveConsumerNode?: ReactiveNode[], liveConsumerIndexOfThis?: number[], consumerAllowSignalWrites: boolean, consumerIsAlwaysLive: boolean, producerMustRecompute: {  }, producerRecomputeValue: {  }, consumerMarkedDirty: {  }, consumerOnSignalRead: {  }, watched?: {  }, unwatched?: {  }, wrapper: any }[], producerLastReadVersion?: number & { __brand: 'Version' }[], producerIndexOfThis?: number[], nextProducerIndex: number, liveConsumerNode?: { version: number & { __brand: 'Version' }, lastCleanEpoch: number & { __brand: 'Version' }, dirty: boolean, producerNode?: ReactiveNode[], producerLastReadVersion?: number & { __brand: 'Version' }[], producerIndexOfThis?: number[], nextProducerIndex: number, liveConsumerNode?: ReactiveNode[], liveConsumerIndexOfThis?: number[], consumerAllowSignalWrites: boolean, consumerIsAlwaysLive: boolean, producerMustRecompute: {  }, producerRecomputeValue: {  }, consumerMarkedDirty: {  }, consumerOnSignalRead: {  }, watched?: {  }, unwatched?: {  }, wrapper: any }[], liveConsumerIndexOfThis?: number[], consumerAllowSignalWrites: boolean, consumerIsAlwaysLive: boolean, producerMustRecompute: {  }, producerRecomputeValue: {  }, consumerMarkedDirty: {  }, consumerOnSignalRead: {  }, watched?: {  }, unwatched?: {  }, wrapper: any, equal: {  } } }"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "inline",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Adjusts vertical alignment for inline use (shifts by -0.125em).",
+              "reflects": true,
+              "attribute": "inline"
+            },
+            {
+              "kind": "field",
+              "name": "#status",
+              "privacy": "private",
+              "type": {
+                "text": "WritableSignal<EsdsIconComponentStatus>"
+              },
+              "readonly": true,
+              "parsedType": {
+                "text": "{ #private: any, get: {  }, set: {  }, __@NODE@1503: { value: 'loading' | 'rendered' | 'error', version: number & { __brand: 'Version' }, lastCleanEpoch: number & { __brand: 'Version' }, dirty: boolean, producerNode?: { version: number & { __brand: 'Version' }, lastCleanEpoch: number & { __brand: 'Version' }, dirty: boolean, producerNode?: ReactiveNode[], producerLastReadVersion?: number & { __brand: 'Version' }[], producerIndexOfThis?: number[], nextProducerIndex: number, liveConsumerNode?: ReactiveNode[], liveConsumerIndexOfThis?: number[], consumerAllowSignalWrites: boolean, consumerIsAlwaysLive: boolean, producerMustRecompute: {  }, producerRecomputeValue: {  }, consumerMarkedDirty: {  }, consumerOnSignalRead: {  }, watched?: {  }, unwatched?: {  }, wrapper: any }[], producerLastReadVersion?: number & { __brand: 'Version' }[], producerIndexOfThis?: number[], nextProducerIndex: number, liveConsumerNode?: { version: number & { __brand: 'Version' }, lastCleanEpoch: number & { __brand: 'Version' }, dirty: boolean, producerNode?: ReactiveNode[], producerLastReadVersion?: number & { __brand: 'Version' }[], producerIndexOfThis?: number[], nextProducerIndex: number, liveConsumerNode?: ReactiveNode[], liveConsumerIndexOfThis?: number[], consumerAllowSignalWrites: boolean, consumerIsAlwaysLive: boolean, producerMustRecompute: {  }, producerRecomputeValue: {  }, consumerMarkedDirty: {  }, consumerOnSignalRead: {  }, watched?: {  }, unwatched?: {  }, wrapper: any }[], liveConsumerIndexOfThis?: number[], consumerAllowSignalWrites: boolean, consumerIsAlwaysLive: boolean, producerMustRecompute: {  }, producerRecomputeValue: {  }, consumerMarkedDirty: {  }, consumerOnSignalRead: {  }, watched?: {  }, unwatched?: {  }, wrapper: any, equal: {  } } }"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "status",
+              "type": {
+                "text": "EsdsIconComponentStatus"
+              },
+              "description": "Read-only loading state of the icon.",
+              "readonly": true,
+              "parsedType": {
+                "text": "'loading' | 'rendered' | 'error'"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#api",
+              "privacy": "private",
+              "type": {
+                "text": "Signal<IconifyApi>"
+              },
+              "readonly": true,
+              "parsedType": {
+                "text": "{ #private: any, get: {  }, set: {  }, __@NODE@1503: { value: { resources: string[], rotate: number, timeout: number, bulkDebounce: number, clearPersistentSVGCache: {  }, #svgCache: { #dbPromise?: { then: {  }, catch: {  }, finally: {  }, __@toStringTag@771: string }, get: {  }, set: {  }, delete: {  }, clear: {  } }, #prefixLastModifiedPromises: { clear: {  }, delete: {  }, forEach: {  }, get: {  }, has: {  }, set: {  }, size: number, entries: {  }, keys: {  }, values: {  }, __@iterator@86: {  }, __@toStringTag@771: string }, #getServerLastModifiedForPrefix: {  }, #fetch: {  }, #fetchJSON: {  }, getSVGUrl: {  }, getIconsData: {  }, getLastModified: {  }, listIconSets: {  }, listIcons: {  }, #cachedListIcons: { clear: {  }, delete: {  }, forEach: {  }, get: {  }, has: {  }, set: {  }, size: number, entries: {  }, keys: {  }, values: {  }, __@iterator@86: {  }, __@toStringTag@771: string }, listIconsCached: {  }, clearListIconsCache: {  }, searchIcons: {  }, #cachedSvg: { clear: {  }, delete: {  }, forEach: {  }, get: {  }, has: {  }, set: {  }, size: number, entries: {  }, keys: {  }, values: {  }, __@iterator@86: {  }, __@toStringTag@771: string }, getSVG: {  }, #requestedSVGs: { clear: {  }, delete: {  }, forEach: {  }, get: {  }, has: {  }, set: {  }, size: number, entries: {  }, keys: {  }, values: {  }, __@iterator@86: {  }, __@toStringTag@771: string }, #requestSVG: {  }, clearSVGsCache: {  }, search: {  } }, version: number & { __brand: 'Version' }, lastCleanEpoch: number & { __brand: 'Version' }, dirty: boolean, producerNode?: { version: number & { __brand: 'Version' }, lastCleanEpoch: number & { __brand: 'Version' }, dirty: boolean, producerNode?: ReactiveNode[], producerLastReadVersion?: number & { __brand: __brand }[], producerIndexOfThis?: number[], nextProducerIndex: number, liveConsumerNode?: ReactiveNode[], liveConsumerIndexOfThis?: number[], consumerAllowSignalWrites: boolean, consumerIsAlwaysLive: boolean, producerMustRecompute: {  }, producerRecomputeValue: {  }, consumerMarkedDirty: {  }, consumerOnSignalRead: {  }, watched?: {  }, unwatched?: {  }, wrapper: any }[], producerLastReadVersion?: number & { __brand: 'Version' }[], producerIndexOfThis?: number[], nextProducerIndex: number, liveConsumerNode?: { version: number & { __brand: 'Version' }, lastCleanEpoch: number & { __brand: 'Version' }, dirty: boolean, producerNode?: ReactiveNode[], producerLastReadVersion?: number & { __brand: __brand }[], producerIndexOfThis?: number[], nextProducerIndex: number, liveConsumerNode?: ReactiveNode[], liveConsumerIndexOfThis?: number[], consumerAllowSignalWrites: boolean, consumerIsAlwaysLive: boolean, producerMustRecompute: {  }, producerRecomputeValue: {  }, consumerMarkedDirty: {  }, consumerOnSignalRead: {  }, watched?: {  }, unwatched?: {  }, wrapper: any }[], liveConsumerIndexOfThis?: number[], consumerAllowSignalWrites: boolean, consumerIsAlwaysLive: boolean, producerMustRecompute: {  }, producerRecomputeValue: {  }, consumerMarkedDirty: {  }, consumerOnSignalRead: {  }, watched?: {  }, unwatched?: {  }, wrapper: any, equal: {  } } } | { #private: any, get: {  }, __@NODE@1503: { value: { resources: string[], rotate: number, timeout: number, bulkDebounce: number, clearPersistentSVGCache: {  }, #svgCache: { #dbPromise?: { then: {  }, catch: {  }, finally: {  }, __@toStringTag@771: string }, get: {  }, set: {  }, delete: {  }, clear: {  } }, #prefixLastModifiedPromises: { clear: {  }, delete: {  }, forEach: {  }, get: {  }, has: {  }, set: {  }, size: number, entries: {  }, keys: {  }, values: {  }, __@iterator@86: {  }, __@toStringTag@771: string }, #getServerLastModifiedForPrefix: {  }, #fetch: {  }, #fetchJSON: {  }, getSVGUrl: {  }, getIconsData: {  }, getLastModified: {  }, listIconSets: {  }, listIcons: {  }, #cachedListIcons: { clear: {  }, delete: {  }, forEach: {  }, get: {  }, has: {  }, set: {  }, size: number, entries: {  }, keys: {  }, values: {  }, __@iterator@86: {  }, __@toStringTag@771: string }, listIconsCached: {  }, clearListIconsCache: {  }, searchIcons: {  }, #cachedSvg: { clear: {  }, delete: {  }, forEach: {  }, get: {  }, has: {  }, set: {  }, size: number, entries: {  }, keys: {  }, values: {  }, __@iterator@86: {  }, __@toStringTag@771: string }, getSVG: {  }, #requestedSVGs: { clear: {  }, delete: {  }, forEach: {  }, get: {  }, has: {  }, set: {  }, size: number, entries: {  }, keys: {  }, values: {  }, __@iterator@86: {  }, __@toStringTag@771: string }, #requestSVG: {  }, clearSVGsCache: {  }, search: {  } }, error: unknown, computation: {  }, version: number & { __brand: 'Version' }, lastCleanEpoch: number & { __brand: 'Version' }, dirty: boolean, producerNode?: { version: number & { __brand: 'Version' }, lastCleanEpoch: number & { __brand: 'Version' }, dirty: boolean, producerNode?: ReactiveNode[], producerLastReadVersion?: number & { __brand: __brand }[], producerIndexOfThis?: number[], nextProducerIndex: number, liveConsumerNode?: ReactiveNode[], liveConsumerIndexOfThis?: number[], consumerAllowSignalWrites: boolean, consumerIsAlwaysLive: boolean, producerMustRecompute: {  }, producerRecomputeValue: {  }, consumerMarkedDirty: {  }, consumerOnSignalRead: {  }, watched?: {  }, unwatched?: {  }, wrapper: any }[], producerLastReadVersion?: number & { __brand: 'Version' }[], producerIndexOfThis?: number[], nextProducerIndex: number, liveConsumerNode?: { version: number & { __brand: 'Version' }, lastCleanEpoch: number & { __brand: 'Version' }, dirty: boolean, producerNode?: ReactiveNode[], producerLastReadVersion?: number & { __brand: __brand }[], producerIndexOfThis?: number[], nextProducerIndex: number, liveConsumerNode?: ReactiveNode[], liveConsumerIndexOfThis?: number[], consumerAllowSignalWrites: boolean, consumerIsAlwaysLive: boolean, producerMustRecompute: {  }, producerRecomputeValue: {  }, consumerMarkedDirty: {  }, consumerOnSignalRead: {  }, watched?: {  }, unwatched?: {  }, wrapper: any }[], liveConsumerIndexOfThis?: number[], consumerAllowSignalWrites: boolean, consumerIsAlwaysLive: boolean, producerMustRecompute: {  }, producerRecomputeValue: {  }, consumerMarkedDirty: {  }, consumerOnSignalRead: {  }, watched?: {  }, unwatched?: {  }, wrapper: any, equal: {  } } }"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#visible",
+              "privacy": "private",
+              "type": {
+                "text": "WritableSignal<boolean>"
+              },
+              "readonly": true,
+              "parsedType": {
+                "text": "{ #private: any, get: {  }, set: {  }, __@NODE@1503: { value: boolean, version: number & { __brand: 'Version' }, lastCleanEpoch: number & { __brand: 'Version' }, dirty: boolean, producerNode?: { version: number & { __brand: 'Version' }, lastCleanEpoch: number & { __brand: 'Version' }, dirty: boolean, producerNode?: ReactiveNode[], producerLastReadVersion?: number & { __brand: 'Version' }[], producerIndexOfThis?: number[], nextProducerIndex: number, liveConsumerNode?: ReactiveNode[], liveConsumerIndexOfThis?: number[], consumerAllowSignalWrites: boolean, consumerIsAlwaysLive: boolean, producerMustRecompute: {  }, producerRecomputeValue: {  }, consumerMarkedDirty: {  }, consumerOnSignalRead: {  }, watched?: {  }, unwatched?: {  }, wrapper: any }[], producerLastReadVersion?: number & { __brand: 'Version' }[], producerIndexOfThis?: number[], nextProducerIndex: number, liveConsumerNode?: { version: number & { __brand: 'Version' }, lastCleanEpoch: number & { __brand: 'Version' }, dirty: boolean, producerNode?: ReactiveNode[], producerLastReadVersion?: number & { __brand: 'Version' }[], producerIndexOfThis?: number[], nextProducerIndex: number, liveConsumerNode?: ReactiveNode[], liveConsumerIndexOfThis?: number[], consumerAllowSignalWrites: boolean, consumerIsAlwaysLive: boolean, producerMustRecompute: {  }, producerRecomputeValue: {  }, consumerMarkedDirty: {  }, consumerOnSignalRead: {  }, watched?: {  }, unwatched?: {  }, wrapper: any }[], liveConsumerIndexOfThis?: number[], consumerAllowSignalWrites: boolean, consumerIsAlwaysLive: boolean, producerMustRecompute: {  }, producerRecomputeValue: {  }, consumerMarkedDirty: {  }, consumerOnSignalRead: {  }, watched?: {  }, unwatched?: {  }, wrapper: any, equal: {  } } }"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#svgNode",
+              "privacy": "private",
+              "type": {
+                "text": "WritableSignal<SVGSVGElement | null>"
+              },
+              "readonly": true,
+              "parsedType": {
+                "text": "{ #private: any, get: {  }, set: {  }, __@NODE@1503: { value: null | SVGSVGElement, version: number & { __brand: 'Version' }, lastCleanEpoch: number & { __brand: 'Version' }, dirty: boolean, producerNode?: { version: number & { __brand: 'Version' }, lastCleanEpoch: number & { __brand: 'Version' }, dirty: boolean, producerNode?: ReactiveNode[], producerLastReadVersion?: number & { __brand: 'Version' }[], producerIndexOfThis?: number[], nextProducerIndex: number, liveConsumerNode?: ReactiveNode[], liveConsumerIndexOfThis?: number[], consumerAllowSignalWrites: boolean, consumerIsAlwaysLive: boolean, producerMustRecompute: {  }, producerRecomputeValue: {  }, consumerMarkedDirty: {  }, consumerOnSignalRead: {  }, watched?: {  }, unwatched?: {  }, wrapper: any }[], producerLastReadVersion?: number & { __brand: 'Version' }[], producerIndexOfThis?: number[], nextProducerIndex: number, liveConsumerNode?: { version: number & { __brand: 'Version' }, lastCleanEpoch: number & { __brand: 'Version' }, dirty: boolean, producerNode?: ReactiveNode[], producerLastReadVersion?: number & { __brand: 'Version' }[], producerIndexOfThis?: number[], nextProducerIndex: number, liveConsumerNode?: ReactiveNode[], liveConsumerIndexOfThis?: number[], consumerAllowSignalWrites: boolean, consumerIsAlwaysLive: boolean, producerMustRecompute: {  }, producerRecomputeValue: {  }, consumerMarkedDirty: {  }, consumerOnSignalRead: {  }, watched?: {  }, unwatched?: {  }, wrapper: any }[], liveConsumerIndexOfThis?: number[], consumerAllowSignalWrites: boolean, consumerIsAlwaysLive: boolean, producerMustRecompute: {  }, producerRecomputeValue: {  }, consumerMarkedDirty: {  }, consumerOnSignalRead: {  }, watched?: {  }, unwatched?: {  }, wrapper: any, equal: {  } } }"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#loadIcon",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "signal",
+                  "type": {
+                    "text": "AbortSignal"
+                  }
+                }
+              ]
+            }
+          ],
+          "attributes": [
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "Icon identifier in `prefix:name` format.",
+              "fieldName": "name",
+              "attribute": "name"
+            },
+            {
+              "name": "inline",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Adjusts vertical alignment for inline use (shifts by -0.125em).",
+              "fieldName": "inline",
+              "attribute": "inline"
+            }
+          ],
+          "mixins": [
+            {
+              "name": "SignalWatcher",
+              "package": "@lit-labs/signals"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "esds-icon",
+          "customElement": true,
+          "summary": "Icon component"
+        }
+      }
+    }
+  }
+}

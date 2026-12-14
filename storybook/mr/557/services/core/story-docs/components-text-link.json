@@ -1,0 +1,124 @@
+{
+  "components": {
+    "components-text-link": {
+      "id": "components-text-link",
+      "name": "esds-text-link",
+      "path": "../../packages/components/src/components/esds-text-link/esds-text-link.attr.stories.ts",
+      "stories": {
+        "components-text-link--default": {
+          "id": "components-text-link--default",
+          "name": "Default",
+          "snippet": "html`<a\n  ${defineEsdsLinkAttr}\n  esds-text-link\n  href=\"${'https://infomaniak.com'}\"\n  >${'Text link'}</a\n>`",
+          "template": [
+            "html`<a\n  ${defineEsdsLinkAttr}\n  esds-text-link\n  href=\"${",
+            {
+              "kind": "code",
+              "arg": "href",
+              "text": "'https://infomaniak.com'"
+            },
+            "}\"\n  >${",
+            {
+              "kind": "code",
+              "arg": "content",
+              "text": "'Text link'"
+            },
+            "}</a\n>`"
+          ]
+        },
+        "components-text-link--external": {
+          "id": "components-text-link--external",
+          "name": "External",
+          "snippet": "html`\n  <a\n    ${defineEsdsLinkAttr}\n    esds-text-link\n    href=\"${'https://infomaniak.com'}\"\n    target=\"${'_blank'}\"\n    rel=\"${'noopener noreferrer nofollow'}\"\n    >${'Opens in new tab'}</a\n  >\n`",
+          "template": [
+            "html`\n  <a\n    ${defineEsdsLinkAttr}\n    esds-text-link\n    href=\"${",
+            {
+              "kind": "code",
+              "arg": "href",
+              "text": "'https://infomaniak.com'"
+            },
+            "}\"\n    target=\"${",
+            {
+              "kind": "code",
+              "arg": "target",
+              "text": "'_blank'"
+            },
+            "}\"\n    rel=\"${",
+            {
+              "kind": "code",
+              "arg": "rel",
+              "text": "'noopener noreferrer nofollow'"
+            },
+            "}\"\n    >${",
+            {
+              "kind": "code",
+              "arg": "content",
+              "text": "'Opens in new tab'"
+            },
+            "}</a\n  >\n`"
+          ]
+        },
+        "components-text-link--download": {
+          "id": "components-text-link--download",
+          "name": "Download",
+          "snippet": "html`\n  <a\n    ${defineEsdsLinkAttr}\n    esds-text-link\n    href=\"${'/some-file.pdf'}\"\n    download=\"${'my-file.pdf'}\"\n  >\n    ${'Download file'}\n  </a>\n`",
+          "template": [
+            "html`\n  <a\n    ${defineEsdsLinkAttr}\n    esds-text-link\n    href=\"${",
+            {
+              "kind": "code",
+              "arg": "href",
+              "text": "'/some-file.pdf'"
+            },
+            "}\"\n    download=\"${",
+            {
+              "kind": "code",
+              "arg": "download",
+              "text": "'my-file.pdf'"
+            },
+            "}\"\n  >\n    ${",
+            {
+              "kind": "code",
+              "arg": "content",
+              "text": "'Download file'"
+            },
+            "}\n  </a>\n`"
+          ]
+        },
+        "components-text-link--with-icon": {
+          "id": "components-text-link--with-icon",
+          "name": "With Icon",
+          "snippet": "html`\n  <a\n    ${defineEsdsLinkAttr}\n    esds-text-link\n    href=\"https://infomaniak.com\"\n    target=\"_blank\"\n  >\n    ${'Infomaniak'}\n    <esds-icon\n      name=\"esds:square-arrow-out-up-right\"\n      inline\n    ></esds-icon>\n  </a>\n`",
+          "template": [
+            "html`\n  <a\n    ${defineEsdsLinkAttr}\n    esds-text-link\n    href=\"https://infomaniak.com\"\n    target=\"_blank\"\n  >\n    ${",
+            {
+              "kind": "code",
+              "arg": "content",
+              "text": "'Infomaniak'"
+            },
+            "}\n    <esds-icon\n      name=\"esds:square-arrow-out-up-right\"\n      inline\n    ></esds-icon>\n  </a>\n`"
+          ]
+        },
+        "components-text-link--underline": {
+          "id": "components-text-link--underline",
+          "name": "Underline",
+          "snippet": "html`\n  <a\n    ${defineEsdsLinkAttr}\n    esds-text-link\n    underline\n    href=\"${'https://infomaniak.com'}\"\n  >\n    ${'Link with underline'}\n  </a>\n`",
+          "template": [
+            "html`\n  <a\n    ${defineEsdsLinkAttr}\n    esds-text-link\n    underline\n    href=\"${",
+            {
+              "kind": "code",
+              "arg": "href",
+              "text": "'https://infomaniak.com'"
+            },
+            "}\"\n  >\n    ${",
+            {
+              "kind": "code",
+              "arg": "content",
+              "text": "'Link with underline'"
+            },
+            "}\n  </a>\n`"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

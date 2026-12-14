@@ -1,0 +1,180 @@
+{
+  "components": {
+    "components-button": {
+      "id": "components-button",
+      "name": "esds-button",
+      "path": "../../packages/components/src/components/esds-button/esds-button.attr.stories.ts",
+      "stories": {
+        "components-button--button": {
+          "id": "components-button--button",
+          "name": "Button",
+          "snippet": "html`<button\n  ${defineEsdsButtonAttr}\n  esds-button\n  type=\"button\"\n  ?disabled=${false}\n  ?loading=${false}\n  data-esds-button-type=${ifDefined('primary')}\n  data-esds-button-size=${ifDefined('medium')}\n  @click=\"${() => console.log('clicked')}\"\n>\n  <esds-icon name=\"esds:plus\"></esds-icon>\n  ${'Text content'}\n  <kbd esds-kbd=\"\">⌘</kbd>\n</button>`",
+          "template": [
+            "html`<button\n  ${defineEsdsButtonAttr}\n  esds-button\n  type=\"button\"\n  ?disabled=${",
+            {
+              "kind": "code",
+              "arg": "disabled",
+              "text": "false"
+            },
+            "}\n  ?loading=${",
+            {
+              "kind": "code",
+              "arg": "loading",
+              "text": "false"
+            },
+            "}\n  data-esds-button-type=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "buttonType",
+              "text": "'primary'"
+            },
+            ")}\n  data-esds-button-size=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "size",
+              "text": "'medium'"
+            },
+            ")}\n  @click=\"${() => console.log('clicked')}\"\n>\n  <esds-icon name=\"esds:plus\"></esds-icon>\n  ${",
+            {
+              "kind": "code",
+              "arg": "content",
+              "text": "'Text content'"
+            },
+            "}\n  <kbd esds-kbd=\"\">⌘</kbd>\n</button>`"
+          ]
+        },
+        "components-button--link": {
+          "id": "components-button--link",
+          "name": "Link",
+          "snippet": "html`<a\n  ${defineEsdsButtonAttr}\n  esds-button\n  href=\"${'https://infomaniak.com'}\"\n  target=\"_blank\"\n  ?disabled=${false}\n  ?loading=${false}\n>\n  <esds-icon name=\"esds:plus\"></esds-icon>\n  ${'Link content'}\n</a>`",
+          "template": [
+            "html`<a\n  ${defineEsdsButtonAttr}\n  esds-button\n  href=\"${",
+            {
+              "kind": "code",
+              "arg": "href",
+              "text": "'https://infomaniak.com'"
+            },
+            "}\"\n  target=\"_blank\"\n  ?disabled=${",
+            {
+              "kind": "code",
+              "arg": "disabled",
+              "text": "false"
+            },
+            "}\n  ?loading=${",
+            {
+              "kind": "code",
+              "arg": "loading",
+              "text": "false"
+            },
+            "}\n>\n  <esds-icon name=\"esds:plus\"></esds-icon>\n  ${",
+            {
+              "kind": "code",
+              "arg": "content",
+              "text": "'Link content'"
+            },
+            "}\n</a>`"
+          ]
+        },
+        "components-button--text-only": {
+          "id": "components-button--text-only",
+          "name": "Text Only",
+          "snippet": "html`<button\n  ${defineEsdsButtonAttr}\n  esds-button\n  type=\"button\"\n  ?disabled=${false}\n  ?loading=${false}\n>\n  ${'Text content'}\n</button>`",
+          "template": [
+            "html`<button\n  ${defineEsdsButtonAttr}\n  esds-button\n  type=\"button\"\n  ?disabled=${",
+            {
+              "kind": "code",
+              "arg": "disabled",
+              "text": "false"
+            },
+            "}\n  ?loading=${",
+            {
+              "kind": "code",
+              "arg": "loading",
+              "text": "false"
+            },
+            "}\n>\n  ${",
+            {
+              "kind": "code",
+              "arg": "content",
+              "text": "'Text content'"
+            },
+            "}\n</button>`"
+          ]
+        },
+        "components-button--types": {
+          "id": "components-button--types",
+          "name": "Types",
+          "snippet": "html`\n  ${BUTTON_GRID_STYLES}\n  <div class=\"buttons-container\">\n    ${BUTTON_TYPES.map(\n      (variant) => html`\n        <button\n          ${defineEsdsButtonAttr}\n          esds-button\n          type=\"button\"\n          data-esds-button-type=${ifDefined(variant)}\n          ?disabled=${false}\n          ?loading=${false}\n        >\n          <esds-icon name=\"esds:plus\"></esds-icon>\n          ${variant}\n        </button>\n        <button\n          ${defineEsdsButtonAttr}\n          esds-button\n          type=\"button\"\n          data-esds-button-type=${ifDefined(variant)}\n          square\n          aria-label=${variant}\n          ?disabled=${false}\n          ?loading=${false}\n        >\n          <esds-icon name=\"esds:plus\"></esds-icon>\n        </button>\n      `,\n    )}\n  </div>\n`",
+          "template": [
+            "html`\n  ${BUTTON_GRID_STYLES}\n  <div class=\"buttons-container\">\n    ${BUTTON_TYPES.map(\n      (variant) => html`\n        <button\n          ${defineEsdsButtonAttr}\n          esds-button\n          type=\"button\"\n          data-esds-button-type=${ifDefined(variant)}\n          ?disabled=${",
+            {
+              "kind": "code",
+              "arg": "disabled",
+              "text": "false"
+            },
+            "}\n          ?loading=${",
+            {
+              "kind": "code",
+              "arg": "loading",
+              "text": "false"
+            },
+            "}\n        >\n          <esds-icon name=\"esds:plus\"></esds-icon>\n          ${variant}\n        </button>\n        <button\n          ${defineEsdsButtonAttr}\n          esds-button\n          type=\"button\"\n          data-esds-button-type=${ifDefined(variant)}\n          square\n          aria-label=${variant}\n          ?disabled=${",
+            {
+              "kind": "code",
+              "arg": "disabled",
+              "text": "false"
+            },
+            "}\n          ?loading=${",
+            {
+              "kind": "code",
+              "arg": "loading",
+              "text": "false"
+            },
+            "}\n        >\n          <esds-icon name=\"esds:plus\"></esds-icon>\n        </button>\n      `,\n    )}\n  </div>\n`"
+          ]
+        },
+        "components-button--sizes": {
+          "id": "components-button--sizes",
+          "name": "Sizes",
+          "snippet": "html`\n  ${BUTTON_GRID_STYLES}\n  <div class=\"buttons-container\">\n    ${BUTTON_SIZES.map(\n      (variant) => html`\n        <button\n          ${defineEsdsButtonAttr}\n          esds-button\n          type=\"button\"\n          data-esds-button-size=${ifDefined(variant)}\n          ?disabled=${false}\n          ?loading=${false}\n        >\n          <esds-icon name=\"esds:plus\"></esds-icon>\n          ${variant}\n        </button>\n        <button\n          ${defineEsdsButtonAttr}\n          esds-button\n          type=\"button\"\n          data-esds-button-size=${ifDefined(variant)}\n          square\n          aria-label=${variant}\n          ?disabled=${false}\n          ?loading=${false}\n        >\n          <esds-icon name=\"esds:plus\"></esds-icon>\n        </button>\n      `,\n    )}\n  </div>\n`",
+          "template": [
+            "html`\n  ${BUTTON_GRID_STYLES}\n  <div class=\"buttons-container\">\n    ${BUTTON_SIZES.map(\n      (variant) => html`\n        <button\n          ${defineEsdsButtonAttr}\n          esds-button\n          type=\"button\"\n          data-esds-button-size=${ifDefined(variant)}\n          ?disabled=${",
+            {
+              "kind": "code",
+              "arg": "disabled",
+              "text": "false"
+            },
+            "}\n          ?loading=${",
+            {
+              "kind": "code",
+              "arg": "loading",
+              "text": "false"
+            },
+            "}\n        >\n          <esds-icon name=\"esds:plus\"></esds-icon>\n          ${variant}\n        </button>\n        <button\n          ${defineEsdsButtonAttr}\n          esds-button\n          type=\"button\"\n          data-esds-button-size=${ifDefined(variant)}\n          square\n          aria-label=${variant}\n          ?disabled=${",
+            {
+              "kind": "code",
+              "arg": "disabled",
+              "text": "false"
+            },
+            "}\n          ?loading=${",
+            {
+              "kind": "code",
+              "arg": "loading",
+              "text": "false"
+            },
+            "}\n        >\n          <esds-icon name=\"esds:plus\"></esds-icon>\n        </button>\n      `,\n    )}\n  </div>\n`"
+          ]
+        },
+        "components-button--author-aria-label": {
+          "id": "components-button--author-aria-label",
+          "name": "Author Aria Label",
+          "snippet": "html`\n  ${BUTTON_GRID_STYLES}\n  <div class=\"buttons-container\">\n    <a\n      ${defineEsdsButtonAttr}\n      esds-button\n      href=\"#\"\n      aria-label=\"open link\"\n    >\n      <esds-icon name=\"esds:plus\"></esds-icon>\n      open\n    </a>\n    <button\n      ${defineEsdsButtonAttr}\n      esds-button\n      type=\"button\"\n      aria-label=\"open button\"\n    >\n      <esds-icon name=\"esds:plus\"></esds-icon>\n      open\n    </button>\n  </div>\n`",
+          "template": [
+            "html`\n  ${BUTTON_GRID_STYLES}\n  <div class=\"buttons-container\">\n    <a\n      ${defineEsdsButtonAttr}\n      esds-button\n      href=\"#\"\n      aria-label=\"open link\"\n    >\n      <esds-icon name=\"esds:plus\"></esds-icon>\n      open\n    </a>\n    <button\n      ${defineEsdsButtonAttr}\n      esds-button\n      type=\"button\"\n      aria-label=\"open button\"\n    >\n      <esds-icon name=\"esds:plus\"></esds-icon>\n      open\n    </button>\n  </div>\n`"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

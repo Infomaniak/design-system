@@ -1,0 +1,48 @@
+{
+  "components": {
+    "components-kbd": {
+      "id": "components-kbd",
+      "name": "esds-kbd",
+      "path": "../../packages/components/src/components/esds-kbd/esds-kbd.attr.stories.ts",
+      "stories": {
+        "components-kbd--default": {
+          "id": "components-kbd--default",
+          "name": "Default",
+          "snippet": "html`<p>\n  Press\n  <kbd\n    ${defineEsdsKbdAttr}\n    esds-kbd\n    data-esds-kbd-size=${'medium'}\n    >${'/'}</kbd\n  >\n  to open the search.\n</p>`",
+          "template": [
+            "html`<p>\n  Press\n  <kbd\n    ${defineEsdsKbdAttr}\n    esds-kbd\n    data-esds-kbd-size=${",
+            {
+              "kind": "code",
+              "arg": "size",
+              "text": "'medium'"
+            },
+            "}\n    >${",
+            {
+              "kind": "code",
+              "arg": "content",
+              "text": "'/'"
+            },
+            "}</kbd\n  >\n  to open the search.\n</p>`"
+          ]
+        },
+        "components-kbd--shortcut": {
+          "id": "components-kbd--shortcut",
+          "name": "Shortcut",
+          "snippet": "html`\n  <p>\n    Press\n    <kbd\n      ${defineEsdsKbdAttr}\n      esds-kbd\n      >⌘<span>+</span>K</kbd\n    >\n    to open the command menu.\n  </p>\n`",
+          "template": [
+            "html`\n  <p>\n    Press\n    <kbd\n      ${defineEsdsKbdAttr}\n      esds-kbd\n      >⌘<span>+</span>K</kbd\n    >\n    to open the command menu.\n  </p>\n`"
+          ]
+        },
+        "components-kbd--special-keys": {
+          "id": "components-kbd--special-keys",
+          "name": "Special Keys",
+          "snippet": "html`\n  <div style=\"display: flex; flex-wrap: wrap; gap: var(--esds-spacing-sm);\">\n    <kbd\n      ${defineEsdsKbdAttr}\n      esds-kbd\n      >⇧</kbd\n    >\n    <kbd\n      ${defineEsdsKbdAttr}\n      esds-kbd\n      >⌥</kbd\n    >\n    <kbd\n      ${defineEsdsKbdAttr}\n      esds-kbd\n      >⌘</kbd\n    >\n    <kbd\n      ${defineEsdsKbdAttr}\n      esds-kbd\n      >⌃</kbd\n    >\n    <kbd\n      ${defineEsdsKbdAttr}\n      esds-kbd\n      >⏎</kbd\n    >\n    <kbd\n      ${defineEsdsKbdAttr}\n      esds-kbd\n      >⌫</kbd\n    >\n    <kbd\n      ${defineEsdsKbdAttr}\n      esds-kbd\n      >⇥</kbd\n    >\n    <kbd\n      ${defineEsdsKbdAttr}\n      esds-kbd\n      >⎋</kbd\n    >\n    <kbd\n      ${defineEsdsKbdAttr}\n      esds-kbd\n      >⇪</kbd\n    >\n    <kbd\n      ${defineEsdsKbdAttr}\n      esds-kbd\n      >⏏</kbd\n    >\n    <kbd\n      ${defineEsdsKbdAttr}\n      esds-kbd\n      >←</kbd\n    >\n    <kbd\n      ${defineEsdsKbdAttr}\n      esds-kbd\n      >↑</kbd\n    >\n    <kbd\n      ${defineEsdsKbdAttr}\n      esds-kbd\n      >→</kbd\n    >\n    <kbd\n      ${defineEsdsKbdAttr}\n      esds-kbd\n      >↓</kbd\n    >\n  </div>\n`",
+          "template": [
+            "html`\n  <div style=\"display: flex; flex-wrap: wrap; gap: var(--esds-spacing-sm);\">\n    <kbd\n      ${defineEsdsKbdAttr}\n      esds-kbd\n      >⇧</kbd\n    >\n    <kbd\n      ${defineEsdsKbdAttr}\n      esds-kbd\n      >⌥</kbd\n    >\n    <kbd\n      ${defineEsdsKbdAttr}\n      esds-kbd\n      >⌘</kbd\n    >\n    <kbd\n      ${defineEsdsKbdAttr}\n      esds-kbd\n      >⌃</kbd\n    >\n    <kbd\n      ${defineEsdsKbdAttr}\n      esds-kbd\n      >⏎</kbd\n    >\n    <kbd\n      ${defineEsdsKbdAttr}\n      esds-kbd\n      >⌫</kbd\n    >\n    <kbd\n      ${defineEsdsKbdAttr}\n      esds-kbd\n      >⇥</kbd\n    >\n    <kbd\n      ${defineEsdsKbdAttr}\n      esds-kbd\n      >⎋</kbd\n    >\n    <kbd\n      ${defineEsdsKbdAttr}\n      esds-kbd\n      >⇪</kbd\n    >\n    <kbd\n      ${defineEsdsKbdAttr}\n      esds-kbd\n      >⏏</kbd\n    >\n    <kbd\n      ${defineEsdsKbdAttr}\n      esds-kbd\n      >←</kbd\n    >\n    <kbd\n      ${defineEsdsKbdAttr}\n      esds-kbd\n      >↑</kbd\n    >\n    <kbd\n      ${defineEsdsKbdAttr}\n      esds-kbd\n      >→</kbd\n    >\n    <kbd\n      ${defineEsdsKbdAttr}\n      esds-kbd\n      >↓</kbd\n    >\n  </div>\n`"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}
