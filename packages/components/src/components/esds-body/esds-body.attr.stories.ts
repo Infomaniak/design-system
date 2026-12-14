@@ -31,18 +31,18 @@ const BODY_SIZES = ['xs', 'sm', 'md', 'lg'] as const;
 export const Default: StoryObj<
   EsdsBodyAttr &
     HTMLElement & {
-      text: string;
+      content: string;
       size: (typeof BODY_SIZES)[number];
       emphasized: boolean;
     }
 > = {
   args: {
-    text: 'This is a body example',
+    content: 'This is a body example',
     size: 'md',
     emphasized: false,
   },
   argTypes: {
-    text: { table: { category: 'Demo inputs' } },
+    content: { table: { category: 'Demo inputs' } },
     size: {
       control: 'select',
       options: BODY_SIZES,
@@ -59,7 +59,7 @@ export const Default: StoryObj<
       esds-body="${args.size}"
       ?emphasized="${args.emphasized}"
     >
-      ${args.text}
+      ${args.content}
     </p>`,
 };
 
@@ -91,16 +91,16 @@ export const WithStrongContent: StoryObj<
 export const AllSizes: StoryObj<
   EsdsBodyAttr &
     HTMLElement & {
-      text: string;
+      content: string;
       emphasized: boolean;
     }
 > = {
   args: {
-    text: 'This is a body example',
+    content: 'This is a body example',
     emphasized: false,
   },
   argTypes: {
-    text: { table: { category: 'Demo inputs' } },
+    content: { table: { category: 'Demo inputs' } },
     emphasized: {
       control: 'boolean',
       table: { category: 'attributes' },
@@ -113,7 +113,7 @@ export const AllSizes: StoryObj<
         esds-body="${size}"
         ?emphasized="${args.emphasized}"
       >
-        ${args.text}
+        ${args.content}
       </p>`;
     })}
   `,
