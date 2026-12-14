@@ -1,8 +1,14 @@
-name: Cleanup Storybook Preview on PR Close
+name: Cleanup Storybook Previews
 
 on:
   pull_request:
     types: [closed]
+  schedule:
+    # Weekly sweep of stale previews left behind by failed, cancelled or
+    # resurrected PR-close cleanups (they pushed the gh-pages site over the
+    # GitHub Pages 1 GB limit, making Pages builds fail intermittently).
+    - cron: '0 4 * * 1'
+  workflow_dispatch:
 
 concurrency:
   # Do not rejoin the `gh-pages-deployment` group: sharing it let a PR-close
@@ -15,6 +21,7 @@ jobs:
   cleanup-storybook-pr:
     name: Cleanup Storybook preview (PR closed)
     runs-on: ubuntu-latest
+    if: github.event_name == 'pull_request'
     permissions:
       contents: write
 
@@ -45,3 +52,45 @@ jobs:
           PR_NUMBER: ${{ github.event.pull_request.number }}
           TARGET_DIR: storybook/mr/${{ github.event.pull_request.number }}
         run: yarn ci:storybook-pages --mode=cleanup-pr
+
+  sweep-stale-storybook-previews:
+    name: Sweep stale Storybook previews
+    # The PR-close cleanup can fail (gh-pages push rejected) or be cancelled
+    # while queued (head branch deleted on merge), and a still-queued deploy
+    # can even re-publish a preview after a successful cleanup. The sweep
+    # removes the previews of every closed pull request on a weekly basis.
+    # Known race: a deploy pushing while the sweep pushes makes the sweep's
+    # rebase conflict (delete/modify) and fails that run; the orphan then
+    # survives until the next weekly sweep.
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: read
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Enable Corepack
+        run: corepack enable
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          registry-url: 'https://npm.pkg.github.com'
+          cache: 'yarn'
+          cache-dependency-path: yarn.lock
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Install dependencies
+        run: yarn install --immutable
+
+      - name: Sweep stale previews from gh-pages
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: yarn ci:storybook-pages --mode=sweep-stale-prs

@@ -3,6 +3,7 @@ import {
   createVisualRegressionCommentMessage,
   mergeMetadata,
   parsePlaywrightJsonReport,
+  resolveReportUnavailableMessage,
   VR_COMMENT_MARKER,
   type VisualRegressionResult,
   type VrMetadata,
@@ -61,6 +62,23 @@ function nestedReport(
 } {
   return { suites: suiteSpecs };
 }
+
+describe('resolveReportUnavailableMessage', () => {
+  it('explains the blocked reason when provided', () => {
+    expect(resolveReportUnavailableMessage('the PR Storybook deployment was not reachable')).toBe(
+      'Visual regression could not run: the PR Storybook deployment was not reachable.',
+    );
+  });
+
+  it('falls back to a generic message when no blocked reason is provided', () => {
+    expect(resolveReportUnavailableMessage(undefined)).toBe(
+      'Playwright JSON report not found or unreadable.',
+    );
+    expect(resolveReportUnavailableMessage('')).toBe(
+      'Playwright JSON report not found or unreadable.',
+    );
+  });
+});
 
 describe('VR_COMMENT_MARKER', () => {
   it('is a hidden HTML comment', () => {
