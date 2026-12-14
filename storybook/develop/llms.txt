@@ -109,5 +109,5 @@ For complete single-file context ingestion, see [Full Design System Documentatio
 ## Optional
 
 - [Design Tokens/CHANGELOG](llms/design-tokens/changelog.md): New tokens:
-- [Components/CHANGELOG](llms/components/changelog.md): The `heading.{xs..xl}.font` and `body.{xs..lg}.font` tokens now expose `base` and `emphasized` variants instead of a...
+- [Components/CHANGELOG](llms/components/changelog.md): The leak came from a `FinalizationRegistry` ↔ `WeakMap` retention cycle inside `@lit-labs/signals`; the dependency is...
 - [DESIGN.md (raw token reference)](DESIGN.md): Machine-readable token hierarchy with resolved values for all themes, optimized for AI consumption.
