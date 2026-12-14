@@ -17514,6 +17514,8 @@ Adding the custom attribute `esds-text-link` to an `<a>` element, applies the `e
 
   The leak came from a `FinalizationRegistry` ↔ `WeakMap` retention cycle inside `@lit-labs/signals`; the dependency is now patched to release its cleanup cell when a component disconnects (reported upstream as [lit/lit#5364](https://github.com/lit/lit/issues/5364)).
 
+- [#580](https://github.com/Infomaniak/design-system/pull/580) [`7cd7d1a`](https://github.com/Infomaniak/design-system/commit/7cd7d1a099d3c67b9e3b2ab86f28e345de9922c5): Vendored the `@lit-labs/signals` patch inside the package (`patches/`, relative `patch:` URL, shipped via `files`) so the memory-leak fix actually reaches consumers: the previous repo-root patch path only resolved inside this monorepo, making published builds of `0.8.x` fail to install outside of it.
+
 ## 0.8.0 (2026-12-08)
 
 ### Minor Changes
