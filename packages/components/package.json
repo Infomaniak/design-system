@@ -4,7 +4,8 @@
   "type": "module",
   "files": [
     "dist",
-    "custom-elements.json"
+    "custom-elements.json",
+    "patches"
   ],
   "sideEffects": false,
   "exports": {
@@ -36,7 +37,7 @@
   ],
   "private": true,
   "dependencies": {
-    "@lit-labs/signals": "patch:@lit-labs/signals@npm%3A0.3.0#~/.yarn/patches/@lit-labs-signals-npm-0.3.0-740b88ed67.patch",
+    "@lit-labs/signals": "patch:@lit-labs/signals@npm%3A0.3.0#./patches/@lit-labs-signals-npm-0.3.0-740b88ed67.patch",
     "idb": "^8.0.4",
     "lit": "^3.3.3",
     "signal-polyfill": "^0.2.2",
