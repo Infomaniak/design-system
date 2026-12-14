@@ -1,8 +1,16 @@
 # Components/CHANGELOG
 
-> The `heading.{xs..xl}.font` and `body.{xs..lg}.font` tokens now expose `base` and `emphasized` variants instead of a...
+> The leak came from a `FinalizationRegistry` ↔ `WeakMap` retention cycle inside `@lit-labs/signals`; the dependency is...
 
 # Changelog
+
+## 0.8.1 (2026-12-14)
+
+### Patch Changes
+
+- [#576](https://github.com/Infomaniak/design-system/pull/576) [`cb39b51`](https://github.com/Infomaniak/design-system/commit/cb39b51de99f5d637be0da4198c5cb7eb81da6c3): Fixed a memory leak where components relying on `SignalWatcher` (including `esds-avatar` and `esds-icon`) were never garbage collected after being removed from the DOM: every mounted instance was permanently retained along with its whole DOM tree, causing unbounded memory growth in views that remount components (wizards, tab switching, pagination, virtualized lists).
+
+  The leak came from a `FinalizationRegistry` ↔ `WeakMap` retention cycle inside `@lit-labs/signals`; the dependency is now patched to release its cleanup cell when a component disconnects (reported upstream as [lit/lit#5364](https://github.com/lit/lit/issues/5364)).
 
 ## 0.8.0 (2026-12-08)
 
