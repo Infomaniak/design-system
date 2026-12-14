@@ -1,3 +1,5 @@
+/* BASE */
+
 @utility esds-heading-xs {
   font: var(--esds-heading-xs-font-base);
 }
@@ -44,4 +46,30 @@
 
 @utility esds-heading-2xl-emphasized {
   font: var(--esds-heading-2xl-font-emphasized);
+}
+
+/* MONO */
+
+@utility esds-heading-mono-xs {
+  font: var(--esds-heading-mono-xs-font-base);
+}
+
+@utility esds-heading-mono-xs-emphasized {
+  font: var(--esds-heading-mono-xs-font-emphasized);
+}
+
+@utility esds-heading-mono-sm {
+  font: var(--esds-heading-mono-sm-font-base);
+}
+
+@utility esds-heading-mono-sm-emphasized {
+  font: var(--esds-heading-mono-sm-font-emphasized);
+}
+
+@utility esds-heading-mono-md {
+  font: var(--esds-heading-mono-md-font-base);
+}
+
+@utility esds-heading-mono-md-emphasized {
+  font: var(--esds-heading-mono-md-font-emphasized);
 }
