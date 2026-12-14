@@ -1574,7 +1574,7 @@ __metadata:
   dependencies:
     "@custom-elements-manifest/analyzer": "npm:^0.11.0"
     "@iconify/types": "npm:^2.0.0"
-    "@lit-labs/signals": "patch:@lit-labs/signals@npm%3A0.3.0#~/.yarn/patches/@lit-labs-signals-npm-0.3.0-740b88ed67.patch"
+    "@lit-labs/signals": "patch:@lit-labs/signals@npm%3A0.3.0#./patches/@lit-labs-signals-npm-0.3.0-740b88ed67.patch"
     "@storybook/web-components-vite": "npm:^10.6.8"
     "@types/react": "npm:^19.3.0"
     "@wc-toolkit/jsx-types": "npm:^1.8.5"
@@ -1926,9 +1926,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@lit-labs/signals@patch:@lit-labs/signals@npm%3A0.3.0#~/.yarn/patches/@lit-labs-signals-npm-0.3.0-740b88ed67.patch":
+"@lit-labs/signals@patch:@lit-labs/signals@npm%3A0.3.0#./patches/@lit-labs-signals-npm-0.3.0-740b88ed67.patch::locator=%40infomaniak-design-system%2Fcomponents%40workspace%3Apackages%2Fcomponents":
   version: 0.3.0
-  resolution: "@lit-labs/signals@patch:@lit-labs/signals@npm%3A0.3.0#~/.yarn/patches/@lit-labs-signals-npm-0.3.0-740b88ed67.patch::version=0.3.0&hash=67adf2"
+  resolution: "@lit-labs/signals@patch:@lit-labs/signals@npm%3A0.3.0#./patches/@lit-labs-signals-npm-0.3.0-740b88ed67.patch::version=0.3.0&hash=67adf2&locator=%40infomaniak-design-system%2Fcomponents%40workspace%3Apackages%2Fcomponents"
   dependencies:
     lit: "npm:^2.0.0 || ^3.0.0"
     signal-polyfill: "npm:^0.2.2"
