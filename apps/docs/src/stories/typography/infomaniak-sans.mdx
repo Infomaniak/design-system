@@ -1,17 +1,13 @@
 import { Meta, Source } from '@storybook/addon-docs/blocks';
 import DocsLink from '../../components/docs-link.tsx';
 
-<Meta title="Typography" />
+<Meta title="Typography/Infomaniak Sans" />
 
-# Typography
-
-This page describes the typography basics of the design system.
-
-## Font Family
+# Typography - Infomaniak Sans
 
 The main font family is "**Infomaniak Sans**".
 
-It is available in different font weights.
+## Preview
 
 <table>
   <tr>
@@ -36,40 +32,13 @@ It is available in different font weights.
   </tr>
 </table>
 
-> Installing the font locally to use it in Figma or another desktop app? Follow the
-> [Install the Font](./?path=/docs/designers-guide-getting-started-install-the-font--docs) guide.
+## URL
 
-### Usage
-
-The fonts are distributed by our S3 server: `https://fonts.storage.infomaniak.com/design-system/latest/infomaniak-sans.min.css`.
-
-#### HTML
-
-```html
-<link
-  rel="stylesheet"
-  href="https://fonts.storage.infomaniak.com/design-system/latest/infomaniak-sans.min.css"
-/>
+```text
+https://fonts.storage.infomaniak.com/design-system/latest/infomaniak-sans.min.css
 ```
 
-#### CSS
-
-```css
-@import 'https://fonts.storage.infomaniak.com/design-system/latest/infomaniak-sans.min.css';
-```
-
-### Content Security Policy (Optional)
-
-Most Infomaniak applications enforce a strict Content Security Policy (CSP). Since the font is fetched from our S3 server, add its host to the `style-src` and `font-src` directives:
-
-```txt
-style-src 'self' https://fonts.storage.infomaniak.com;
-font-src 'self' https://fonts.storage.infomaniak.com;
-```
-
-If your application uses the shared `docker/default.conf` template, add the host to the `$CSP_STYLE` and `$CSP_FONT` variables.
-
-### Applying the font
+## Applying the font
 
 Use the CSS variable `--esds-font-family-base` to apply the font to the `<html>` element:
 
@@ -135,7 +104,7 @@ For `emphasized` text, you may use the `esds-heading-{xs..2xl}-emphasized` class
 
 #### Tokens
 
-[Heading tokens](./?path=/docs/design-tokens-t3-heading--docs) are defined by the `heading.{xs..2xl}.{font}` design tokens, and are used by the `esds-heading` custom attribute.
+[Heading tokens](./?path=/docs/design-tokens-t3-heading--docs) are defined by the `heading.{xs..2xl}.font.{base,emphasized}` design tokens, and are used by the `esds-heading` custom attribute.
 
 Here's an example of how to apply raw styles:
 
@@ -173,12 +142,12 @@ For `emphasized` text, you may use the `esds-body-{xs..lg}-emphasized` class.
 
 #### Tokens
 
-[Body tokens](./?path=/docs/design-tokens-t3-body--docs) are defined by the `body.{xs..lg}.{font}` design tokens, and are used by the `esds-body` custom attribute.
+[Body tokens](./?path=/docs/design-tokens-t3-body--docs) are defined by the `body.{xs..lg}.font.{base,emphasized}` design tokens, and are used by the `esds-body` custom attribute.
 
 Here's an example of how to apply raw styles:
 
 ```html
-<p style="font: var(--esds-body-md-font)">
+<p style="font: var(--esds-body-md-font-base)">
   This is a sample paragraph showing how text will appear in your application. It demonstrates the
   font style, size, and spacing that will be used throughout your content.
 </p>
@@ -304,46 +273,3 @@ Here's an example of how to apply raw styles:
 
 ]}
 />
-
-## Monospace font
-
-The monospace font family is "**Infomaniak Mono**".
-
-It is available in different font weights.
-
-<table>
-  <tr>
-    <td>
-      <FontPreview
-        fontFamily={'var(--esds-font-family-mono), monospace'}
-        fontWeight={'var(--esds-font-weight-regular)'}
-      ></FontPreview>
-    </td>
-    <td>font.family.mono</td>
-    <td>font.weight.regular</td>
-  </tr>
-  <tr>
-    <td>
-      <FontPreview
-        fontFamily={'var(--esds-font-family-mono), monospace'}
-        fontWeight={'var(--esds-font-weight-semibold)'}
-      ></FontPreview>
-    </td>
-    <td>font.family.mono</td>
-    <td>font.weight.semibold</td>
-  </tr>
-</table>
-
-### Usage
-
-The fonts are distributed by our S3 server: `https://fonts.storage.infomaniak.com/design-system/latest/infomaniak-mono.min.css`.
-
-### Applying the font
-
-Use the CSS variable `--esds-font-family-mono` to apply the font to an element:
-
-```css
-.monospace {
-  font-family: var(--esds-font-family-mono), monospace;
-}
-```
