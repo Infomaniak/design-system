@@ -62,13 +62,15 @@ await runScript('publish-figma-plugin-icons', async (logger: Logger): Promise<vo
  * Stages the plugin files to upload as release assets in a temporary directory:
  * `manifest.json` at the root and the built plugin (`code.js`, `ui.html`) under
  * `dist/`, so the relative paths referenced by the manifest keep resolving
- * after unzip. The archive is created from this directory's content only,
+ * after unzip. `LUCIDE-LICENSE.txt` ships along: the plugin bundles Lucide icon
+ * metadata (tags, categories) to suggest icon tags. The archive is created from this directory's content only,
  * excluding sources and dependencies.
  */
 async function stageReleaseAssets(logger: Logger): Promise<string> {
   const stagingDirectory: string = await mkdtemp(join(tmpdir(), 'figma-plugin-release-'));
 
   await cp(join(ROOT_DIR, 'manifest.json'), join(stagingDirectory, 'manifest.json'));
+  await cp(join(ROOT_DIR, 'LUCIDE-LICENSE.txt'), join(stagingDirectory, 'LUCIDE-LICENSE.txt'));
   await cp(OUTPUT_DIR, join(stagingDirectory, 'dist'), { recursive: true });
 
   logger.debug(`Staged release assets in ${stagingDirectory}`);

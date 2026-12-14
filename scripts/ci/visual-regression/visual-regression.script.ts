@@ -16,6 +16,7 @@ import {
   createVisualRegressionCommentMessage,
   mergeMetadata,
   parsePlaywrightJsonReport,
+  resolveReportUnavailableMessage,
   VR_COMMENT_MARKER,
   type VisualRegressionResult,
   type VrMetadata,
@@ -54,7 +55,7 @@ async function readPlaywrightReport(): Promise<VisualRegressionResult> {
       skippedNewStoryIds: [],
       skippedMissingStoryIds: [],
       errorStoryIds: [],
-      errorMessage: 'Playwright JSON report not found or unreadable.',
+      errorMessage: resolveReportUnavailableMessage(process.env['VR_BLOCKED_REASON']),
     };
   }
 

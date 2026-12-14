@@ -387,6 +387,171 @@
         background: #ffebee;
         border-color: #f44336;
       }
+
+      /* Generation options (designer / dev versions) */
+      .gen-options {
+        margin-top: 16px;
+        padding: 12px;
+        border: 1px solid #e0e0e0;
+        border-radius: 8px;
+      }
+
+      .toggle-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        cursor: pointer;
+      }
+
+      .toggle-label {
+        font-weight: 600;
+        font-size: 13px;
+      }
+      .gen-options + .gen-options {
+        margin-top: 8px;
+      }
+      .gen-title {
+        font-weight: 600;
+        font-size: 13px;
+      }
+      .gen-options .toggle-desc {
+        margin-bottom: 4px;
+      }
+      .gen-options .toggle-row {
+        margin-top: 8px;
+      }
+      .gen-options .toggle-label {
+        font-weight: 500;
+      }
+      .tags-label {
+        font-size: 11px;
+        font-weight: 600;
+        color: #555;
+        margin-top: 8px;
+      }
+      .tags-label .tags-prefix {
+        font-weight: 400;
+        color: #888;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      }
+      .tags-input {
+        width: 100%;
+        margin-top: 6px;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        padding: 6px 8px;
+        font-size: 12px;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        resize: vertical;
+        min-height: 44px;
+        line-height: 1.4;
+      }
+      .tags-input:focus {
+        outline: none;
+        border-color: #000;
+      }
+      .tags-meta {
+        font-size: 11px;
+        color: #888;
+        margin-top: 2px;
+      }
+      .tags-meta.warn {
+        color: #b26a00;
+      }
+      .toggle-desc {
+        font-size: 11px;
+        color: #666;
+        margin-top: 2px;
+      }
+
+      .switch {
+        position: relative;
+        width: 36px;
+        height: 20px;
+        flex-shrink: 0;
+      }
+      .switch input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+      }
+      .switch .slider {
+        position: absolute;
+        inset: 0;
+        background: #ccc;
+        border-radius: 20px;
+        transition: background 0.2s;
+      }
+      .switch .slider::before {
+        content: '';
+        position: absolute;
+        width: 16px;
+        height: 16px;
+        left: 2px;
+        top: 2px;
+        background: #fff;
+        border-radius: 50%;
+        transition: transform 0.2s;
+      }
+      .switch input:checked + .slider {
+        background: #000;
+      }
+      .switch input:checked + .slider::before {
+        transform: translateX(16px);
+      }
+      .switch input:focus-visible + .slider {
+        outline: 2px solid #2196f3;
+        outline-offset: 2px;
+      }
+
+      /* Icon name field */
+      .name-field {
+        margin-top: 8px;
+        width: 100%;
+      }
+      .name-input-wrap {
+        display: flex;
+        align-items: center;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        background: #fff;
+        overflow: hidden;
+      }
+      .name-prefix {
+        padding: 6px 0 6px 8px;
+        font-size: 12px;
+        color: #888;
+        white-space: nowrap;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      }
+      .name-input {
+        flex: 1;
+        min-width: 0;
+        border: none;
+        outline: none;
+        padding: 6px 8px 6px 0;
+        font-size: 12px;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      }
+      .name-input-wrap:focus-within {
+        border-color: #000;
+      }
+      .name-hint {
+        font-size: 11px;
+        color: #b26a00;
+        margin-top: 4px;
+      }
+      .name-hint button {
+        background: none;
+        border: none;
+        padding: 0;
+        color: #1565c0;
+        text-decoration: underline;
+        cursor: pointer;
+        font-size: 11px;
+        font-family: inherit;
+      }
     </style>
   </head>
   <body>
@@ -400,8 +565,9 @@
       <div class="initial-state">
         <div class="initial-icon">🎨</div>
         <div class="initial-text">
-          Sélectionnez un Component ou ComponentSet<br />
-          d'icône de 24×24px avec des strokes
+          Sélectionnez une icône de 24×24px avec des strokes :<br />
+          Component, ComponentSet, Frame ou Groupe<br />
+          (ex. icône insérée par le plugin Lucide)
         </div>
         <button
           id="btn-analyze"
@@ -553,6 +719,62 @@
 
       <div id="validation-list">
         <!-- Filled dynamically -->
+      </div>
+
+      <div class="gen-options">
+        <div class="gen-title">Version designer</div>
+        <div class="toggle-desc">ComponentSet 16 → 40px, glyph vectorisé</div>
+        <label
+          class="toggle-row"
+          for="opt-designerOutline"
+        >
+          <span class="toggle-label">Outline</span>
+          <span class="switch"
+            ><input
+              type="checkbox"
+              id="opt-designerOutline"
+              checked /><span class="slider"></span
+          ></span>
+        </label>
+        <label
+          class="toggle-row"
+          for="opt-designerFilled"
+        >
+          <span class="toggle-label">Filled</span>
+          <span class="switch"
+            ><input
+              type="checkbox"
+              id="opt-designerFilled" /><span class="slider"></span
+          ></span>
+        </label>
+      </div>
+
+      <div class="gen-options">
+        <div class="gen-title">Version dev</div>
+        <div class="toggle-desc">Composant 24px, strokes modifiables</div>
+        <label
+          class="toggle-row"
+          for="opt-devOutline"
+        >
+          <span class="toggle-label">Outline</span>
+          <span class="switch"
+            ><input
+              type="checkbox"
+              id="opt-devOutline"
+              checked /><span class="slider"></span
+          ></span>
+        </label>
+        <label
+          class="toggle-row"
+          for="opt-devFilled"
+        >
+          <span class="toggle-label">Filled</span>
+          <span class="switch"
+            ><input
+              type="checkbox"
+              id="opt-devFilled" /><span class="slider"></span
+          ></span>
+        </label>
       </div>
 
       <button

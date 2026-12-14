@@ -16,6 +16,7 @@ export interface BuildModifierContextCssFilesOptions {
   readonly context: string;
   readonly declarations: readonly CssVariableDeclaration[];
   readonly baseDeclarations: readonly CssVariableDeclaration[];
+  readonly changedTokenNames: ReadonlySet<string>;
 }
 
 export function buildModifierContextCssFiles({
@@ -23,9 +24,10 @@ export function buildModifierContextCssFiles({
   context,
   declarations,
   baseDeclarations,
+  changedTokenNames,
 }: BuildModifierContextCssFilesOptions): ModifierContextCssFiles {
   const { leaves, aliases }: PartitionedCssVariableDeclarations = partitionCssVariableDeclarations(
-    filterDeclarationsDifferingFromBase(declarations, baseDeclarations),
+    filterDeadOverrides(declarations, baseDeclarations, changedTokenNames),
   );
 
   const scopeSelector: string = `[data-esds-${modifier}="${context}"]`;
@@ -44,9 +46,10 @@ export function buildModifierContextCssFiles({
 
 /* INTERNAL */
 
-function filterDeclarationsDifferingFromBase(
+function filterDeadOverrides(
   declarations: readonly CssVariableDeclaration[],
   baseDeclarations: readonly CssVariableDeclaration[],
+  changedTokenNames: ReadonlySet<string>,
 ): CssVariableDeclaration[] {
   const baseByName: Map<string, CssVariableDeclaration> = new Map(
     baseDeclarations.map(
@@ -60,6 +63,14 @@ function filterDeclarationsDifferingFromBase(
   return declarations.filter((declaration: CssVariableDeclaration): boolean => {
     const base: CssVariableDeclaration | undefined = baseByName.get(declaration.name);
 
-    return base === undefined || !areCssVariableDeclarationValuesEqual(base, declaration);
+    if (base === undefined || !areCssVariableDeclarationValuesEqual(base, declaration)) {
+      return true;
+    }
+
+    // Explicit reset: another context of the same modifier overrides this
+    // token, so a scope of this context nested inside that context's scope
+    // must be able to stop the inherited override, even though the value
+    // emitted here is identical to the base.
+    return changedTokenNames.has(declaration.name);
   });
 }

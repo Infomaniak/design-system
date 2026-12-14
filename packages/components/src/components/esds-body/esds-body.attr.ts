@@ -19,6 +19,8 @@ export interface EsdsBodyAttrDefineOptions {
  *
  * @summary EsdsBodyAttr custom attribute
  * @element esds-body
+ * @host *
+ * @value {'' | 'xs' | 'sm' | 'md' | 'lg'} - Selects the body text size (empty string: default size, md)
  * @cssproperty --esds-body-margin-block The "block" margin to apply to the element (default: 0, only available for p).
  * @cssproperty --esds-body-margin-inline The "inline" margin to apply to the element (default: 0, only available for p).
  */

@@ -103,7 +103,17 @@ runs:
         publish_branch: gh-pages
         publish_dir: apps/docs/storybook-static
         destination_dir: ${{ steps.pages.outputs.destination_dir }}
-        keep_files: true
+        # keep_files must stay false: with destination_dir set, peaceiris v4
+        # cleans ONLY the destination directory (git rm -r '*' from inside it)
+        # before adding the fresh build, so each deploy target exactly mirrors
+        # its build in a single commit while sibling targets (PR previews,
+        # other branches, .nojekyll) are preserved. Setting it to true would
+        # stack one generation of content-hashed assets per deploy
+        # (storybook/develop reached 277 stale variants of iframe-*.js).
+        # Never deploy without destination_dir: keep_files false would then
+        # clean the whole branch — should_deploy == 'true' always comes with a
+        # non-empty destination_dir from the prepare step.
+        keep_files: false
         enable_jekyll: false
 
     # Two Storybook deployments (e.g. a develop push and a release-PR preview)
@@ -121,7 +131,7 @@ runs:
         publish_branch: gh-pages
         publish_dir: apps/docs/storybook-static
         destination_dir: ${{ steps.pages.outputs.destination_dir }}
-        keep_files: true
+        keep_files: false
         enable_jekyll: false
 
     - name: Upload Storybook artifact
@@ -143,7 +153,9 @@ runs:
         STORYBOOK_SHOULD_BUILD: ${{ steps.prepare.outputs.should_build }}
         STORYBOOK_DECISION_REASON: ${{ steps.prepare.outputs.decision_reason }}
         STORYBOOK_CHANGED_FILES_COUNT: ${{ steps.prepare.outputs.changed_files_count }}
-        STORYBOOK_RELEVANT_FILES_JSON: ${{ steps.prepare.outputs.relevant_files_json }}
+        STORYBOOK_RELEVANT_FILES_COUNT: ${{ steps.prepare.outputs.relevant_files_count }}
+        STORYBOOK_RELEVANT_FILES_PREVIEW_JSON: ${{ steps.prepare.outputs.relevant_files_preview_json }}
+        STORYBOOK_RELEVANT_FILES_TRUNCATED: ${{ steps.prepare.outputs.relevant_files_truncated }}
         STORYBOOK_ARTIFACT_NAME: ${{ steps.upload_artifact.outcome == 'success' && (github.event_name == 'pull_request' && steps.prepare.outputs.artifact_name || format('storybook-{0}-{1}', steps.pages.outputs.target || 'manual', github.sha)) || '' }}
         STORYBOOK_ARTIFACT_RETENTION_DAYS: '3'
         STORYBOOK_BUILD_OUTCOME: ${{ steps.build.outcome }}

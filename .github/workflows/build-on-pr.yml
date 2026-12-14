@@ -58,7 +58,24 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v7
 
+      # Dependencies are installed BEFORE waiting for the deployment: the
+      # "Post/Update PR comment" step runs `if: always()` and needs a working
+      # yarn workspace even when the wait step fails (otherwise yarn dies with
+      # "Couldn't find the node_modules state file" and no comment is posted).
+      - name: Enable Corepack
+        run: corepack enable
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: 'yarn'
+
+      - name: Install dependencies
+        run: yarn install --immutable
+
       - name: Wait for PR Storybook deployment
+        id: wait_deployment
         run: |
           url="${{ needs.build-storybook-pr.outputs.public_url }}/index.json"
           echo "Waiting for Storybook deployment to be reachable at $url"
@@ -76,18 +93,6 @@ jobs:
           done
           echo "::error::PR Storybook deployment not reachable at $url after ${timeout}s. Check the 'Build Storybook (PR)' job."
           exit 1
-
-      - name: Enable Corepack
-        run: corepack enable
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v7
-        with:
-          node-version: '24'
-          cache: 'yarn'
-
-      - name: Install dependencies
-        run: yarn install --immutable
 
       - name: Install Playwright browsers
         run: npx playwright install --with-deps chromium
@@ -118,3 +123,4 @@ jobs:
           VR_METADATA_PATH: playwright-vr-results-metadata.json
           VR_ARTIFACT_NAME: visual-regression-report-${{ github.event.pull_request.number }}
           VR_ARTIFACT_RETENTION_DAYS: '3'
+          VR_BLOCKED_REASON: ${{ steps.wait_deployment.outcome == 'failure' && 'the PR Storybook deployment was not reachable' || '' }}
