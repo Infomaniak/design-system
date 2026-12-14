@@ -1,0 +1,18 @@
+{
+  "components": {
+    "designers-guide-web-shadcn-kit--docs": {
+      "id": "designers-guide-web-shadcn-kit--docs",
+      "name": "designers-guide-web-shadcn-kit--docs",
+      "docs": {
+        "designers-guide-web-shadcn-kit--docs": {
+          "id": "designers-guide-web-shadcn-kit--docs",
+          "name": "Docs",
+          "path": "./src/stories/designers-guide/web/shadcn-kit/shadcn-kit.mdx",
+          "title": "Designers Guide/Web/Shadcn Kit",
+          "content": "import { Meta } from '@storybook/addon-docs/blocks';\nimport ShadcnStep1 from './assets/shadcn-step1.webp';\nimport ShadcnStep2 from './assets/shadcn-step2.png';\nimport ShadcnStep3 from './assets/shadcn-step3.webp';\n\n<Meta title=\"Designers Guide/Web/Shadcn Kit\" />\n\n# Shadcn kit ⬛️\n\n**The figma kit includes:**\n\n- Native components (tokens linked to Token Core)\n- System icons embedded within native components\n\n**[Figma file](https://www.figma.com/design/eOY97TGxMkMx9ub9zt8e6v/Edelweiss---Shadcn-Kit?m=auto&t=M0yu9R498lNZs4eD-6)**\n\n---\n\n### 1. Add the kit to your file\n\n<img\n  src={ShadcnStep1}\n  alt=\"Add the kit to your file\"\n/>\n\n### 2. Insert any component you need to your file\n\n<img\n  src={ShadcnStep2}\n  alt=\"Insert any component you need to your file\"\n/>\n\n### 3. Add the following Appearance settings on the components\n\n<img\n  src={ShadcnStep3}\n  alt=\"Appearance settings on the components\"\n/>\n\n- **Product:** Switch the accent color between products (Infomaniak, Calendar…).\n- **Theme:** Switch between light and dark mode.\n",
+          "summary": "# Shadcn kit ⬛️ **The figma kit includes:** - Native components (tokens linked to Token Co..."
+        }
+      }
+    }
+  }
+}

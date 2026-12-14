@@ -1,0 +1,98 @@
+{
+  "components": {
+    "components-icon": {
+      "id": "components-icon",
+      "name": "esds-icon",
+      "path": "../../packages/components/src/components/esds-icon/esds-icon.component.stories.ts",
+      "stories": {
+        "components-icon--default": {
+          "id": "components-icon--default",
+          "name": "Default",
+          "snippet": "<esds-icon name=\"esds:headset\"></esds-icon>",
+          "template": [
+            "<esds-icon",
+            {
+              "kind": "attr",
+              "arg": "name",
+              "mode": "field",
+              "text": " name=\"esds:headset\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "inline",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            "></esds-icon>",
+            {
+              "kind": "props",
+              "spread": true,
+              "properties": [
+                {
+                  "arg": "status",
+                  "name": "status",
+                  "tag": "esds-icon"
+                }
+              ],
+              "text": "",
+              "space": "\n"
+            }
+          ]
+        },
+        "components-icon--inline": {
+          "id": "components-icon--inline",
+          "name": "Inline",
+          "snippet": "html`\n  <a href=\"#\">\n    Follow this link\n    <esds-icon\n      name=\"${'esds:square-arrow-out-up-right'}\"\n      inline\n    ></esds-icon>\n  </a>\n`",
+          "template": [
+            "html`\n  <a href=\"#\">\n    Follow this link\n    <esds-icon\n      name=\"${",
+            {
+              "kind": "code",
+              "arg": "name",
+              "text": "'esds:square-arrow-out-up-right'"
+            },
+            "}\"\n      inline\n    ></esds-icon>\n  </a>\n`"
+          ]
+        },
+        "components-icon--preprod": {
+          "id": "components-icon--preprod",
+          "name": "Preprod",
+          "snippet": "<esds-icon name=\"esds:bug\"></esds-icon>",
+          "template": [
+            "<esds-icon",
+            {
+              "kind": "attr",
+              "arg": "name",
+              "mode": "field",
+              "text": " name=\"esds:bug\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "inline",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            "></esds-icon>",
+            {
+              "kind": "props",
+              "spread": true,
+              "properties": [
+                {
+                  "arg": "status",
+                  "name": "status",
+                  "tag": "esds-icon"
+                }
+              ],
+              "text": "",
+              "space": "\n"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,38 @@
+{
+  "components": {
+    "components-avatar-avatar-group": {
+      "id": "components-avatar-avatar-group",
+      "name": "esds-avatar-group",
+      "path": "../../packages/components/src/components/esds-avatar/esds-avatar-group/esds-avatar-group.component.stories.ts",
+      "stories": {
+        "components-avatar-avatar-group--default": {
+          "id": "components-avatar-avatar-group--default",
+          "name": "Default",
+          "snippet": "html`<esds-avatar-group\n  data-esds-avatar-size=${ifDefined('extra-large')}\n  shape=\"${ifDefined('circle')}\"\n>\n  ${AVATAR_STORY_PEOPLE.slice(0, 4).map(\n    (person) => html`\n      <esds-avatar\n        image=\"${ifDefined(person.image)}\"\n        icon=\"${ifDefined(person.icon)}\"\n        initials=\"${ifDefined(person.initials)}\"\n      ></esds-avatar>\n    `,\n  )}\n</esds-avatar-group>`",
+          "template": [
+            "html`<esds-avatar-group\n  data-esds-avatar-size=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "size",
+              "text": "'extra-large'"
+            },
+            ")}\n  shape=\"${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "shape",
+              "text": "'circle'"
+            },
+            ")}\"\n>\n  ${AVATAR_STORY_PEOPLE.slice(0, ",
+            {
+              "kind": "code",
+              "arg": "count",
+              "text": "4"
+            },
+            ").map(\n    (person) => html`\n      <esds-avatar\n        image=\"${ifDefined(person.image)}\"\n        icon=\"${ifDefined(person.icon)}\"\n        initials=\"${ifDefined(person.initials)}\"\n      ></esds-avatar>\n    `,\n  )}\n</esds-avatar-group>`"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

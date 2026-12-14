@@ -1,0 +1,18 @@
+{
+  "components": {
+    "designers-guide-getting-started-install-the-font--docs": {
+      "id": "designers-guide-getting-started-install-the-font--docs",
+      "name": "designers-guide-getting-started-install-the-font--docs",
+      "docs": {
+        "designers-guide-getting-started-install-the-font--docs": {
+          "id": "designers-guide-getting-started-install-the-font--docs",
+          "name": "Docs",
+          "path": "./src/stories/designers-guide/getting-started/install-font/install-font.mdx",
+          "title": "Designers Guide/Getting Started/Install the Font",
+          "content": "import { Meta } from '@storybook/addon-docs/blocks';\n\n<Meta title=\"Designers Guide/Getting Started/Install the Font\" />\n\n# Install the font locally\n\nFigma shows a warning when inspecting a text element that uses **Infomaniak Sans** if the font is\nnot installed on your computer. Installing the font locally fixes it.\n\n## 1. Download the font files\n\nDownload the two TTF files from the [design-system repository](https://github.com/Infomaniak/design-system/tree/main/packages/assets/fonts/fonts/infomaniak-sans):\n\n- `infomaniak-sans.variable.normal.[opsz,wght].ttf`\n- `infomaniak-sans.variable.italic.[opsz,wght].ttf`\n\n## 2. Install with Font Book\n\nDouble-click each downloaded `.ttf` file. The macOS **Font Book** app opens a preview of the font,\nclick **Install**. That's it, the font is installed system-wide.\n\n## 3. Restart Figma\n\nIf Figma was open, restart it. **Infomaniak Sans** now appears in the font picker and the missing-font warning is gone.\n\n## Using the font on the web?\n\nThe web usage (CSS/HTML) is documented on the [Typography](./?path=/docs/typography--docs) page.\n",
+          "summary": "# Install the font locally Figma shows a warning when inspecting a text element that uses ..."
+        }
+      }
+    }
+  }
+}

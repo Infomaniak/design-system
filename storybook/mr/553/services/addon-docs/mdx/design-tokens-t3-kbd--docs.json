@@ -1,0 +1,18 @@
+{
+  "components": {
+    "design-tokens-t3-kbd--docs": {
+      "id": "design-tokens-t3-kbd--docs",
+      "name": "design-tokens-t3-kbd--docs",
+      "docs": {
+        "design-tokens-t3-kbd--docs": {
+          "id": "design-tokens-t3-kbd--docs",
+          "name": "Docs",
+          "path": "./src/stories/tokens/t3/kbd.mdx",
+          "title": "Design Tokens/T3/Kbd",
+          "content": "import { Meta } from '@storybook/addon-docs/blocks';\nimport T3KbdMarkdown from '../../assets/t3-kbd.md?raw';\nimport DocsMarkdown from '../../../components/docs-markdown.tsx';\n\n<Meta title=\"Design Tokens/T3/Kbd\" />\n\n# T3 Kbd Tokens\n\n<DocsMarkdown>{T3KbdMarkdown}</DocsMarkdown>\n",
+          "summary": "# T3 Kbd Tokens"
+        }
+      }
+    }
+  }
+}

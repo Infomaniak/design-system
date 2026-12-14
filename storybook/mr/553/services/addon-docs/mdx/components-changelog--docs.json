@@ -1,0 +1,18 @@
+{
+  "components": {
+    "components-changelog--docs": {
+      "id": "components-changelog--docs",
+      "name": "components-changelog--docs",
+      "docs": {
+        "components-changelog--docs": {
+          "id": "components-changelog--docs",
+          "name": "Docs",
+          "path": "./src/stories/components/changelog.mdx",
+          "title": "Components/CHANGELOG",
+          "content": "import { Meta } from '@storybook/addon-docs/blocks';\nimport ComponentsChangelog from '../assets/components-changelog.md?raw';\nimport DocsMarkdown from '../../components/docs-markdown.tsx';\n\n<Meta title=\"Components/CHANGELOG\" />\n\n# @infomaniak-design-system/components\n\n<DocsMarkdown>{ComponentsChangelog}</DocsMarkdown>\n",
+          "summary": "# @infomaniak-design-system/components"
+        }
+      }
+    }
+  }
+}

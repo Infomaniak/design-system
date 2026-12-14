@@ -1,0 +1,18 @@
+{
+  "components": {
+    "design-tokens-t1-opacity--docs": {
+      "id": "design-tokens-t1-opacity--docs",
+      "name": "design-tokens-t1-opacity--docs",
+      "docs": {
+        "design-tokens-t1-opacity--docs": {
+          "id": "design-tokens-t1-opacity--docs",
+          "name": "Docs",
+          "path": "./src/stories/tokens/t1/opacity.mdx",
+          "title": "Design Tokens/T1/Opacity",
+          "content": "import { Meta } from '@storybook/addon-docs/blocks';\nimport T1OpacityMarkdown from '../../assets/t1-opacity.md?raw';\nimport DocsMarkdown from '../../../components/docs-markdown.tsx';\n\n<Meta title=\"Design Tokens/T1/Opacity\" />\n\n# T1 Opacity Tokens\n\n<DocsMarkdown>{T1OpacityMarkdown}</DocsMarkdown>\n",
+          "summary": "# T1 Opacity Tokens"
+        }
+      }
+    }
+  }
+}

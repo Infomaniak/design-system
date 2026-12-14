@@ -1,0 +1,18 @@
+{
+  "components": {
+    "help-and-feedback--docs": {
+      "id": "help-and-feedback--docs",
+      "name": "help-and-feedback--docs",
+      "docs": {
+        "help-and-feedback--docs": {
+          "id": "help-and-feedback--docs",
+          "name": "Docs",
+          "path": "./src/stories/help-and-feedback.mdx",
+          "title": "Help and Feedback",
+          "content": "import { Meta } from '@storybook/addon-docs/blocks';\n\n<Meta title=\"Help and Feedback\" />\n\n<div className=\"welcome-section\">\n  <h1>Help and Feedback</h1>\n  <p className=\"welcome-description\">\n    Questions, bug reports, or feedback about the Design System? Internal consumers can reach out to\n    the Design System team directly. Everyone else is welcome to open an issue on [GitHub\n    Issues](https://github.com/Infomaniak/design-system/issues).\n  </p>\n</div>\n",
+          "summary": "Help and Feedback Questions, bug reports, or feedback about the Design System? Internal co..."
+        }
+      }
+    }
+  }
+}

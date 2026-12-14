@@ -1,0 +1,18 @@
+{
+  "components": {
+    "design-tokens-getting-started-ios--docs": {
+      "id": "design-tokens-getting-started-ios--docs",
+      "name": "design-tokens-getting-started-ios--docs",
+      "docs": {
+        "design-tokens-getting-started-ios--docs": {
+          "id": "design-tokens-getting-started-ios--docs",
+          "name": "Docs",
+          "path": "./src/stories/tokens/getting-started/ios/token-guide-ios.mdx",
+          "title": "Design Tokens/Getting Started/iOS",
+          "content": "import { Meta } from '@storybook/addon-docs/blocks';\n\n<Meta title=\"Design Tokens/Getting Started/iOS\" />\n\n<div className=\"welcome-section\">\n  <h1>Design Tokens - iOS</h1>\n  <p className=\"welcome-description\">\n    A comprehensive guide on how to install and consume the Design System tokens on iOS.\n  </p>\n</div>\n\n## Installation\n\nSwift Package Manager — via Xcode or Package.swift:\n\n```swift\nswift.package(url: \"https://github.com/Infomaniak/ios-design-system\", branch: \"main\")\nswift.target(\n    name: \"MyTarget\",\n    dependencies: [\n        .product(name: \"DesignSystem\", package: \"ios-design-system\")\n    ]\n)\n```\n\n_Supported platforms: iOS 16+, macOS 13+, visionOS 1+_\n\n### Package structure\n\n```\nCatalogApp/               ← Demo app\nSources/DesignSystem/     ← Tokens, SwiftUI components\nTests/DesignSystemTests/  ← Unit tests\n```\n\n## Usage\n\n### Configure environment\n\n```swift\nimport DesignSystem\n\n// Get theme via environment variable\n@Environment(\\.esdsTheme) var theme\n```\n\n### Access tokens in **SwiftUI**\n\n```swift\nstruct ContentView: View {\n    @Environment(\\.esdsTheme) var theme\n\n    var body: some View {\n        VStack {\n            Text(\"Hello\")\n                .foregroundColor(theme.color.text.default)\n                .padding(theme.spacing.medium)\n        }\n        .background(theme.color.background.default)\n    }\n}\n```\n\n### Set theme\n\n```swift\n// In your app\n@main\nstruct MyApp: App {\n    var body: some Scene {\n        WindowGroup {\n            ContentView()\n                .environment(\\.esdsTheme, EsdsTheme.kdrive)\n        }\n    }\n}\n```\n",
+          "summary": "Design Tokens - iOS A comprehensive guide on how to install and consume the Design System ..."
+        }
+      }
+    }
+  }
+}

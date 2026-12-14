@@ -1,0 +1,18 @@
+{
+  "components": {
+    "design-tokens-t2-font--docs": {
+      "id": "design-tokens-t2-font--docs",
+      "name": "design-tokens-t2-font--docs",
+      "docs": {
+        "design-tokens-t2-font--docs": {
+          "id": "design-tokens-t2-font--docs",
+          "name": "Docs",
+          "path": "./src/stories/tokens/t2/font.mdx",
+          "title": "Design Tokens/T2/Font",
+          "content": "import { Meta } from '@storybook/addon-docs/blocks';\nimport T2FontMarkdown from '../../assets/t2-font.md?raw';\nimport DocsMarkdown from '../../../components/docs-markdown.tsx';\n\n<Meta title=\"Design Tokens/T2/Font\" />\n\n# T2 Font Tokens\n\nT2 Font tokens provide semantic typography definitions for fonts and typefaces.\n\n<DocsMarkdown>{T2FontMarkdown}</DocsMarkdown>\n",
+          "summary": "# T2 Font Tokens T2 Font tokens provide semantic typography definitions for fonts and type..."
+        }
+      }
+    }
+  }
+}

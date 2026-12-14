@@ -1,0 +1,72 @@
+{
+  "components": {
+    "components-body": {
+      "id": "components-body",
+      "name": "esds-body",
+      "path": "../../packages/components/src/components/esds-body/esds-body.attr.stories.ts",
+      "stories": {
+        "components-body--default": {
+          "id": "components-body--default",
+          "name": "Default",
+          "snippet": "html`<p\n  ${defineEsdsBodyAttr}\n  esds-body=\"${'md'}\"\n  ?emphasized=\"${false}\"\n>\n  ${'This is a body example'}\n</p>`",
+          "template": [
+            "html`<p\n  ${defineEsdsBodyAttr}\n  esds-body=\"${",
+            {
+              "kind": "code",
+              "arg": "size",
+              "text": "'md'"
+            },
+            "}\"\n  ?emphasized=\"${",
+            {
+              "kind": "code",
+              "arg": "emphasized",
+              "text": "false"
+            },
+            "}\"\n>\n  ${",
+            {
+              "kind": "code",
+              "arg": "text",
+              "text": "'This is a body example'"
+            },
+            "}\n</p>`"
+          ]
+        },
+        "components-body--with-strong-content": {
+          "id": "components-body--with-strong-content",
+          "name": "With Strong Content",
+          "snippet": "html`<p\n  ${defineEsdsBodyAttr}\n  esds-body=\"${'md'}\"\n>\n  This is a body example <strong>with strong content</strong>\n</p>`",
+          "template": [
+            "html`<p\n  ${defineEsdsBodyAttr}\n  esds-body=\"${",
+            {
+              "kind": "code",
+              "arg": "size",
+              "text": "'md'"
+            },
+            "}\"\n>\n  This is a body example <strong>with strong content</strong>\n</p>`"
+          ]
+        },
+        "components-body--all-sizes": {
+          "id": "components-body--all-sizes",
+          "name": "All Sizes",
+          "snippet": "html`\n  ${BODY_SIZES.map((size) => {\n    return html`<p\n      ${defineEsdsBodyAttr}\n      esds-body=\"${size}\"\n      ?emphasized=\"${false}\"\n    >\n      ${'This is a body example'}\n    </p>`;\n  })}\n`",
+          "template": [
+            "html`\n  ${BODY_SIZES.map((size) => {\n    return html`<p\n      ${defineEsdsBodyAttr}\n      esds-body=\"${size}\"\n      ?emphasized=\"${",
+            {
+              "kind": "code",
+              "arg": "emphasized",
+              "text": "false"
+            },
+            "}\"\n    >\n      ${",
+            {
+              "kind": "code",
+              "arg": "text",
+              "text": "'This is a body example'"
+            },
+            "}\n    </p>`;\n  })}\n`"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,18 @@
+{
+  "components": {
+    "designers-guide-components-creating-component-for-token-core--docs": {
+      "id": "designers-guide-components-creating-component-for-token-core--docs",
+      "name": "designers-guide-components-creating-component-for-token-core--docs",
+      "docs": {
+        "designers-guide-components-creating-component-for-token-core--docs": {
+          "id": "designers-guide-components-creating-component-for-token-core--docs",
+          "name": "Docs",
+          "path": "./src/stories/designers-guide/components/for-token-core/creating-component-for-token-core.mdx",
+          "title": "Designers Guide/Components/Creating component for Token Core",
+          "content": "import { Meta } from '@storybook/addon-docs/blocks';\nimport VariantComponentExample from './assets/variant-component-example.png';\n\n<Meta title=\"Designers Guide/Components/Creating component for Token Core\" />\n\n# Creating component for Token Core\n\n## Component with variants\n\nA variant component is one component with several variations — sizes, colors, states… Figma and\ncode express variants differently, so tokens are applied differently on each side. Follow the rules\nbelow to keep the two in sync.\n\n> 👑 **Golden rule**: on Figma, a property that changes with the variant points to a `t2` token; an\n> invariant property points to the component's own `t3` token.\n\n### Example - `kbd` 📐\n\n<img\n  src={VariantComponentExample}\n  alt=\"A .kbd component set with large and medium variants, with the size variant property visible in the Figma properties panel\"\n/>\n\n### Variants in Figma vs code 🔀\n\n- **UX side**: Figma groups the variations into one component through its **variant** feature: the\n  variations live in a single component set and are picked from a select. A variant is chosen\n  explicitly — it is never inherited from context.\n- **Dev side**: code has no variant property. Variations are expressed as **modifiers** (e.g.\n  `kbd-size=\"large\"` → `kbd.font = { body.sm.font.emphasized }`, `kbd-size=\"medium\"` →\n  `kbd.font = { body.xs.font.emphasized }`), applied and inherited by context. Components consume\n  only `t3` tokens (e.g. `kbd.border.width`).\n\n### Which token for which property? 🏷️\n\n#### It changes with the variant (e.g. the `kbd` font size)\n\nPoint to a **`t2` token** — or a `t3` not owned by the component, like a heading/body typography\ntoken. The token holds the value to put inside the modifier, so devs read it directly on Figma.\n\n#### It doesn't change with the variant (e.g. the `kbd` background)\n\nPoint to the **component's own `t3` token** (e.g. `kbd.background.color`). One update fixes every\nvariant at once.\n\n### Checklist ✅\n\n- A property that changes with the variant points to a `t2` token, or to a shared typography `t3`\n- An invariant property points to the component's own `t3` token\n- A component with no variants consumes only its own `t3` tokens\n",
+          "summary": "# Creating component for Token Core ## Component with variants A variant component is one ..."
+        }
+      }
+    }
+  }
+}

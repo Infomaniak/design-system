@@ -1,0 +1,64 @@
+{
+  "components": {
+    "components-badge": {
+      "id": "components-badge",
+      "name": "esds-badge",
+      "path": "../../packages/components/src/components/esds-badge/esds-badge.component.stories.ts",
+      "description": "EsdsBadgeComponent web component.",
+      "summary": "EsdsBadgeComponent component",
+      "jsDocTags": {
+        "summary": [
+          "EsdsBadgeComponent component"
+        ]
+      },
+      "argTypes": {
+        "default-slot": {
+          "name": "default",
+          "description": "Contains the content of the badge.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        }
+      },
+      "apiDescription": "## Slots\n\n- default: Contains the content of the badge.",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "../../packages/components/custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "EsdsBadgeComponent web component.",
+          "name": "EsdsBadgeComponent",
+          "slots": [
+            {
+              "description": "Contains the content of the badge.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "method",
+              "name": "define",
+              "static": true
+            }
+          ],
+          "mixins": [
+            {
+              "name": "SignalWatcher",
+              "package": "@lit-labs/signals"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "esds-badge",
+          "customElement": true,
+          "summary": "EsdsBadgeComponent component"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "components": {
+    "design-tokens-t2-opacity--docs": {
+      "id": "design-tokens-t2-opacity--docs",
+      "name": "design-tokens-t2-opacity--docs",
+      "docs": {
+        "design-tokens-t2-opacity--docs": {
+          "id": "design-tokens-t2-opacity--docs",
+          "name": "Docs",
+          "path": "./src/stories/tokens/t2/opacity.mdx",
+          "title": "Design Tokens/T2/Opacity",
+          "content": "import { Meta } from '@storybook/addon-docs/blocks';\nimport T2OpacityMarkdown from '../../assets/t2-opacity.md?raw';\nimport DocsMarkdown from '../../../components/docs-markdown.tsx';\n\n<Meta title=\"Design Tokens/T2/Opacity\" />\n\n# T2 Opacity Tokens\n\nT2 Opacity tokens provide semantic opacities for elements and components.\n\n<DocsMarkdown>{T2OpacityMarkdown}</DocsMarkdown>\n",
+          "summary": "# T2 Opacity Tokens T2 Opacity tokens provide semantic opacities for elements and componen..."
+        }
+      }
+    }
+  }
+}

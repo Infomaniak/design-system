@@ -1,0 +1,101 @@
+{
+  "components": {
+    "components-body": {
+      "id": "components-body",
+      "name": "esds-body",
+      "path": "../../packages/components/src/components/esds-body/esds-body.attr.stories.ts",
+      "description": "A custom attribute for applying body text styles to elements while preserving native semantics.",
+      "summary": "EsdsBodyAttr custom attribute",
+      "jsDocTags": {
+        "summary": [
+          "EsdsBodyAttr custom attribute"
+        ]
+      },
+      "argTypes": {
+        "--esds-body-margin-block": {
+          "name": "--esds-body-margin-block",
+          "description": "The \"block\" margin to apply to the element (default: 0, only available for p).",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {},
+            "defaultValue": {},
+            "category": "css custom properties"
+          }
+        },
+        "--esds-body-margin-inline": {
+          "name": "--esds-body-margin-inline",
+          "description": "The \"inline\" margin to apply to the element (default: 0, only available for p).",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {},
+            "defaultValue": {},
+            "category": "css custom properties"
+          }
+        }
+      },
+      "apiDescription": "## CSS Custom Properties\n\n- --esds-body-margin-block: The \"block\" margin to apply to the element (default: 0, only available for p).\n- --esds-body-margin-inline: The \"inline\" margin to apply to the element (default: 0, only available for p).",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "../../packages/components/custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "A custom attribute for applying body text styles to elements while preserving native semantics.",
+          "name": "EsdsBodyAttr",
+          "cssProperties": [
+            {
+              "description": "The \"block\" margin to apply to the element (default: 0, only available for p).",
+              "name": "--esds-body-margin-block"
+            },
+            {
+              "description": "The \"inline\" margin to apply to the element (default: 0, only available for p).",
+              "name": "--esds-body-margin-inline"
+            }
+          ],
+          "members": [
+            {
+              "kind": "method",
+              "name": "define",
+              "static": true,
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "{ registry = AttributeRegistry.root }",
+                  "default": "{}",
+                  "type": {
+                    "text": "EsdsBodyAttrDefineOptions"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "#cleanup",
+              "privacy": "private",
+              "type": {
+                "text": "CleanUpFunction | undefined"
+              },
+              "parsedType": {
+                "text": "{  } | undefined"
+              }
+            }
+          ],
+          "superclass": {
+            "name": "CustomAttribute",
+            "module": "/src/helpers/custom-attribute/custom-attribute.ts"
+          },
+          "tagName": "esds-body",
+          "customElement": true,
+          "summary": "EsdsBodyAttr custom attribute"
+        }
+      }
+    }
+  }
+}

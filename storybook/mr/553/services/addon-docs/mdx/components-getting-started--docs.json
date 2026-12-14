@@ -1,0 +1,18 @@
+{
+  "components": {
+    "components-getting-started--docs": {
+      "id": "components-getting-started--docs",
+      "name": "components-getting-started--docs",
+      "docs": {
+        "components-getting-started--docs": {
+          "id": "components-getting-started--docs",
+          "name": "Docs",
+          "path": "./src/stories/components/components-guide.mdx",
+          "title": "Components/Getting Started",
+          "content": "import { Meta } from '@storybook/addon-docs/blocks';\n\n<Meta title=\"Components/Getting Started\" />\n\n<div className=\"welcome-section\">\n  <h1>Components</h1>\n  <p className=\"welcome-description\">\n    Reusable web components built for Infomaniak products. Each component is framework-agnostic and\n    can be used in any project that supports custom elements.\n  </p>\n</div>\n\n## Installation\n\n```bash\nnpm install @infomaniak-design-system/components\n```\n\n## Quick Start\n\nImport and register the components you need. **Call `define()` in your application's entry file** (e.g., `main.ts`) so custom elements are defined before we try to render them:\n\n```ts\nimport { EsdsIconComponent } from '@infomaniak-design-system/components';\n\nEsdsIconComponent.define();\n```\n\nUse it in your HTML or JSX:\n\n```html\n<esds-icon name=\"esds:headset\"></esds-icon>\n```\n\n> Each component may have additional configuration. See the component's documentation for specifics.\n\n## Framework Support\n\nComponents are built as standard Web Components and work in any framework (React, Vue, Angular, vanilla JS, etc.). No additional adapters are required.\n\n### React\n\nImport the components you need from `@infomaniak-design-system/components`, and they are ready to use, with autocompletion.\n\nThe custom attributes (e.g. `esds-button`) are typed on their native host elements instead of as custom element tags, mirroring the runtime validation. In JSX, pass the presence attributes as empty strings — React 19 drops boolean-valued unknown attributes, so the shorthand form would never reach the DOM:\n\n```tsx\n<button\n  esds-button=\"\"\n  square=\"\"\n  data-esds-button-type=\"primary\"\n>\n  Button\n</button>\n```\n\n### Angular\n\nAdd `schemas: [CUSTOM_ELEMENTS_SCHEMA]` to any Angular module or component that uses the Design System components:\n\n```ts\nimport { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';\n\n@Component({\n  // ...\n  schemas: [CUSTOM_ELEMENTS_SCHEMA],\n})\n```\n\n## IDE Support\n\n> ℹ️ IDE support is only needed if your framework does not already provide autocompletion.\n\nThe integration files are shipped in the package. Custom attributes (e.g. `esds-button` on a native `<a>` or `<button>`) are autocompleted on any element, along with their documented modifiers (e.g. `square`, `data-esds-button-type`).\n\n### JetBrains\n\nJetBrains IDEs detect the components automatically through the `web-types` field of the package — no configuration is needed.\n\n### VS Code\n\nIf you don't have one already, create a `.vscode/settings.json` file at the root of your project.\n\nThen add or append the following configuration:\n\n```json\n{\n  \"html.customData\": [\n    \"./node_modules/@infomaniak-design-system/components/vscode.html-custom-data.json\"\n  ],\n  \"css.customData\": [\n    \"./node_modules/@infomaniak-design-system/components/vscode.css-custom-data.json\"\n  ]\n}\n```\n",
+          "summary": "Components Reusable web components built for Infomaniak products. Each component is framew..."
+        }
+      }
+    }
+  }
+}

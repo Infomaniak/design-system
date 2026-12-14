@@ -1,0 +1,186 @@
+{
+  "components": {
+    "components-avatar": {
+      "id": "components-avatar",
+      "name": "esds-avatar",
+      "path": "../../packages/components/src/components/esds-avatar/esds-avatar.component.stories.ts",
+      "stories": {
+        "components-avatar--default": {
+          "id": "components-avatar--default",
+          "name": "Default",
+          "snippet": "html`<esds-avatar\n  data-esds-avatar-size=${ifDefined('extra-large')}\n  shape=\"${ifDefined('circle')}\"\n  image=\"${ifDefined(AVATAR_STORY_IMAGE)}\"\n  icon=\"${ifDefined(undefined)}\"\n  initials=\"${ifDefined(undefined)}\"\n></esds-avatar>`",
+          "template": [
+            "html`<esds-avatar\n  data-esds-avatar-size=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "size",
+              "text": "'extra-large'"
+            },
+            ")}\n  shape=\"${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "shape",
+              "text": "'circle'"
+            },
+            ")}\"\n  image=\"${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "image",
+              "text": "AVATAR_STORY_IMAGE"
+            },
+            ")}\"\n  icon=\"${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "icon",
+              "text": "undefined"
+            },
+            ")}\"\n  initials=\"${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "initials",
+              "text": "undefined"
+            },
+            ")}\"\n></esds-avatar>`"
+          ]
+        },
+        "components-avatar--with-image": {
+          "id": "components-avatar--with-image",
+          "name": "With Image",
+          "snippet": "html`<esds-avatar\n  data-esds-avatar-size=${ifDefined('extra-large')}\n  shape=\"${ifDefined('circle')}\"\n  image=\"${AVATAR_STORY_IMAGE}\"\n></esds-avatar>`",
+          "template": [
+            "html`<esds-avatar\n  data-esds-avatar-size=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "size",
+              "text": "'extra-large'"
+            },
+            ")}\n  shape=\"${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "shape",
+              "text": "'circle'"
+            },
+            ")}\"\n  image=\"${AVATAR_STORY_IMAGE}\"\n></esds-avatar>`"
+          ]
+        },
+        "components-avatar--with-initials": {
+          "id": "components-avatar--with-initials",
+          "name": "With Initials",
+          "snippet": "html`<esds-avatar\n  data-esds-avatar-size=${ifDefined('extra-large')}\n  shape=\"${ifDefined('circle')}\"\n  initials=\"AB\"\n></esds-avatar>`",
+          "template": [
+            "html`<esds-avatar\n  data-esds-avatar-size=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "size",
+              "text": "'extra-large'"
+            },
+            ")}\n  shape=\"${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "shape",
+              "text": "'circle'"
+            },
+            ")}\"\n  initials=\"AB\"\n></esds-avatar>`"
+          ]
+        },
+        "components-avatar--with-icon": {
+          "id": "components-avatar--with-icon",
+          "name": "With Icon",
+          "snippet": "html`<esds-avatar\n  data-esds-avatar-size=${ifDefined('extra-large')}\n  shape=\"${ifDefined('circle')}\"\n  icon=\"esds:calendar-user\"\n></esds-avatar>`",
+          "template": [
+            "html`<esds-avatar\n  data-esds-avatar-size=${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "size",
+              "text": "'extra-large'"
+            },
+            ")}\n  shape=\"${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "shape",
+              "text": "'circle'"
+            },
+            ")}\"\n  icon=\"esds:calendar-user\"\n></esds-avatar>`"
+          ]
+        },
+        "components-avatar--image-fallback": {
+          "id": "components-avatar--image-fallback",
+          "name": "Image Fallback",
+          "snippet": "html`\n  <style>\n    .avatars-container {\n      display: flex;\n      align-items: center;\n      justify-content: start;\n      gap: 24px;\n    }\n  </style>\n  <div class=\"avatars-container\">\n    <!-- the image fails to load, falling back to the initials -->\n    <esds-avatar\n      data-esds-avatar-size=\"${'extra-large'}\"\n      shape=\"${ifDefined('circle')}\"\n      image=\"data:image/png;base64,aW52YWxpZA==\"\n      initials=\"AB\"\n    ></esds-avatar>\n    <!-- the image fails to load, falling back to the icon -->\n    <esds-avatar\n      data-esds-avatar-size=\"${'extra-large'}\"\n      shape=\"${ifDefined('circle')}\"\n      image=\"data:image/png;base64,aW52YWxpZA==\"\n      icon=\"esds:calendar-user\"\n    ></esds-avatar>\n    <!-- the image fails to load, falling back to the default user icon -->\n    <esds-avatar\n      data-esds-avatar-size=\"${'extra-large'}\"\n      shape=\"${ifDefined('circle')}\"\n      image=\"data:image/png;base64,aW52YWxpZA==\"\n    ></esds-avatar>\n  </div>\n`",
+          "template": [
+            "html`\n  <style>\n    .avatars-container {\n      display: flex;\n      align-items: center;\n      justify-content: start;\n      gap: 24px;\n    }\n  </style>\n  <div class=\"avatars-container\">\n    <!-- the image fails to load, falling back to the initials -->\n    <esds-avatar\n      data-esds-avatar-size=\"${",
+            {
+              "kind": "code",
+              "arg": "size",
+              "text": "'extra-large'"
+            },
+            "}\"\n      shape=\"${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "shape",
+              "text": "'circle'"
+            },
+            ")}\"\n      image=\"data:image/png;base64,aW52YWxpZA==\"\n      initials=\"AB\"\n    ></esds-avatar>\n    <!-- the image fails to load, falling back to the icon -->\n    <esds-avatar\n      data-esds-avatar-size=\"${",
+            {
+              "kind": "code",
+              "arg": "size",
+              "text": "'extra-large'"
+            },
+            "}\"\n      shape=\"${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "shape",
+              "text": "'circle'"
+            },
+            ")}\"\n      image=\"data:image/png;base64,aW52YWxpZA==\"\n      icon=\"esds:calendar-user\"\n    ></esds-avatar>\n    <!-- the image fails to load, falling back to the default user icon -->\n    <esds-avatar\n      data-esds-avatar-size=\"${",
+            {
+              "kind": "code",
+              "arg": "size",
+              "text": "'extra-large'"
+            },
+            "}\"\n      shape=\"${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "shape",
+              "text": "'circle'"
+            },
+            ")}\"\n      image=\"data:image/png;base64,aW52YWxpZA==\"\n    ></esds-avatar>\n  </div>\n`"
+          ]
+        },
+        "components-avatar--all-sizes": {
+          "id": "components-avatar--all-sizes",
+          "name": "All Sizes",
+          "snippet": "html`\n  <style>\n    .avatars-container {\n      display: flex;\n      align-items: center;\n      justify-content: start;\n      gap: 24px;\n    }\n  </style>\n  <div class=\"avatars-container\">\n    ${AVATAR_SIZES.map(\n      (variant) => html`\n        <esds-avatar\n          data-esds-avatar-size=\"${variant}\"\n          shape=\"${ifDefined('circle')}\"\n          image=\"${ifDefined(undefined)}\"\n          icon=\"${ifDefined(undefined)}\"\n          initials=\"${ifDefined(undefined)}\"\n        ></esds-avatar>\n      `,\n    )}\n  </div>\n`",
+          "template": [
+            "html`\n  <style>\n    .avatars-container {\n      display: flex;\n      align-items: center;\n      justify-content: start;\n      gap: 24px;\n    }\n  </style>\n  <div class=\"avatars-container\">\n    ${AVATAR_SIZES.map(\n      (variant) => html`\n        <esds-avatar\n          data-esds-avatar-size=\"${variant}\"\n          shape=\"${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "shape",
+              "text": "'circle'"
+            },
+            ")}\"\n          image=\"${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "image",
+              "text": "undefined"
+            },
+            ")}\"\n          icon=\"${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "icon",
+              "text": "undefined"
+            },
+            ")}\"\n          initials=\"${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "initials",
+              "text": "undefined"
+            },
+            ")}\"\n        ></esds-avatar>\n      `,\n    )}\n  </div>\n`"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

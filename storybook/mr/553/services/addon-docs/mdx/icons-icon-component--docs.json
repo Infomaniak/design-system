@@ -1,0 +1,18 @@
+{
+  "components": {
+    "icons-icon-component--docs": {
+      "id": "icons-icon-component--docs",
+      "name": "icons-icon-component--docs",
+      "docs": {
+        "icons-icon-component--docs": {
+          "id": "icons-icon-component--docs",
+          "name": "Docs",
+          "path": "./src/stories/icons/icon-component.mdx",
+          "title": "Icons/Icon Component",
+          "content": "import { Meta } from '@storybook/addon-docs/blocks';\n\n<Meta title=\"Icons/Icon Component\" />\n\n# Icon Component\n\nFor full documentation of the `esds-icon` web component, see:\n\n[Components/esds-icon](./?path=/docs/components-icon--docs)\n",
+          "summary": "# Icon Component For full documentation of the `esds-icon` web component, see: [Components..."
+        }
+      }
+    }
+  }
+}

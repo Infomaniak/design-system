@@ -1,0 +1,18 @@
+{
+  "components": {
+    "design-tokens-t2-blur--docs": {
+      "id": "design-tokens-t2-blur--docs",
+      "name": "design-tokens-t2-blur--docs",
+      "docs": {
+        "design-tokens-t2-blur--docs": {
+          "id": "design-tokens-t2-blur--docs",
+          "name": "Docs",
+          "path": "./src/stories/tokens/t2/blur.mdx",
+          "title": "Design Tokens/T2/Blur",
+          "content": "import { Meta } from '@storybook/addon-docs/blocks';\nimport T2BlurMarkdown from '../../assets/t2-blur.md?raw';\nimport DocsMarkdown from '../../../components/docs-markdown.tsx';\n\n<Meta title=\"Design Tokens/T2/Blur\" />\n\n# T2 Blur Tokens\n\nT2 Blur tokens provide semantic blur style definitions for elements and components.\n\n<DocsMarkdown>{T2BlurMarkdown}</DocsMarkdown>\n",
+          "summary": "# T2 Blur Tokens T2 Blur tokens provide semantic blur style definitions for elements and c..."
+        }
+      }
+    }
+  }
+}

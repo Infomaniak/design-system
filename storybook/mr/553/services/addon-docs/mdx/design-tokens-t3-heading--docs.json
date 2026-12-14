@@ -1,0 +1,18 @@
+{
+  "components": {
+    "design-tokens-t3-heading--docs": {
+      "id": "design-tokens-t3-heading--docs",
+      "name": "design-tokens-t3-heading--docs",
+      "docs": {
+        "design-tokens-t3-heading--docs": {
+          "id": "design-tokens-t3-heading--docs",
+          "name": "Docs",
+          "path": "./src/stories/tokens/t3/heading.mdx",
+          "title": "Design Tokens/T3/Heading",
+          "content": "import { Meta } from '@storybook/addon-docs/blocks';\nimport T3HeadingMarkdown from '../../assets/t3-heading.md?raw';\nimport DocsMarkdown from '../../../components/docs-markdown.tsx';\n\n<Meta title=\"Design Tokens/T3/Heading\" />\n\n# T3 Heading Tokens\n\n<DocsMarkdown>{T3HeadingMarkdown}</DocsMarkdown>\n",
+          "summary": "# T3 Heading Tokens"
+        }
+      }
+    }
+  }
+}

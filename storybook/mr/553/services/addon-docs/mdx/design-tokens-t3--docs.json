@@ -1,0 +1,18 @@
+{
+  "components": {
+    "design-tokens-t3--docs": {
+      "id": "design-tokens-t3--docs",
+      "name": "design-tokens-t3--docs",
+      "docs": {
+        "design-tokens-t3--docs": {
+          "id": "design-tokens-t3--docs",
+          "name": "Docs",
+          "path": "./src/stories/tokens/t3.mdx",
+          "title": "Design Tokens/T3",
+          "content": "import { Meta } from '@storybook/addon-docs/blocks';\n\n<Meta title=\"Design Tokens/T3\" />\n\n# T3 Component Tokens\n\n## What are T3 Tokens?\n\nT3 tokens are component-specific design tokens that reference T1 (primitive) and T2 (semantic) values. They define visual properties for specific components.\n\n### Characteristics:\n\n- **Component-specific**: Named after a specific component\n- **Reference T1 and T2**: Points to lower tier tokens\n- **Modifiers**: Modifiers could override T3 tokens to adapt to a specific use cases\n- **Single component usage**: Used by one specific component\n- **Different variants**: Supports component states (hover, active, disabled)\n\n### Examples:\n\n- `button.background.hover` using `color.background.primary.hover`\n- `card.padding` using `spacing.section.medium`\n\n### Token Categories in T3:\n\n<Table\n  headers={['Category', 'Description']}\n  rows={[\n    [<a href=\"./?path=/docs/design-tokens-t3-avatar--docs\">Avatar</a>, 'Avatar component tokens'],\n    [<a href=\"./?path=/docs/design-tokens-t3-badge--docs\">Badge</a>, 'Badge component tokens'],\n    [<a href=\"./?path=/docs/design-tokens-t3-body--docs\">Body</a>, 'Body component styles'],\n    [<a href=\"./?path=/docs/design-tokens-t3-button--docs\">Button</a>, 'Button component tokens'],\n    [\n      <a href=\"./?path=/docs/design-tokens-t3-heading--docs\">Heading</a>,\n      'Heading component styles',\n    ],\n    [<a href=\"./?path=/docs/design-tokens-t3-kbd--docs\">Kbd</a>, 'Kbd component tokens'],\n    [\n      <a href=\"./?path=/docs/design-tokens-t3-separator--docs\">Separator</a>,\n      'Separator component tokens',\n    ],\n    [\n      <a href=\"./?path=/docs/design-tokens-t3-text-link--docs\">Text Link</a>,\n      'Text Link component tokens',\n    ],\n  ]}\n/>\n",
+          "summary": "# T3 Component Tokens ## What are T3 Tokens? T3 tokens are component-specific design token..."
+        }
+      }
+    }
+  }
+}

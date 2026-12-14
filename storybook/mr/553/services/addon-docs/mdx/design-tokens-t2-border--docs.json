@@ -1,0 +1,18 @@
+{
+  "components": {
+    "design-tokens-t2-border--docs": {
+      "id": "design-tokens-t2-border--docs",
+      "name": "design-tokens-t2-border--docs",
+      "docs": {
+        "design-tokens-t2-border--docs": {
+          "id": "design-tokens-t2-border--docs",
+          "name": "Docs",
+          "path": "./src/stories/tokens/t2/border.mdx",
+          "title": "Design Tokens/T2/Border",
+          "content": "import { Meta } from '@storybook/addon-docs/blocks';\nimport T2BorderMarkdown from '../../assets/t2-border.md?raw';\nimport DocsMarkdown from '../../../components/docs-markdown.tsx';\n\n<Meta title=\"Design Tokens/T2/Border\" />\n\n# T2 Border Tokens\n\nT2 Border tokens provide semantic border style definitions for elements and components.\n\n<DocsMarkdown>{T2BorderMarkdown}</DocsMarkdown>\n",
+          "summary": "# T2 Border Tokens T2 Border tokens provide semantic border style definitions for elements..."
+        }
+      }
+    }
+  }
+}

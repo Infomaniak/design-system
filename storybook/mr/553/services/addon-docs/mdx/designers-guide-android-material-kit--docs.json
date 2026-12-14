@@ -1,0 +1,18 @@
+{
+  "components": {
+    "designers-guide-android-material-kit--docs": {
+      "id": "designers-guide-android-material-kit--docs",
+      "name": "designers-guide-android-material-kit--docs",
+      "docs": {
+        "designers-guide-android-material-kit--docs": {
+          "id": "designers-guide-android-material-kit--docs",
+          "name": "Docs",
+          "path": "./src/stories/designers-guide/android/material-kit/material-kit.mdx",
+          "title": "Designers Guide/Android/Material Kit",
+          "content": "import { Meta } from '@storybook/addon-docs/blocks';\nimport MaterialStep1 from './assets/material-step1.png';\nimport MaterialStep2 from './assets/material-step2.png';\nimport MaterialStep3 from './assets/material-step3.png';\n\n<Meta title=\"Designers Guide/Android/Material Kit\" />\n\n# Material kit 🤖\n\n**The figma kit includes:**\n\n- Material Tokens\n- Native components\n- System icons embedded within native components\n\n**[Figma file](https://www.figma.com/design/r4D2DKWIyzVoigyiTh16Hh/Edelweiss---Material-Kit?m=auto&t=6Praqzvd4yFcNUmT-6)**\n\n---\n\n### 1. Add the kit to your file\n\n<img\n  src={MaterialStep1}\n  alt=\"Add the kit to your file\"\n/>\n\n### 2. Insert any component you need to your file\n\n<img\n  src={MaterialStep2}\n  alt=\"Insert any component you need to your file\"\n/>\n\n### 3. Add the following Appearance settings on the components\n\n<img\n  src={MaterialStep3}\n  alt=\"Appearance settings on the components\"\n/>\n\n- **Theme:** Switch between light and dark mode.\n- **Product:** Switch the accent color between products (Infomaniak, Calendar…).\n",
+          "summary": "# Material kit 🤖 **The figma kit includes:** - Material Tokens - Native components - Syst..."
+        }
+      }
+    }
+  }
+}

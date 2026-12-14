@@ -1,0 +1,18 @@
+{
+  "components": {
+    "design-tokens-t1--docs": {
+      "id": "design-tokens-t1--docs",
+      "name": "design-tokens-t1--docs",
+      "docs": {
+        "design-tokens-t1--docs": {
+          "id": "design-tokens-t1--docs",
+          "name": "Docs",
+          "path": "./src/stories/tokens/t1.mdx",
+          "title": "Design Tokens/T1",
+          "content": "import { Meta } from '@storybook/addon-docs/blocks';\n\n<Meta title=\"Design Tokens/T1\" />\n\n# T1 Primitive Tokens\n\n## What are T1 Tokens?\n\nT1 tokens are the foundational design tokens that define the raw values of your design system. These are the base values that don't reference other tokens.\n\n### Characteristics:\n\n- **Base values**: Colors, spacing, shadows, etc.\n- **No references**: They contain actual values (hex colors, pixel dimensions)\n- **Platform agnostic**: Represent the design intent without assumptions about usage\n- **Source of truth**: Other tiers reference these values\n\n### Token Categories in T1:\n\n<Table\n  headers={['Category', 'Description']}\n  rows={[\n    [<a href=\"./?path=/docs/design-tokens-t1-blur--docs\">Blur</a>, 'Background blur effects'],\n    [\n      <a href=\"./?path=/docs/design-tokens-t1-border-width--docs\">Border Width</a>,\n      'Border thickness values',\n    ],\n    [\n      <a href=\"./?path=/docs/design-tokens-t1-breakpoint--docs\">Breakpoint</a>,\n      'Responsive breakpoints',\n    ],\n    [<a href=\"./?path=/docs/design-tokens-t1-color--docs\">Color</a>, 'Color palette'],\n    [<a href=\"./?path=/docs/design-tokens-t1-dimension--docs\">Dimension</a>, 'Dimension values'],\n    [<a href=\"./?path=/docs/design-tokens-t1-font--docs\">Font</a>, 'Typography tokens'],\n    [<a href=\"./?path=/docs/design-tokens-t1-opacity--docs\">Opacity</a>, 'Opacity values'],\n    [<a href=\"./?path=/docs/design-tokens-t1-radius--docs\">Radius</a>, 'Border radius values'],\n    [<a href=\"./?path=/docs/design-tokens-t1-ratio--docs\">Ratio</a>, 'Aspect ratios'],\n    [<a href=\"./?path=/docs/design-tokens-t1-spacing--docs\">Spacing</a>, 'Spacing values'],\n  ]}\n/>\n",
+          "summary": "# T1 Primitive Tokens ## What are T1 Tokens? T1 tokens are the foundational design tokens ..."
+        }
+      }
+    }
+  }
+}

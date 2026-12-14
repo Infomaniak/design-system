@@ -1,0 +1,134 @@
+{
+  "components": {
+    "components-avatar-avatar-button": {
+      "id": "components-avatar-avatar-button",
+      "name": "esds-avatar-button",
+      "path": "../../packages/components/src/components/esds-avatar/esds-avatar-button/esds-avatar-button.attr.stories.ts",
+      "stories": {
+        "components-avatar-avatar-button--default": {
+          "id": "components-avatar-avatar-button--default",
+          "name": "Default",
+          "snippet": "html`\n  <button\n    ${defineEsdsAvatarButtonAttr}\n    esds-avatar-button\n    type=\"button\"\n    data-esds-avatar-size=\"${'extra-large'}\"\n    ?disabled=${false}\n  >\n    <esds-avatar\n      shape=\"${ifDefined('circle')}\"\n      image=\"${ifDefined(AVATAR_STORY_IMAGE)}\"\n      icon=\"${ifDefined('')}\"\n      initials=\"${ifDefined('')}\"\n    ></esds-avatar>\n  </button>\n`",
+          "template": [
+            "html`\n  <button\n    ${defineEsdsAvatarButtonAttr}\n    esds-avatar-button\n    type=\"button\"\n    data-esds-avatar-size=\"${",
+            {
+              "kind": "code",
+              "arg": "size",
+              "text": "'extra-large'"
+            },
+            "}\"\n    ?disabled=${",
+            {
+              "kind": "code",
+              "arg": "disabled",
+              "text": "false"
+            },
+            "}\n  >\n    <esds-avatar\n      shape=\"${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "shape",
+              "text": "'circle'"
+            },
+            ")}\"\n      image=\"${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "image",
+              "text": "AVATAR_STORY_IMAGE"
+            },
+            ")}\"\n      icon=\"${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "icon",
+              "text": "''"
+            },
+            ")}\"\n      initials=\"${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "initials",
+              "text": "''"
+            },
+            ")}\"\n    ></esds-avatar>\n  </button>\n`"
+          ]
+        },
+        "components-avatar-avatar-button--with-image": {
+          "id": "components-avatar-avatar-button--with-image",
+          "name": "With Image",
+          "snippet": "html`\n  <button\n    ${defineEsdsAvatarButtonAttr}\n    esds-avatar-button\n    type=\"button\"\n    data-esds-avatar-size=\"${'extra-large'}\"\n    ?disabled=${false}\n  >\n    <esds-avatar\n      shape=\"${ifDefined('circle')}\"\n      image=\"${AVATAR_STORY_IMAGE}\"\n    ></esds-avatar>\n  </button>\n`",
+          "template": [
+            "html`\n  <button\n    ${defineEsdsAvatarButtonAttr}\n    esds-avatar-button\n    type=\"button\"\n    data-esds-avatar-size=\"${",
+            {
+              "kind": "code",
+              "arg": "size",
+              "text": "'extra-large'"
+            },
+            "}\"\n    ?disabled=${",
+            {
+              "kind": "code",
+              "arg": "disabled",
+              "text": "false"
+            },
+            "}\n  >\n    <esds-avatar\n      shape=\"${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "shape",
+              "text": "'circle'"
+            },
+            ")}\"\n      image=\"${AVATAR_STORY_IMAGE}\"\n    ></esds-avatar>\n  </button>\n`"
+          ]
+        },
+        "components-avatar-avatar-button--with-initials": {
+          "id": "components-avatar-avatar-button--with-initials",
+          "name": "With Initials",
+          "snippet": "html`\n  <button\n    ${defineEsdsAvatarButtonAttr}\n    esds-avatar-button\n    type=\"button\"\n    data-esds-avatar-size=\"${'extra-large'}\"\n    ?disabled=${false}\n  >\n    <esds-avatar\n      shape=\"${ifDefined('circle')}\"\n      initials=\"AB\"\n    ></esds-avatar>\n  </button>\n`",
+          "template": [
+            "html`\n  <button\n    ${defineEsdsAvatarButtonAttr}\n    esds-avatar-button\n    type=\"button\"\n    data-esds-avatar-size=\"${",
+            {
+              "kind": "code",
+              "arg": "size",
+              "text": "'extra-large'"
+            },
+            "}\"\n    ?disabled=${",
+            {
+              "kind": "code",
+              "arg": "disabled",
+              "text": "false"
+            },
+            "}\n  >\n    <esds-avatar\n      shape=\"${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "shape",
+              "text": "'circle'"
+            },
+            ")}\"\n      initials=\"AB\"\n    ></esds-avatar>\n  </button>\n`"
+          ]
+        },
+        "components-avatar-avatar-button--with-icon": {
+          "id": "components-avatar-avatar-button--with-icon",
+          "name": "With Icon",
+          "snippet": "html`\n  <button\n    ${defineEsdsAvatarButtonAttr}\n    esds-avatar-button\n    type=\"button\"\n    data-esds-avatar-size=\"${'extra-large'}\"\n    ?disabled=${false}\n  >\n    <esds-avatar\n      shape=\"${ifDefined('circle')}\"\n      icon=\"esds:calendar-user\"\n    ></esds-avatar>\n  </button>\n`",
+          "template": [
+            "html`\n  <button\n    ${defineEsdsAvatarButtonAttr}\n    esds-avatar-button\n    type=\"button\"\n    data-esds-avatar-size=\"${",
+            {
+              "kind": "code",
+              "arg": "size",
+              "text": "'extra-large'"
+            },
+            "}\"\n    ?disabled=${",
+            {
+              "kind": "code",
+              "arg": "disabled",
+              "text": "false"
+            },
+            "}\n  >\n    <esds-avatar\n      shape=\"${ifDefined(",
+            {
+              "kind": "code",
+              "arg": "shape",
+              "text": "'circle'"
+            },
+            ")}\"\n      icon=\"esds:calendar-user\"\n    ></esds-avatar>\n  </button>\n`"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

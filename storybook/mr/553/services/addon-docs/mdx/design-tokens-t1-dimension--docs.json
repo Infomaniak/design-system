@@ -1,0 +1,18 @@
+{
+  "components": {
+    "design-tokens-t1-dimension--docs": {
+      "id": "design-tokens-t1-dimension--docs",
+      "name": "design-tokens-t1-dimension--docs",
+      "docs": {
+        "design-tokens-t1-dimension--docs": {
+          "id": "design-tokens-t1-dimension--docs",
+          "name": "Docs",
+          "path": "./src/stories/tokens/t1/dimension.mdx",
+          "title": "Design Tokens/T1/Dimension",
+          "content": "import { Meta } from '@storybook/addon-docs/blocks';\nimport T1DimensionMarkdown from '../../assets/t1-dimension.md?raw';\nimport DocsMarkdown from '../../../components/docs-markdown.tsx';\n\n<Meta title=\"Design Tokens/T1/Dimension\" />\n\n# T1 Dimension Tokens\n\n<DocsMarkdown>{T1DimensionMarkdown}</DocsMarkdown>\n",
+          "summary": "# T1 Dimension Tokens"
+        }
+      }
+    }
+  }
+}

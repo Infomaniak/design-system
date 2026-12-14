@@ -1,0 +1,18 @@
+{
+  "components": {
+    "ai-llms--docs": {
+      "id": "ai-llms--docs",
+      "name": "ai-llms--docs",
+      "docs": {
+        "ai-llms--docs": {
+          "id": "ai-llms--docs",
+          "name": "Docs",
+          "path": "./src/stories/ai-llms.mdx",
+          "title": "AI & LLMs",
+          "content": "import { Meta } from '@storybook/addon-docs/blocks';\n\n<Meta title=\"AI & LLMs\" />\n\n# AI & LLMs\n\nThe design system publishes machine-readable resources so AI agents, coding assistants and LLMs\ncan consume accurate, up-to-date documentation:\n\n- [llms.txt](./llms.txt) — lightweight index and router: global coding rules plus categorized\n  links to every documentation page. Start here for agent discovery.\n- [llms-full.txt](./llms-full.txt) — the complete documentation in a single file (includes\n  DESIGN.md), for one-shot ingestion (Cursor `@Docs`, RAG pipelines, chat uploads).\n- [DESIGN.md](./DESIGN.md) — machine-readable token reference generated from our token\n  definitions, in a format optimized for AI consumption.\n",
+          "summary": "# AI & LLMs The design system publishes machine-readable resources so AI agents, coding as..."
+        }
+      }
+    }
+  }
+}

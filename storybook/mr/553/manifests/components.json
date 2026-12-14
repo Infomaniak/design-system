@@ -1,0 +1,141 @@
+{
+  "v": 1,
+  "components": {
+    "components-avatar": {
+      "id": "components-avatar",
+      "name": "esds-avatar",
+      "description": "EsdsAvatarComponent web component.",
+      "summary": "EsdsAvatarComponent component",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-avatar.json#/components/components-avatar"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-avatar.json#/components/components-avatar"
+      }
+    },
+    "components-avatar-avatar-button": {
+      "id": "components-avatar-avatar-button",
+      "name": "esds-avatar-button",
+      "description": "A custom attribute for styling avatar buttons while preserving native anchor behavior.",
+      "summary": "Avatar Button attribute",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-avatar-avatar-button.json#/components/components-avatar-avatar-button"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-avatar-avatar-button.json#/components/components-avatar-avatar-button"
+      }
+    },
+    "components-avatar-avatar-group": {
+      "id": "components-avatar-avatar-group",
+      "name": "esds-avatar-group",
+      "description": "EsdsAvatarGroupComponent web component.",
+      "summary": "EsdsAvatarGroupComponent component",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-avatar-avatar-group.json#/components/components-avatar-avatar-group"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-avatar-avatar-group.json#/components/components-avatar-avatar-group"
+      }
+    },
+    "components-badge": {
+      "id": "components-badge",
+      "name": "esds-badge",
+      "description": "EsdsBadgeComponent web component.",
+      "summary": "EsdsBadgeComponent component",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-badge.json#/components/components-badge"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-badge.json#/components/components-badge"
+      }
+    },
+    "components-body": {
+      "id": "components-body",
+      "name": "esds-body",
+      "description": "A custom attribute for applying body text styles to elements while preserving native semantics.",
+      "summary": "EsdsBodyAttr custom attribute",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-body.json#/components/components-body"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-body.json#/components/components-body"
+      }
+    },
+    "components-button": {
+      "id": "components-button",
+      "name": "esds-button",
+      "description": "A custom attribute for styling buttons while preserving native anchor behavior.\n\nThe element's native semantics are never overridden: no `role` is set (an `<a href>`\nkeeps its implicit `link` role), and an author-defined accessible name is preserved.",
+      "summary": "Button attribute",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-button.json#/components/components-button"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-button.json#/components/components-button"
+      }
+    },
+    "components-heading": {
+      "id": "components-heading",
+      "name": "esds-heading",
+      "description": "A custom attribute for styling headings (h1..h6) while preserving native semantics.",
+      "summary": "EsdsHeadingAttr custom attribute",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-heading.json#/components/components-heading"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-heading.json#/components/components-heading"
+      }
+    },
+    "components-icon": {
+      "id": "components-icon",
+      "name": "esds-icon",
+      "description": "Web component for displaying icons from the Infomaniak Design System icon library.",
+      "summary": "Icon component",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-icon.json#/components/components-icon"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-icon.json#/components/components-icon"
+      }
+    },
+    "components-kbd": {
+      "id": "components-kbd",
+      "name": "esds-kbd",
+      "description": "A custom attribute for styling keyboard keys while preserving native semantics.",
+      "summary": "Kbd attribute",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-kbd.json#/components/components-kbd"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-kbd.json#/components/components-kbd"
+      }
+    },
+    "components-separator": {
+      "id": "components-separator",
+      "name": "esds-separator",
+      "description": "Separator component that divides content horizontally or vertically.\n\nUnlike the native `<hr>` element, it supports vertical orientation.\n\nUse this component for interface layouts (menus, toolbars, forms, card sections...).",
+      "summary": "Separator component",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-separator.json#/components/components-separator"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-separator.json#/components/components-separator"
+      }
+    },
+    "components-text-link": {
+      "id": "components-text-link",
+      "name": "esds-text-link",
+      "description": "A custom attribute for styling links while preserving native anchor behavior.",
+      "summary": "Link attribute",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-text-link.json#/components/components-text-link"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-text-link.json#/components/components-text-link"
+      }
+    }
+  },
+  "meta": {
+    "docgen": "custom-elements-manifest",
+    "durationMs": 0
+  }
+}

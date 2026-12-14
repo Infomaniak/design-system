@@ -1,0 +1,18 @@
+{
+  "components": {
+    "designers-guide-android-hct-tonal-palette--docs": {
+      "id": "designers-guide-android-hct-tonal-palette--docs",
+      "name": "designers-guide-android-hct-tonal-palette--docs",
+      "docs": {
+        "designers-guide-android-hct-tonal-palette--docs": {
+          "id": "designers-guide-android-hct-tonal-palette--docs",
+          "name": "Docs",
+          "path": "./src/stories/designers-guide/android/hct-tonal-palette.mdx",
+          "title": "Designers Guide/Android/HCT Tonal Palette",
+          "content": "import { Meta } from '@storybook/addon-docs/blocks';\nimport HctPaletteGenerator from '../../../components/HctPaletteGenerator.tsx';\n\n<Meta title=\"Designers Guide/Android/HCT Tonal Palette\" />\n\n# HCT Tonal Palette\n\nGenerates the tonal palette of a color in the\n[HCT color space](https://m3.material.io/blog/science-of-color-design) (Hue, Chroma, Tone), the\none used by Material Design 3. The hue and chroma of the source color are kept, only the tone\n(perceived lightness, from `0` = black to `100` = white) changes.\n\n1. Enter or pick the **base color**.\n2. Adjust the **tones** to generate if needed.\n3. Click a color to copy its HEX, or **Copy output** to copy the whole `tone  #HEX` list.\n\nThe **output background** only changes the preview, to check the swatches against a light or dark\nsurface.\n\n<HctPaletteGenerator />\n",
+          "summary": "# HCT Tonal Palette Generates the tonal palette of a color in the [HCT color space](https:..."
+        }
+      }
+    }
+  }
+}

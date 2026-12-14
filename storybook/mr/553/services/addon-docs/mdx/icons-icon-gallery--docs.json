@@ -1,0 +1,17 @@
+{
+  "components": {
+    "icons-icon-gallery--docs": {
+      "id": "icons-icon-gallery--docs",
+      "name": "icons-icon-gallery--docs",
+      "docs": {
+        "icons-icon-gallery--docs": {
+          "id": "icons-icon-gallery--docs",
+          "name": "Docs",
+          "path": "./src/stories/icons/icon-gallery.mdx",
+          "title": "Icons/Icon Gallery",
+          "content": "import { Meta } from '@storybook/addon-docs/blocks';\nimport IconGallery from '../../components/IconGallery.tsx';\nimport { IconGalleryErrorBoundary } from '../../components/IconGalleryErrorBoundary.tsx';\n\n<Meta title=\"Icons/Icon Gallery\" />\n\n<IconGalleryErrorBoundary>\n  <IconGallery />\n</IconGalleryErrorBoundary>\n"
+        }
+      }
+    }
+  }
+}

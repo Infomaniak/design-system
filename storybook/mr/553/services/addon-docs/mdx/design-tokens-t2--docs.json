@@ -1,0 +1,18 @@
+{
+  "components": {
+    "design-tokens-t2--docs": {
+      "id": "design-tokens-t2--docs",
+      "name": "design-tokens-t2--docs",
+      "docs": {
+        "design-tokens-t2--docs": {
+          "id": "design-tokens-t2--docs",
+          "name": "Docs",
+          "path": "./src/stories/tokens/t2.mdx",
+          "title": "Design Tokens/T2",
+          "content": "import { Meta } from '@storybook/addon-docs/blocks';\n\n<Meta title=\"Design Tokens/T2\" />\n\n# T2 Semantic Tokens\n\n## What are T2 Tokens?\n\nT2 tokens are semantic design tokens that reference T1 (primitive) values. They define aliases and common names to abstract the T1 tokens.\n\n### Characteristics:\n\n- **Purpose-driven naming**: Named by what they do, not what they are\n- **Resolve to T1 values**: Point to primitive tokens for actual values\n- **Modifiers**: Modifiers could override T2 tokens to adapt to a specific use cases\n- **Cross-component usage**: Used by multiple components\n- **Design patterns**: Semantic layer ensures consistent usage\n\n### Examples:\n\n- `color.background.primary` instead of `color.blue.500`\n- `spacing.section.large` instead of `spacing.32`\n\n### Token Categories in T2:\n\n<Table\n  headers={['Category', 'Description']}\n  rows={[\n    [<a href=\"./?path=/docs/design-tokens-t2-blur--docs\">Blur</a>, 'Semantic blur styles'],\n    [<a href=\"./?path=/docs/design-tokens-t2-border--docs\">Border</a>, 'Semantic border styles'],\n    [<a href=\"./?path=/docs/design-tokens-t2-color--docs\">Color</a>, 'Semantic color aliases'],\n    [<a href=\"./?path=/docs/design-tokens-t2-font--docs\">Font</a>, 'Semantic typography'],\n    [<a href=\"./?path=/docs/design-tokens-t2-icon--docs\">Icon</a>, 'Icon-related tokens'],\n    [<a href=\"./?path=/docs/design-tokens-t2-opacity--docs\">Opacity</a>, 'Semantic opacity tokens'],\n    [<a href=\"./?path=/docs/design-tokens-t2-radius--docs\">Radius</a>, 'Semantic border radius'],\n    [\n      <a href=\"./?path=/docs/design-tokens-t2-shadow--docs\">Shadow</a>,\n      'Semantic elevation shadows',\n    ],\n    [\n      <a href=\"./?path=/docs/design-tokens-t2-sizing--docs\">Sizing</a>,\n      'Guide: fixed sizes not covered by tokens',\n    ],\n    [<a href=\"./?path=/docs/design-tokens-t2-spacing--docs\">Spacing</a>, 'Semantic spacing'],\n    [<a href=\"./?path=/docs/design-tokens-t2-text--docs\">Text</a>, 'Text styling tokens'],\n    [<a href=\"./?path=/docs/design-tokens-t2-typography--docs\">Typography</a>, 'Typography tokens'],\n  ]}\n/>\n",
+          "summary": "# T2 Semantic Tokens ## What are T2 Tokens? T2 tokens are semantic design tokens that refe..."
+        }
+      }
+    }
+  }
+}

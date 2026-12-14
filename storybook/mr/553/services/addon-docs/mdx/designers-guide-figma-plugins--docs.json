@@ -1,0 +1,18 @@
+{
+  "components": {
+    "designers-guide-figma-plugins--docs": {
+      "id": "designers-guide-figma-plugins--docs",
+      "name": "designers-guide-figma-plugins--docs",
+      "docs": {
+        "designers-guide-figma-plugins--docs": {
+          "id": "designers-guide-figma-plugins--docs",
+          "name": "Docs",
+          "path": "./src/stories/designers-guide/figma-plugins.mdx",
+          "title": "Designers Guide/Figma Plugins",
+          "content": "import { Meta } from '@storybook/addon-docs/blocks';\n\n<Meta title=\"Designers Guide/Figma Plugins\" />\n\n# Figma plugins\n\nInfomaniak's design system Figma plugins are distributed as zip files built automatically by CI on\nevery merge to `develop`. They are installed locally in Figma Desktop as development plugins and\nare not published to the Figma Community.\n\n- **ESDS icons** — generates the designer (16, 20, 24, 32, 40 px) and dev (24 px) versions of a 24×24px system icon.\n\n---\n\n## ESDS icons\n\nThe **ESDS icons** plugin generates, from a 24×24px system icon (Component, ComponentSet, or a Frame\ninserted by the Lucide plugin):\n\n- the **designer version**: an `esds/icon/<name>` ComponentSet with all sizes (16, 20, 24, 32,\n  40 px), Outline and/or Filled;\n- the **dev version**: 24px components `esds/icon/<name>` and `esds/icon/<name>-filled` with\n  editable strokes.\n\nIt suggests a name following the icon naming convention and 10 to 12 tags for the description,\nboth editable before generating. Filled versions are derived automatically from the outline when\nthe source has no Filled variant. The source icon is never modified.\n\nThe plugin is distributed as a zip file built automatically by CI on every merge to `develop` —\ninstall it locally in Figma Desktop as a development plugin.\n\n### 1. Download the plugin\n\nOpen the\n[plugin releases page](https://github.com/Infomaniak/design-system/releases?q=figma-plugin-icons)\nand download the `esds-icons.zip` asset of the newest release.\n\n### 2. Install it in Figma\n\nUnzip the archive, then in Figma Desktop: **Plugins → Development → Import plugin from\nmanifest…** and select the unzipped `esds-icons/manifest.json`.\n\nThe plugin appears under **Plugins → Development → ESDS icons**. To generate the icon variants, follow the steps in the [icon contribution guide](./?path=/docs/icons-icon-contribution--docs#4-select-icon-and-run-esds-icons-plugin).\n\n### Update the plugin\n\nDownload the latest zip, unzip it over the previous folder and reload the plugin in Figma\n(**Plugins → Development → ESDS icons → Reload**).\n",
+          "summary": "# Figma plugins Infomaniak's design system Figma plugins are distributed as zip files buil..."
+        }
+      }
+    }
+  }
+}

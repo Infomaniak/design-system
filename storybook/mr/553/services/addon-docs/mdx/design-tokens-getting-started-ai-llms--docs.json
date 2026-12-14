@@ -1,0 +1,18 @@
+{
+  "components": {
+    "design-tokens-getting-started-ai-llms--docs": {
+      "id": "design-tokens-getting-started-ai-llms--docs",
+      "name": "design-tokens-getting-started-ai-llms--docs",
+      "docs": {
+        "design-tokens-getting-started-ai-llms--docs": {
+          "id": "design-tokens-getting-started-ai-llms--docs",
+          "name": "Docs",
+          "path": "./src/stories/tokens/getting-started/llm-ai/token-guide-llm-ai.mdx",
+          "title": "Design Tokens/Getting Started/AI & LLMs",
+          "content": "import { Meta } from '@storybook/addon-docs/blocks';\n\n<Meta title=\"Design Tokens/Getting Started/AI & LLMs\" />\n\n# Design Tokens - AI & LLMs\n\nUse the <a href=\"./?path=/docs/ai-llms--docs\">AI &amp; LLMs</a> resources (`DESIGN.md`, `llms.txt` and `llms-full.txt`) to provide design system context to your AI agent or LLM. They contain a structured, machine-readable reference of the entire token system in a format optimized for AI consumption.\n",
+          "summary": "# Design Tokens - AI & LLMs Use the AI &amp; LLMs resources (`DESIGN.md`, `llms.txt` and `..."
+        }
+      }
+    }
+  }
+}

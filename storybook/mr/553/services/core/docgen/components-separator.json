@@ -1,0 +1,133 @@
+{
+  "components": {
+    "components-separator": {
+      "id": "components-separator",
+      "name": "esds-separator",
+      "path": "../../packages/components/src/components/esds-separator/esds-separator.component.stories.ts",
+      "description": "Separator component that divides content horizontally or vertically.\n\nUnlike the native `<hr>` element, it supports vertical orientation.\n\nUse this component for interface layouts (menus, toolbars, forms, card sections...).",
+      "summary": "Separator component",
+      "jsDocTags": {
+        "summary": [
+          "Separator component"
+        ]
+      },
+      "argTypes": {
+        "orientation": {
+          "name": "orientation",
+          "description": "Orientation of the separator. Any value other than \"vertical\" is treated as horizontal.",
+          "type": {
+            "name": "enum",
+            "value": [
+              "horizontal",
+              "vertical"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "EsdsSeparatorComponentOrientation"
+            },
+            "defaultValue": {
+              "summary": "'horizontal'"
+            },
+            "category": "attributes"
+          }
+        },
+        "decorative": {
+          "name": "decorative",
+          "description": "When true, removes the separator from the accessibility tree.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type EsdsSeparatorComponentAttributes = {\n  /** Orientation of the separator. Any value other than \"vertical\" is treated as horizontal. */\n  orientation?: 'horizontal' | 'vertical' = 'horizontal';\n  /** When true, removes the separator from the accessibility tree. */\n  decorative?: boolean = false;\n}\n```",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "../../packages/components/custom-elements.json",
+        "declaration": {
+          "kind": "class",
+          "description": "Separator component that divides content horizontally or vertically.\n\nUnlike the native `<hr>` element, it supports vertical orientation.\n\nUse this component for interface layouts (menus, toolbars, forms, card sections...).",
+          "name": "EsdsSeparatorComponent",
+          "members": [
+            {
+              "kind": "method",
+              "name": "define",
+              "static": true,
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "orientation",
+              "type": {
+                "text": "EsdsSeparatorComponentOrientation"
+              },
+              "default": "'horizontal'",
+              "description": "Orientation of the separator. Any value other than \"vertical\" is treated as horizontal.",
+              "attribute": "orientation",
+              "reflects": true,
+              "parsedType": {
+                "text": "'horizontal' | 'vertical'"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "decorative",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "When true, removes the separator from the accessibility tree.",
+              "reflects": true,
+              "attribute": "decorative"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "orientation",
+              "type": {
+                "text": "EsdsSeparatorComponentOrientation"
+              },
+              "default": "'horizontal'",
+              "description": "Orientation of the separator. Any value other than \"vertical\" is treated as horizontal.",
+              "fieldName": "orientation",
+              "attribute": "orientation",
+              "parsedType": {
+                "text": "'horizontal' | 'vertical'"
+              }
+            },
+            {
+              "name": "decorative",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "When true, removes the separator from the accessibility tree.",
+              "fieldName": "decorative",
+              "attribute": "decorative"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "esds-separator",
+          "customElement": true,
+          "summary": "Separator component"
+        }
+      }
+    }
+  }
+}

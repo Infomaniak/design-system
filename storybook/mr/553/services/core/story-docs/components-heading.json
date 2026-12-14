@@ -1,0 +1,132 @@
+{
+  "components": {
+    "components-heading": {
+      "id": "components-heading",
+      "name": "esds-heading",
+      "path": "../../packages/components/src/components/esds-heading/esds-heading.attr.stories.ts",
+      "stories": {
+        "components-heading--default": {
+          "id": "components-heading--default",
+          "name": "Default",
+          "snippet": "html`<h1\n  ${defineEsdsHeadingAttr}\n  esds-heading=\"${'md'}\"\n  ?emphasized=\"${false}\"\n>\n  ${'This is a heading example'}\n</h1>`",
+          "template": [
+            "html`<h1\n  ${defineEsdsHeadingAttr}\n  esds-heading=\"${",
+            {
+              "kind": "code",
+              "arg": "size",
+              "text": "'md'"
+            },
+            "}\"\n  ?emphasized=\"${",
+            {
+              "kind": "code",
+              "arg": "emphasized",
+              "text": "false"
+            },
+            "}\"\n>\n  ${",
+            {
+              "kind": "code",
+              "arg": "text",
+              "text": "'This is a heading example'"
+            },
+            "}\n</h1>`"
+          ]
+        },
+        "components-heading--with-strong-content": {
+          "id": "components-heading--with-strong-content",
+          "name": "With Strong Content",
+          "snippet": "html`<h1\n  ${defineEsdsHeadingAttr}\n  esds-heading=\"${'md'}\"\n>\n  This is a heading example <strong>with strong content</strong>\n</h1>`",
+          "template": [
+            "html`<h1\n  ${defineEsdsHeadingAttr}\n  esds-heading=\"${",
+            {
+              "kind": "code",
+              "arg": "size",
+              "text": "'md'"
+            },
+            "}\"\n>\n  This is a heading example <strong>with strong content</strong>\n</h1>`"
+          ]
+        },
+        "components-heading--all-sizes": {
+          "id": "components-heading--all-sizes",
+          "name": "All Sizes",
+          "snippet": "html`\n  <h1\n    ${defineEsdsHeadingAttr}\n    esds-heading=\"2xl\"\n    ?emphasized=\"${false}\"\n  >\n    ${'This is a heading example'}\n  </h1>\n  <h2\n    ${defineEsdsHeadingAttr}\n    esds-heading=\"xl\"\n    ?emphasized=\"${false}\"\n  >\n    ${'This is a heading example'}\n  </h2>\n  <h3\n    ${defineEsdsHeadingAttr}\n    esds-heading=\"lg\"\n    ?emphasized=\"${false}\"\n  >\n    ${'This is a heading example'}\n  </h3>\n  <h4\n    ${defineEsdsHeadingAttr}\n    esds-heading=\"md\"\n    ?emphasized=\"${false}\"\n  >\n    ${'This is a heading example'}\n  </h4>\n  <h5\n    ${defineEsdsHeadingAttr}\n    esds-heading=\"sm\"\n    ?emphasized=\"${false}\"\n  >\n    ${'This is a heading example'}\n  </h5>\n  <h6\n    ${defineEsdsHeadingAttr}\n    esds-heading=\"xs\"\n    ?emphasized=\"${false}\"\n  >\n    ${'This is a heading example'}\n  </h6>\n`",
+          "template": [
+            "html`\n  <h1\n    ${defineEsdsHeadingAttr}\n    esds-heading=\"2xl\"\n    ?emphasized=\"${",
+            {
+              "kind": "code",
+              "arg": "emphasized",
+              "text": "false"
+            },
+            "}\"\n  >\n    ${",
+            {
+              "kind": "code",
+              "arg": "text",
+              "text": "'This is a heading example'"
+            },
+            "}\n  </h1>\n  <h2\n    ${defineEsdsHeadingAttr}\n    esds-heading=\"xl\"\n    ?emphasized=\"${",
+            {
+              "kind": "code",
+              "arg": "emphasized",
+              "text": "false"
+            },
+            "}\"\n  >\n    ${",
+            {
+              "kind": "code",
+              "arg": "text",
+              "text": "'This is a heading example'"
+            },
+            "}\n  </h2>\n  <h3\n    ${defineEsdsHeadingAttr}\n    esds-heading=\"lg\"\n    ?emphasized=\"${",
+            {
+              "kind": "code",
+              "arg": "emphasized",
+              "text": "false"
+            },
+            "}\"\n  >\n    ${",
+            {
+              "kind": "code",
+              "arg": "text",
+              "text": "'This is a heading example'"
+            },
+            "}\n  </h3>\n  <h4\n    ${defineEsdsHeadingAttr}\n    esds-heading=\"md\"\n    ?emphasized=\"${",
+            {
+              "kind": "code",
+              "arg": "emphasized",
+              "text": "false"
+            },
+            "}\"\n  >\n    ${",
+            {
+              "kind": "code",
+              "arg": "text",
+              "text": "'This is a heading example'"
+            },
+            "}\n  </h4>\n  <h5\n    ${defineEsdsHeadingAttr}\n    esds-heading=\"sm\"\n    ?emphasized=\"${",
+            {
+              "kind": "code",
+              "arg": "emphasized",
+              "text": "false"
+            },
+            "}\"\n  >\n    ${",
+            {
+              "kind": "code",
+              "arg": "text",
+              "text": "'This is a heading example'"
+            },
+            "}\n  </h5>\n  <h6\n    ${defineEsdsHeadingAttr}\n    esds-heading=\"xs\"\n    ?emphasized=\"${",
+            {
+              "kind": "code",
+              "arg": "emphasized",
+              "text": "false"
+            },
+            "}\"\n  >\n    ${",
+            {
+              "kind": "code",
+              "arg": "text",
+              "text": "'This is a heading example'"
+            },
+            "}\n  </h6>\n`"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

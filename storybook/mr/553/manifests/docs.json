@@ -1,0 +1,580 @@
+{
+  "v": 1,
+  "docs": {
+    "welcome--docs": {
+      "id": "welcome--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/welcome--docs.json#/components/welcome--docs/docs/welcome--docs"
+      },
+      "title": "Welcome",
+      "summary": "Infomaniak Design System A comprehensive design system powering Infomaniak products with c..."
+    },
+    "playground--docs": {
+      "id": "playground--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/playground--docs.json#/components/playground--docs/docs/playground--docs"
+      },
+      "title": "Playground",
+      "summary": "# Playground The [Playground](./playground/index.html) is an in-browser code editor for th..."
+    },
+    "designers-guide-getting-started-starting-a-project--docs": {
+      "id": "designers-guide-getting-started-starting-a-project--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/designers-guide-getting-started-starting-a-project--docs.json#/components/designers-guide-getting-started-starting-a-project--docs/docs/designers-guide-getting-started-starting-a-project--docs"
+      },
+      "title": "Designers Guide/Getting Started/Starting a project",
+      "summary": "# Starting a project with the new design system ## 🚀 Getting started 1. Copy the template..."
+    },
+    "designers-guide-getting-started-kits--docs": {
+      "id": "designers-guide-getting-started-kits--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/designers-guide-getting-started-kits--docs.json#/components/designers-guide-getting-started-kits--docs/docs/designers-guide-getting-started-kits--docs"
+      },
+      "title": "Designers Guide/Getting Started/Kits",
+      "summary": "# Kits Infomaniak's design system for designers. This page points you to the right kit for..."
+    },
+    "designers-guide-getting-started-install-the-font--docs": {
+      "id": "designers-guide-getting-started-install-the-font--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/designers-guide-getting-started-install-the-font--docs.json#/components/designers-guide-getting-started-install-the-font--docs/docs/designers-guide-getting-started-install-the-font--docs"
+      },
+      "title": "Designers Guide/Getting Started/Install the Font",
+      "summary": "# Install the font locally Figma shows a warning when inspecting a text element that uses ..."
+    },
+    "designers-guide-figma-plugins--docs": {
+      "id": "designers-guide-figma-plugins--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/designers-guide-figma-plugins--docs.json#/components/designers-guide-figma-plugins--docs/docs/designers-guide-figma-plugins--docs"
+      },
+      "title": "Designers Guide/Figma Plugins",
+      "summary": "# Figma plugins Infomaniak's design system Figma plugins are distributed as zip files buil..."
+    },
+    "designers-guide-components-creating-component-for-native-kits--docs": {
+      "id": "designers-guide-components-creating-component-for-native-kits--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/designers-guide-components-creating-component-for-native-kits--docs.json#/components/designers-guide-components-creating-component-for-native-kits--docs/docs/designers-guide-components-creating-component-for-native-kits--docs"
+      },
+      "title": "Designers Guide/Components/Creating component for native kits",
+      "summary": "# Creating component for native kits Use this guide only when no native component covers t..."
+    },
+    "designers-guide-components-creating-component-for-token-core--docs": {
+      "id": "designers-guide-components-creating-component-for-token-core--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/designers-guide-components-creating-component-for-token-core--docs.json#/components/designers-guide-components-creating-component-for-token-core--docs/docs/designers-guide-components-creating-component-for-token-core--docs"
+      },
+      "title": "Designers Guide/Components/Creating component for Token Core",
+      "summary": "# Creating component for Token Core ## Component with variants A variant component is one ..."
+    },
+    "designers-guide-android-android-technical-limitations--docs": {
+      "id": "designers-guide-android-android-technical-limitations--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/designers-guide-android-android-technical-limitations--docs.json#/components/designers-guide-android-android-technical-limitations--docs/docs/designers-guide-android-android-technical-limitations--docs"
+      },
+      "title": "Designers Guide/Android/Android - Technical Limitations",
+      "summary": "# Technical Limitations — Figma Kit Android **Goal:** determine how the components can be ..."
+    },
+    "designers-guide-android-exporting-token-updates--docs": {
+      "id": "designers-guide-android-exporting-token-updates--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/designers-guide-android-exporting-token-updates--docs.json#/components/designers-guide-android-exporting-token-updates--docs/docs/designers-guide-android-exporting-token-updates--docs"
+      },
+      "title": "Designers Guide/Android/Exporting Token Updates",
+      "summary": "# Exporting Token Updates This guide walks you through updating the Material color tokens ..."
+    },
+    "designers-guide-android-hct-tonal-palette--docs": {
+      "id": "designers-guide-android-hct-tonal-palette--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/designers-guide-android-hct-tonal-palette--docs.json#/components/designers-guide-android-hct-tonal-palette--docs/docs/designers-guide-android-hct-tonal-palette--docs"
+      },
+      "title": "Designers Guide/Android/HCT Tonal Palette",
+      "summary": "# HCT Tonal Palette Generates the tonal palette of a color in the [HCT color space](https:..."
+    },
+    "designers-guide-android-material-kit--docs": {
+      "id": "designers-guide-android-material-kit--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/designers-guide-android-material-kit--docs.json#/components/designers-guide-android-material-kit--docs/docs/designers-guide-android-material-kit--docs"
+      },
+      "title": "Designers Guide/Android/Material Kit",
+      "summary": "# Material kit 🤖 **The figma kit includes:** - Material Tokens - Native components - Syst..."
+    },
+    "designers-guide-ios-ios-ipados-kit--docs": {
+      "id": "designers-guide-ios-ios-ipados-kit--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/designers-guide-ios-ios-ipados-kit--docs.json#/components/designers-guide-ios-ios-ipados-kit--docs/docs/designers-guide-ios-ios-ipados-kit--docs"
+      },
+      "title": "Designers Guide/iOS/iOS - iPadOS Kit",
+      "summary": "# iOS/iPadOS kit 🍎 **The figma kit includes:** - Native components (tokens linked to Toke..."
+    },
+    "designers-guide-ios-ios-technical-limitations--docs": {
+      "id": "designers-guide-ios-ios-technical-limitations--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/designers-guide-ios-ios-technical-limitations--docs.json#/components/designers-guide-ios-ios-technical-limitations--docs/docs/designers-guide-ios-ios-technical-limitations--docs"
+      },
+      "title": "Designers Guide/iOS/iOS - Technical Limitations",
+      "summary": "# Technical Limitations — Figma Kit iOS/iPadOS vs Dev **Goal:** identify which components ..."
+    },
+    "designers-guide-web-shadcn-kit--docs": {
+      "id": "designers-guide-web-shadcn-kit--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/designers-guide-web-shadcn-kit--docs.json#/components/designers-guide-web-shadcn-kit--docs/docs/designers-guide-web-shadcn-kit--docs"
+      },
+      "title": "Designers Guide/Web/Shadcn Kit",
+      "summary": "# Shadcn kit ⬛️ **The figma kit includes:** - Native components (tokens linked to Token Co..."
+    },
+    "design-tokens-getting-started-definition-architecture--docs": {
+      "id": "design-tokens-getting-started-definition-architecture--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/design-tokens-getting-started-definition-architecture--docs.json#/components/design-tokens-getting-started-definition-architecture--docs/docs/design-tokens-getting-started-definition-architecture--docs"
+      },
+      "title": "Design Tokens/Getting Started/Definition & Architecture",
+      "summary": "Design Tokens Our design system is powered by design tokens: name-value pairs that define ..."
+    },
+    "design-tokens-getting-started-web-css--docs": {
+      "id": "design-tokens-getting-started-web-css--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/design-tokens-getting-started-web-css--docs.json#/components/design-tokens-getting-started-web-css--docs/docs/design-tokens-getting-started-web-css--docs"
+      },
+      "title": "Design Tokens/Getting Started/Web/CSS",
+      "summary": "Design Tokens - Web - CSS A comprehensive guide on how to install and consume the Design S..."
+    },
+    "design-tokens-getting-started-web-tailwind-v4--docs": {
+      "id": "design-tokens-getting-started-web-tailwind-v4--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/design-tokens-getting-started-web-tailwind-v4--docs.json#/components/design-tokens-getting-started-web-tailwind-v4--docs/docs/design-tokens-getting-started-web-tailwind-v4--docs"
+      },
+      "title": "Design Tokens/Getting Started/Web/Tailwind (v4)",
+      "summary": "Design Tokens A comprehensive guide on how to install and consume the Design System tokens..."
+    },
+    "design-tokens-getting-started-ios--docs": {
+      "id": "design-tokens-getting-started-ios--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/design-tokens-getting-started-ios--docs.json#/components/design-tokens-getting-started-ios--docs/docs/design-tokens-getting-started-ios--docs"
+      },
+      "title": "Design Tokens/Getting Started/iOS",
+      "summary": "Design Tokens - iOS A comprehensive guide on how to install and consume the Design System ..."
+    },
+    "design-tokens-getting-started-ai-llms--docs": {
+      "id": "design-tokens-getting-started-ai-llms--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/design-tokens-getting-started-ai-llms--docs.json#/components/design-tokens-getting-started-ai-llms--docs/docs/design-tokens-getting-started-ai-llms--docs"
+      },
+      "title": "Design Tokens/Getting Started/AI & LLMs",
+      "summary": "# Design Tokens - AI & LLMs Use the AI &amp; LLMs resources (`DESIGN.md`, `llms.txt` and `..."
+    },
+    "design-tokens-t1--docs": {
+      "id": "design-tokens-t1--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/design-tokens-t1--docs.json#/components/design-tokens-t1--docs/docs/design-tokens-t1--docs"
+      },
+      "title": "Design Tokens/T1",
+      "summary": "# T1 Primitive Tokens ## What are T1 Tokens? T1 tokens are the foundational design tokens ..."
+    },
+    "design-tokens-t1-blur--docs": {
+      "id": "design-tokens-t1-blur--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/design-tokens-t1-blur--docs.json#/components/design-tokens-t1-blur--docs/docs/design-tokens-t1-blur--docs"
+      },
+      "title": "Design Tokens/T1/Blur",
+      "summary": "# T1 Blur Tokens"
+    },
+    "design-tokens-t1-border-width--docs": {
+      "id": "design-tokens-t1-border-width--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/design-tokens-t1-border-width--docs.json#/components/design-tokens-t1-border-width--docs/docs/design-tokens-t1-border-width--docs"
+      },
+      "title": "Design Tokens/T1/Border Width",
+      "summary": "# T1 Border Width Tokens"
+    },
+    "design-tokens-t1-breakpoint--docs": {
+      "id": "design-tokens-t1-breakpoint--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/design-tokens-t1-breakpoint--docs.json#/components/design-tokens-t1-breakpoint--docs/docs/design-tokens-t1-breakpoint--docs"
+      },
+      "title": "Design Tokens/T1/Breakpoint",
+      "summary": "# T1 Breakpoint Tokens"
+    },
+    "design-tokens-t1-color--docs": {
+      "id": "design-tokens-t1-color--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/design-tokens-t1-color--docs.json#/components/design-tokens-t1-color--docs/docs/design-tokens-t1-color--docs"
+      },
+      "title": "Design Tokens/T1/Color",
+      "summary": "# T1 Color Tokens"
+    },
+    "design-tokens-t1-dimension--docs": {
+      "id": "design-tokens-t1-dimension--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/design-tokens-t1-dimension--docs.json#/components/design-tokens-t1-dimension--docs/docs/design-tokens-t1-dimension--docs"
+      },
+      "title": "Design Tokens/T1/Dimension",
+      "summary": "# T1 Dimension Tokens"
+    },
+    "design-tokens-t1-font--docs": {
+      "id": "design-tokens-t1-font--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/design-tokens-t1-font--docs.json#/components/design-tokens-t1-font--docs/docs/design-tokens-t1-font--docs"
+      },
+      "title": "Design Tokens/T1/Font",
+      "summary": "# T1 Font Tokens"
+    },
+    "design-tokens-t1-opacity--docs": {
+      "id": "design-tokens-t1-opacity--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/design-tokens-t1-opacity--docs.json#/components/design-tokens-t1-opacity--docs/docs/design-tokens-t1-opacity--docs"
+      },
+      "title": "Design Tokens/T1/Opacity",
+      "summary": "# T1 Opacity Tokens"
+    },
+    "design-tokens-t1-radius--docs": {
+      "id": "design-tokens-t1-radius--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/design-tokens-t1-radius--docs.json#/components/design-tokens-t1-radius--docs/docs/design-tokens-t1-radius--docs"
+      },
+      "title": "Design Tokens/T1/Radius",
+      "summary": "# T1 Radius Tokens"
+    },
+    "design-tokens-t1-ratio--docs": {
+      "id": "design-tokens-t1-ratio--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/design-tokens-t1-ratio--docs.json#/components/design-tokens-t1-ratio--docs/docs/design-tokens-t1-ratio--docs"
+      },
+      "title": "Design Tokens/T1/Ratio",
+      "summary": "# T1 Ratio Tokens"
+    },
+    "design-tokens-t1-spacing--docs": {
+      "id": "design-tokens-t1-spacing--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/design-tokens-t1-spacing--docs.json#/components/design-tokens-t1-spacing--docs/docs/design-tokens-t1-spacing--docs"
+      },
+      "title": "Design Tokens/T1/Spacing",
+      "summary": "# T1 Spacing Tokens"
+    },
+    "design-tokens-t2--docs": {
+      "id": "design-tokens-t2--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/design-tokens-t2--docs.json#/components/design-tokens-t2--docs/docs/design-tokens-t2--docs"
+      },
+      "title": "Design Tokens/T2",
+      "summary": "# T2 Semantic Tokens ## What are T2 Tokens? T2 tokens are semantic design tokens that refe..."
+    },
+    "design-tokens-t2-blur--docs": {
+      "id": "design-tokens-t2-blur--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/design-tokens-t2-blur--docs.json#/components/design-tokens-t2-blur--docs/docs/design-tokens-t2-blur--docs"
+      },
+      "title": "Design Tokens/T2/Blur",
+      "summary": "# T2 Blur Tokens T2 Blur tokens provide semantic blur style definitions for elements and c..."
+    },
+    "design-tokens-t2-border--docs": {
+      "id": "design-tokens-t2-border--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/design-tokens-t2-border--docs.json#/components/design-tokens-t2-border--docs/docs/design-tokens-t2-border--docs"
+      },
+      "title": "Design Tokens/T2/Border",
+      "summary": "# T2 Border Tokens T2 Border tokens provide semantic border style definitions for elements..."
+    },
+    "design-tokens-t2-color--docs": {
+      "id": "design-tokens-t2-color--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/design-tokens-t2-color--docs.json#/components/design-tokens-t2-color--docs/docs/design-tokens-t2-color--docs"
+      },
+      "title": "Design Tokens/T2/Color",
+      "summary": "# T2 Color Tokens T2 Color tokens provide semantic color definitions for backgrounds, text..."
+    },
+    "design-tokens-t2-font--docs": {
+      "id": "design-tokens-t2-font--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/design-tokens-t2-font--docs.json#/components/design-tokens-t2-font--docs/docs/design-tokens-t2-font--docs"
+      },
+      "title": "Design Tokens/T2/Font",
+      "summary": "# T2 Font Tokens T2 Font tokens provide semantic typography definitions for fonts and type..."
+    },
+    "design-tokens-t2-icon--docs": {
+      "id": "design-tokens-t2-icon--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/design-tokens-t2-icon--docs.json#/components/design-tokens-t2-icon--docs/docs/design-tokens-t2-icon--docs"
+      },
+      "title": "Design Tokens/T2/Icon",
+      "summary": "# T2 Icon Tokens T2 Icon tokens provide icon-related definitions for sizing and styling ic..."
+    },
+    "design-tokens-t2-opacity--docs": {
+      "id": "design-tokens-t2-opacity--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/design-tokens-t2-opacity--docs.json#/components/design-tokens-t2-opacity--docs/docs/design-tokens-t2-opacity--docs"
+      },
+      "title": "Design Tokens/T2/Opacity",
+      "summary": "# T2 Opacity Tokens T2 Opacity tokens provide semantic opacities for elements and componen..."
+    },
+    "design-tokens-t2-radius--docs": {
+      "id": "design-tokens-t2-radius--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/design-tokens-t2-radius--docs.json#/components/design-tokens-t2-radius--docs/docs/design-tokens-t2-radius--docs"
+      },
+      "title": "Design Tokens/T2/Radius",
+      "summary": "# T2 Radius Tokens T2 Radius tokens provide semantic border radius definitions for rounded..."
+    },
+    "design-tokens-t2-shadow--docs": {
+      "id": "design-tokens-t2-shadow--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/design-tokens-t2-shadow--docs.json#/components/design-tokens-t2-shadow--docs/docs/design-tokens-t2-shadow--docs"
+      },
+      "title": "Design Tokens/T2/Shadow",
+      "summary": "# T2 Shadow Tokens T2 Shadow tokens provide semantic shadow definitions for elements."
+    },
+    "design-tokens-t2-sizing--docs": {
+      "id": "design-tokens-t2-sizing--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/design-tokens-t2-sizing--docs.json#/components/design-tokens-t2-sizing--docs/docs/design-tokens-t2-sizing--docs"
+      },
+      "title": "Design Tokens/T2/Sizing",
+      "summary": "# Sizing The Design System intentionally does not expose general-purpose dimension tokens ..."
+    },
+    "design-tokens-t2-spacing--docs": {
+      "id": "design-tokens-t2-spacing--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/design-tokens-t2-spacing--docs.json#/components/design-tokens-t2-spacing--docs/docs/design-tokens-t2-spacing--docs"
+      },
+      "title": "Design Tokens/T2/Spacing",
+      "summary": "# T2 Spacing Tokens T2 Spacing tokens provide semantic spacing definitions for margins, pa..."
+    },
+    "design-tokens-t2-text--docs": {
+      "id": "design-tokens-t2-text--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/design-tokens-t2-text--docs.json#/components/design-tokens-t2-text--docs/docs/design-tokens-t2-text--docs"
+      },
+      "title": "Design Tokens/T2/Text",
+      "summary": "# T2 Text Tokens T2 Text tokens provide text styling definitions for typography elements."
+    },
+    "design-tokens-t2-typography--docs": {
+      "id": "design-tokens-t2-typography--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/design-tokens-t2-typography--docs.json#/components/design-tokens-t2-typography--docs/docs/design-tokens-t2-typography--docs"
+      },
+      "title": "Design Tokens/T2/Typography",
+      "summary": "# T2 Typography Tokens"
+    },
+    "design-tokens-t3--docs": {
+      "id": "design-tokens-t3--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/design-tokens-t3--docs.json#/components/design-tokens-t3--docs/docs/design-tokens-t3--docs"
+      },
+      "title": "Design Tokens/T3",
+      "summary": "# T3 Component Tokens ## What are T3 Tokens? T3 tokens are component-specific design token..."
+    },
+    "design-tokens-t3-avatar--docs": {
+      "id": "design-tokens-t3-avatar--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/design-tokens-t3-avatar--docs.json#/components/design-tokens-t3-avatar--docs/docs/design-tokens-t3-avatar--docs"
+      },
+      "title": "Design Tokens/T3/Avatar",
+      "summary": "# T3 Avatar Tokens"
+    },
+    "design-tokens-t3-badge--docs": {
+      "id": "design-tokens-t3-badge--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/design-tokens-t3-badge--docs.json#/components/design-tokens-t3-badge--docs/docs/design-tokens-t3-badge--docs"
+      },
+      "title": "Design Tokens/T3/Badge",
+      "summary": "# T3 Badge Tokens"
+    },
+    "design-tokens-t3-body--docs": {
+      "id": "design-tokens-t3-body--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/design-tokens-t3-body--docs.json#/components/design-tokens-t3-body--docs/docs/design-tokens-t3-body--docs"
+      },
+      "title": "Design Tokens/T3/Body",
+      "summary": "# T3 Body Tokens"
+    },
+    "design-tokens-t3-button--docs": {
+      "id": "design-tokens-t3-button--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/design-tokens-t3-button--docs.json#/components/design-tokens-t3-button--docs/docs/design-tokens-t3-button--docs"
+      },
+      "title": "Design Tokens/T3/Button",
+      "summary": "# T3 Button Tokens"
+    },
+    "design-tokens-t3-heading--docs": {
+      "id": "design-tokens-t3-heading--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/design-tokens-t3-heading--docs.json#/components/design-tokens-t3-heading--docs/docs/design-tokens-t3-heading--docs"
+      },
+      "title": "Design Tokens/T3/Heading",
+      "summary": "# T3 Heading Tokens"
+    },
+    "design-tokens-t3-kbd--docs": {
+      "id": "design-tokens-t3-kbd--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/design-tokens-t3-kbd--docs.json#/components/design-tokens-t3-kbd--docs/docs/design-tokens-t3-kbd--docs"
+      },
+      "title": "Design Tokens/T3/Kbd",
+      "summary": "# T3 Kbd Tokens"
+    },
+    "design-tokens-t3-separator--docs": {
+      "id": "design-tokens-t3-separator--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/design-tokens-t3-separator--docs.json#/components/design-tokens-t3-separator--docs/docs/design-tokens-t3-separator--docs"
+      },
+      "title": "Design Tokens/T3/Separator",
+      "summary": "# T3 Separator Tokens"
+    },
+    "design-tokens-t3-text-link--docs": {
+      "id": "design-tokens-t3-text-link--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/design-tokens-t3-text-link--docs.json#/components/design-tokens-t3-text-link--docs/docs/design-tokens-t3-text-link--docs"
+      },
+      "title": "Design Tokens/T3/Text Link",
+      "summary": "# T3 Text Link Tokens"
+    },
+    "design-tokens-changelog--docs": {
+      "id": "design-tokens-changelog--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/design-tokens-changelog--docs.json#/components/design-tokens-changelog--docs/docs/design-tokens-changelog--docs"
+      },
+      "title": "Design Tokens/CHANGELOG",
+      "summary": "# @infomaniak-design-system/tokens"
+    },
+    "icons-getting-started--docs": {
+      "id": "icons-getting-started--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/icons-getting-started--docs.json#/components/icons-getting-started--docs/docs/icons-getting-started--docs"
+      },
+      "title": "Icons/Getting Started",
+      "summary": "Icons Our icon system is powered by a self-hosted Iconify server. This enables consistent ..."
+    },
+    "icons-icon-component--docs": {
+      "id": "icons-icon-component--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/icons-icon-component--docs.json#/components/icons-icon-component--docs/docs/icons-icon-component--docs"
+      },
+      "title": "Icons/Icon Component",
+      "summary": "# Icon Component For full documentation of the `esds-icon` web component, see: [Components..."
+    },
+    "icons-icon-contribution--docs": {
+      "id": "icons-icon-contribution--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/icons-icon-contribution--docs.json#/components/icons-icon-contribution--docs/docs/icons-icon-contribution--docs"
+      },
+      "title": "Icons/Icon Contribution",
+      "summary": "# Icon - Contribution ✳️ A guide for designers on how to create icons. Each icon is delive..."
+    },
+    "icons-icon-gallery--docs": {
+      "id": "icons-icon-gallery--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/icons-icon-gallery--docs.json#/components/icons-icon-gallery--docs/docs/icons-icon-gallery--docs"
+      },
+      "title": "Icons/Icon Gallery"
+    },
+    "typography--docs": {
+      "id": "typography--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/typography--docs.json#/components/typography--docs/docs/typography--docs"
+      },
+      "title": "Typography",
+      "summary": "# Typography This page describes the typography basics of the design system. ## Font Famil..."
+    },
+    "ai-llms--docs": {
+      "id": "ai-llms--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/ai-llms--docs.json#/components/ai-llms--docs/docs/ai-llms--docs"
+      },
+      "title": "AI & LLMs",
+      "summary": "# AI & LLMs The design system publishes machine-readable resources so AI agents, coding as..."
+    },
+    "components-getting-started--docs": {
+      "id": "components-getting-started--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/components-getting-started--docs.json#/components/components-getting-started--docs/docs/components-getting-started--docs"
+      },
+      "title": "Components/Getting Started",
+      "summary": "Components Reusable web components built for Infomaniak products. Each component is framew..."
+    },
+    "components-helpers-injectioncontext--docs": {
+      "id": "components-helpers-injectioncontext--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/components-helpers-injectioncontext--docs.json#/components/components-helpers-injectioncontext--docs/docs/components-helpers-injectioncontext--docs"
+      },
+      "title": "Components/Helpers/InjectionContext",
+      "summary": "# InjectionContext An `InjectionContext` is a way to pass data to a component tree. Its pr..."
+    },
+    "components-changelog--docs": {
+      "id": "components-changelog--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/components-changelog--docs.json#/components/components-changelog--docs/docs/components-changelog--docs"
+      },
+      "title": "Components/CHANGELOG",
+      "summary": "# @infomaniak-design-system/components"
+    },
+    "help-and-feedback--docs": {
+      "id": "help-and-feedback--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/help-and-feedback--docs.json#/components/help-and-feedback--docs/docs/help-and-feedback--docs"
+      },
+      "title": "Help and Feedback",
+      "summary": "Help and Feedback Questions, bug reports, or feedback about the Design System? Internal co..."
+    }
+  }
+}
