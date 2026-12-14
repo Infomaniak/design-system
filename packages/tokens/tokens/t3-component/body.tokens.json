@@ -76,6 +76,85 @@
           }
         }
       }
+    },
+    "mono": {
+      "$description": "Component tokens for monospace body text across sizes.",
+      "xs": {
+        "$description": "Extra-small body text monospace style.",
+        "font": {
+          "base": {
+            "$value": "{typography.mono.xs.base}",
+            "$description": "Extra-small body text monospace typography (regular weight).",
+            "$extensions": {
+              "scopes": []
+            }
+          },
+          "emphasized": {
+            "$value": "{typography.mono.xs.emphasized}",
+            "$description": "Extra-small body text monospace typography (semibold weight).",
+            "$extensions": {
+              "scopes": []
+            }
+          }
+        }
+      },
+      "sm": {
+        "$description": "Small body text monospace style.",
+        "font": {
+          "base": {
+            "$value": "{typography.mono.sm.base}",
+            "$description": "Small body text monospace typography (regular weight).",
+            "$extensions": {
+              "scopes": []
+            }
+          },
+          "emphasized": {
+            "$value": "{typography.mono.sm.emphasized}",
+            "$description": "Small body text monospace typography (semibold weight).",
+            "$extensions": {
+              "scopes": []
+            }
+          }
+        }
+      },
+      "md": {
+        "$description": "Medium (default) body text monospace style.",
+        "font": {
+          "base": {
+            "$value": "{typography.mono.md.base}",
+            "$description": "Medium body text monospace typography (regular weight).",
+            "$extensions": {
+              "scopes": []
+            }
+          },
+          "emphasized": {
+            "$value": "{typography.mono.md.emphasized}",
+            "$description": "Medium body text monospace typography (semibold weight).",
+            "$extensions": {
+              "scopes": []
+            }
+          }
+        }
+      },
+      "lg": {
+        "$description": "Large body text monospace style.",
+        "font": {
+          "base": {
+            "$value": "{typography.mono.lg.base}",
+            "$description": "Large body text monospace typography (regular weight).",
+            "$extensions": {
+              "scopes": []
+            }
+          },
+          "emphasized": {
+            "$value": "{typography.mono.lg.emphasized}",
+            "$description": "Large body text monospace typography (semibold weight).",
+            "$extensions": {
+              "scopes": []
+            }
+          }
+        }
+      }
     }
   }
 }
