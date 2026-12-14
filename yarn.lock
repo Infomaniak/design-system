@@ -1574,7 +1574,7 @@ __metadata:
   dependencies:
     "@custom-elements-manifest/analyzer": "npm:^0.11.0"
     "@iconify/types": "npm:^2.0.0"
-    "@lit-labs/signals": "npm:^0.3.0"
+    "@lit-labs/signals": "patch:@lit-labs/signals@npm%3A0.3.0#~/.yarn/patches/@lit-labs-signals-npm-0.3.0-740b88ed67.patch"
     "@storybook/web-components-vite": "npm:^10.6.8"
     "@types/react": "npm:^19.3.0"
     "@wc-toolkit/jsx-types": "npm:^1.8.5"
@@ -1916,13 +1916,23 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@lit-labs/signals@npm:^0.3.0":
+"@lit-labs/signals@npm:0.3.0":
   version: 0.3.0
   resolution: "@lit-labs/signals@npm:0.3.0"
   dependencies:
     lit: "npm:^2.0.0 || ^3.0.0"
     signal-polyfill: "npm:^0.2.2"
   checksum: 10c0/8b42262679ae64447b820dad46c3697afa8e82c19f0c67d24744d428b56a4b2244c19aa310ae3835da41cf466262afc3648d79c3549bc02b031963267bd3ac70
+  languageName: node
+  linkType: hard
+
+"@lit-labs/signals@patch:@lit-labs/signals@npm%3A0.3.0#~/.yarn/patches/@lit-labs-signals-npm-0.3.0-740b88ed67.patch":
+  version: 0.3.0
+  resolution: "@lit-labs/signals@patch:@lit-labs/signals@npm%3A0.3.0#~/.yarn/patches/@lit-labs-signals-npm-0.3.0-740b88ed67.patch::version=0.3.0&hash=67adf2"
+  dependencies:
+    lit: "npm:^2.0.0 || ^3.0.0"
+    signal-polyfill: "npm:^0.2.2"
+  checksum: 10c0/2a75bd90b3b17ba6ca47ba59b62dbc1a5208269fa790e59e28303ef757a4dddd662b654e07d623be5f2b57e5c7d01d6872ccab070c4ed1fc698d33c99847c22a
   languageName: node
   linkType: hard
 
