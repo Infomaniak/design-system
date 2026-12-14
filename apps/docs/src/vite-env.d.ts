@@ -8,8 +8,8 @@ declare module '*.css' {
 // Extend ImportMetaEnv with custom env variables
 interface ImportMetaEnv {
   readonly VITE_ICONIFY_API_URL?: string;
-  readonly VITE_FONTS_CSS_URL?: string;
-  readonly VITE_FONTS_CSS_URL_MONO?: string;
+  readonly VITE_BASE_FONT_CSS_URL?: string;
+  readonly VITE_MONO_FONT_CSS_URL?: string;
 }
 interface ImportMeta {
   readonly env: ImportMetaEnv;

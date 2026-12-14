@@ -6,12 +6,12 @@ inputs:
     description: 'Iconify API server URL injected at build time.'
     required: false
     default: 'https://iconify.preprod.dev.infomaniak.ch/'
-  fonts_css_url:
+  base_font_css_url:
     description: 'Fonts CSS URL injected at build time. Empty keeps the default dev stylesheet.'
     required: false
     default: ''
-  fonts_css_url_mono:
-    description: 'Fonts CSS URL injected at build time. Empty keeps the default dev stylesheet.'
+  mono_font_css_url:
+    description: 'Monospace fonts CSS URL injected at build time. Empty keeps the default dev stylesheet.'
     required: false
     default: ''
   kchat_webhook_id:
@@ -84,8 +84,8 @@ runs:
       shell: bash
       env:
         VITE_ICONIFY_API_URL: ${{ inputs.iconify_api_url }}
-        VITE_FONTS_CSS_URL: ${{ inputs.fonts_css_url != '' && inputs.fonts_css_url || 'https://fonts.storage.infomaniak.com/design-system/dev/infomaniak-sans.min.css' }}
-        VITE_FONTS_CSS_URL_MONO: ${{ inputs.fonts_css_url_mono != '' && inputs.fonts_css_url_mono || 'https://fonts.storage.infomaniak.com/design-system/dev/infomaniak-mono.min.css' }}
+        VITE_BASE_FONT_CSS_URL: ${{ inputs.base_font_css_url != '' && inputs.base_font_css_url || 'https://fonts.storage.infomaniak.com/design-system/dev/infomaniak-sans.min.css' }}
+        VITE_MONO_FONT_CSS_URL: ${{ inputs.mono_font_css_url != '' && inputs.mono_font_css_url || 'https://fonts.storage.infomaniak.com/design-system/dev/infomaniak-mono.min.css' }}
         KCHAT_WEBHOOK_ID: ${{ inputs.kchat_webhook_id }}
 
     - name: Normalize Storybook build for subpath hosting

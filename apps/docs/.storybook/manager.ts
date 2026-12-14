@@ -1,6 +1,6 @@
 import { addons } from 'storybook/manager-api';
 import { create, getPreferredColorScheme } from 'storybook/theming';
-import { FONT_BASE } from '../src/lib/font-stack.ts';
+import { FONT_BASE } from '../src/lib/font/base/font-base.ts';
 
 addons.setConfig({
   // `base` follows the OS color scheme (create() would apply the same
