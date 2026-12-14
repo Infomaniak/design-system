@@ -189,6 +189,13 @@
         "$extensions": {
           "scopes": []
         }
+      },
+      "semibold": {
+        "$value": "{font.weight.600}",
+        "$description": "Semibold weight for emphasized labels and headings.",
+        "$extensions": {
+          "scopes": []
+        }
       }
     }
   }

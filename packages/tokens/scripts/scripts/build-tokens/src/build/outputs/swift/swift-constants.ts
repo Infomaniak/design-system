@@ -21,6 +21,7 @@ export const EXCLUDED_SWIFT_TOKEN_ROOTS = [
   'breakpoint',
   'ratio',
   'typography',
+  'typography-mono',
 ];
 
 export function isExcludedSwiftToken(token: { readonly name: readonly string[] }): boolean {
