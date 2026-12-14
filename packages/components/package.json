@@ -36,7 +36,7 @@
   ],
   "private": true,
   "dependencies": {
-    "@lit-labs/signals": "^0.3.0",
+    "@lit-labs/signals": "patch:@lit-labs/signals@npm%3A0.3.0#~/.yarn/patches/@lit-labs-signals-npm-0.3.0-740b88ed67.patch",
     "idb": "^8.0.4",
     "lit": "^3.3.3",
     "signal-polyfill": "^0.2.2",
@@ -47,7 +47,7 @@
     "@iconify/types": "^2.0.0",
     "@storybook/web-components-vite": "^10.6.8",
     "@types/react": "^19.3.0",
-    "@wc-toolkit/jsx-types": "patch:@wc-toolkit/jsx-types@npm%3A1.8.2#~/.yarn/patches/@wc-toolkit-jsx-types-npm-1.8.2-963b8c1094.patch",
+    "@wc-toolkit/jsx-types": "^1.8.5",
     "@wc-toolkit/type-parser": "1.3.1",
     "custom-element-jet-brains-integration": "^1.8.0",
     "custom-element-vs-code-integration": "^1.5.0",

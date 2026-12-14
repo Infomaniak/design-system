@@ -98,7 +98,17 @@ runs:
         publish_branch: gh-pages
         publish_dir: apps/docs/storybook-static
         destination_dir: ${{ steps.pages.outputs.destination_dir }}
-        keep_files: true
+        # keep_files must stay false: with destination_dir set, peaceiris v4
+        # cleans ONLY the destination directory (git rm -r '*' from inside it)
+        # before adding the fresh build, so each deploy target exactly mirrors
+        # its build in a single commit while sibling targets (PR previews,
+        # other branches, .nojekyll) are preserved. Setting it to true would
+        # stack one generation of content-hashed assets per deploy
+        # (storybook/develop reached 277 stale variants of iframe-*.js).
+        # Never deploy without destination_dir: keep_files false would then
+        # clean the whole branch — should_deploy == 'true' always comes with a
+        # non-empty destination_dir from the prepare step.
+        keep_files: false
         enable_jekyll: false
 
     # Two Storybook deployments (e.g. a develop push and a release-PR preview)
@@ -116,7 +126,7 @@ runs:
         publish_branch: gh-pages
         publish_dir: apps/docs/storybook-static
         destination_dir: ${{ steps.pages.outputs.destination_dir }}
-        keep_files: true
+        keep_files: false
         enable_jekyll: false
 
     - name: Upload Storybook artifact

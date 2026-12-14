@@ -1,0 +1,5 @@
+---
+'@infomaniak-design-system/figma-plugin-icons': minor
+---
+
+ESDS icons Figma plugin: generate dev versions and Filled versions, name and tag icons. Frames and Groups (e.g. icons inserted by the Lucide plugin) are now accepted as sources, next to Components and ComponentSets. Generated icons are named `esds/icon/<name>`, with a name suggested from the source following the naming convention (e.g. `eye-off` → `eye-slash`) and 10 to 12 suggested tags written to the description (`@filled` added on Filled versions); both are editable before generating. Four persisted switches choose what to generate: the designer ComponentSet (16 → 40 px, Outline and/or Filled rows, reference layout with a dashed border) and the 24px dev components with live strokes (`esds/icon/<name>` and `esds/icon/<name>-filled`). Filled versions come from the source's Filled variant, or are derived automatically from the outline (closed shapes filled, inner details knocked out). The zip now also ships `LUCIDE-LICENSE.txt` for the bundled Lucide metadata.

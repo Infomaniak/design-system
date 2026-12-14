@@ -34,14 +34,16 @@ const HEADER = `/**
  * Custom attributes (classes extending \`CustomAttribute\`) are HTML attributes applied to native
  * elements (e.g. \`<button esds-button>\`), not custom element tags. As the custom elements manifest
  * has no notion of custom attributes, they are excluded from the generated element typings, and
- * their JSX typings are generated here from the \`@host\` and \`@attr\` JSDoc tags of their classes,
- * mirroring the runtime validation performed by each custom attribute.
+ * their JSX typings are generated here from the \`@host\`, \`@attr\` and \`@value\` JSDoc tags of their
+ * classes, mirroring the runtime validation performed by each custom attribute.
  *
  * NOTE: React 19 drops boolean-valued unknown attributes (unless \`data-\`/\`aria-\` prefixed), so
  * presence attributes are typed as \`'' | undefined\`: pass them as empty strings in JSX (e.g.
  * \`esds-button=""\`). Attributes natively typed as booleans by React (e.g. \`disabled\` on
  * \`<button>\`) keep their boolean typing, widened with the empty-string form for the hosts where
- * it is not natively boolean (e.g. \`disabled=""\` on anchors).
+ * it is not natively boolean (e.g. \`disabled=""\` on anchors). Attributes documented with a value
+ * (via a \`@value\` tag, e.g. \`esds-body\`) are typed with their documented union instead (e.g.
+ * \`esds-body="md"\`).
  *
  * NOTE: only React is covered for now. The file is part of the public API, so the module
  * augmentations are applied to any consumer importing \`@infomaniak-design-system/components\`.
@@ -230,13 +232,15 @@ function renderAttributeMemberDoc(description: string, name: string, isPresence:
  * Renders the attributes surface section of a custom attribute (its interface).
  */
 function renderAttributeInterface(source: CustomAttributeSource): string {
+  const tagAttributeType: string | undefined = source.value?.type;
+  const tagDescription: string =
+    source.value === undefined
+      ? `Applies the \`${source.tagName}\` custom attribute.`
+      : `Applies the \`${source.tagName}\` custom attribute. ${source.value.description}`;
+
   const members: readonly string[] = [
-    renderAttributeMemberDoc(
-      `Applies the \`${source.tagName}\` custom attribute.`,
-      source.tagName,
-      true,
-    ),
-    `  '${source.tagName}'?: ${toReactAttributeType(undefined)} | undefined;`,
+    renderAttributeMemberDoc(tagDescription, source.tagName, tagAttributeType === undefined),
+    `  '${source.tagName}'?: ${toReactAttributeType(tagAttributeType)} | undefined;`,
     ...source.attributes.flatMap((attribute: CustomAttributeSourceAttribute): readonly string[] => [
       renderAttributeMemberDoc(attribute.description, attribute.name, attribute.type === undefined),
       `  '${attribute.name}'?: ${toReactAttributeType(attribute.type)} | undefined;`,
