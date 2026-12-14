@@ -93,6 +93,20 @@ describe('buildTailwindTokens', () => {
     expect(themeInlineBlock).not.toContain('--max-height-none');
   });
 
+  it('should not emit the max sizing value guard when the spacing scale only contains `none`', async () => {
+    const output: string = await buildTailwindCss([
+      COLOR_TOKEN,
+      createMockToken(['spacing', 'none'], 'dimension', { value: 0, unit: 'px' }),
+    ]);
+
+    expect(output).toContain('@source not inline("{w,min-w,h,min-h,size}-{none}");');
+    expect(output).not.toContain('@source not inline("{max-w,');
+
+    // the built-in statics are still kept out of the functional fallback's way
+    expect(output).toContain('--max-width-none: none;');
+    expect(output).toContain('--max-height-none: none;');
+  });
+
   it('should not emit the named sizing value guards when the collection has no spacing token', async () => {
     const output: string = await buildTailwindCss([COLOR_TOKEN]);
 
