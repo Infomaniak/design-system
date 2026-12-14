@@ -14,6 +14,7 @@ export default defineConfig({
     target: 'es2022',
   },
   test: {
+    globalSetup: ['./vitest.global-setup.ts'],
     // dir: 'src',
     dir: '.',
     environment: 'happy-dom',
@@ -69,6 +70,10 @@ export default defineConfig({
         'playwright-vr-results-metadata.json',
         'playwright-vr-report/**',
         'playwright-e2e-report/**',
+        // Browser wiring of the playground page: it needs the playground-elements
+        // custom elements (unavailable under happy-dom), and all of its share-URL
+        // logic lives in apps/docs/playground/src/share-url.ts, which is tested.
+        'apps/docs/playground/src/main.ts',
       ],
       thresholds: {
         100: true,

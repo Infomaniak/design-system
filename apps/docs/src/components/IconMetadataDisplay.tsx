@@ -5,7 +5,7 @@ function Pill({ label }: { label: string }) {
 }
 
 const IconMetadataDisplay = ({
-  metadata: { collection, license, tags, categories, aliases },
+  metadata: { collection, license, tags, categories, aliases, description },
 }: IconMetadataDisplayProps) => {
   return (
     <>
@@ -37,6 +37,12 @@ const IconMetadataDisplay = ({
           width: max-content;
         }
       `}</style>
+      {(description ?? '') !== '' && (
+        <div className="metadata-section">
+          <div className="metadata-label">Description:</div>
+          <div className="metadata-value">{description}</div>
+        </div>
+      )}
       {tags.length > 0 && (
         <div className="metadata-section">
           <div className="metadata-label">Tags:</div>

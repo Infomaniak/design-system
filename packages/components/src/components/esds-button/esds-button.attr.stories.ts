@@ -94,6 +94,7 @@ export const Button: StoryObj<
     html`<button
       ${defineEsdsButtonAttr}
       esds-button
+      type="button"
       ?disabled=${args.disabled}
       ?loading=${args.loading}
       data-esds-button-type=${ifDefined(args.buttonType)}
@@ -156,6 +157,7 @@ export const TextOnly: StoryObj<
     html`<button
       ${defineEsdsButtonAttr}
       esds-button
+      type="button"
       ?disabled=${args.disabled}
       ?loading=${args.loading}
     >
@@ -177,6 +179,7 @@ export const Types: StoryObj<EsdsButtonAttr & HTMLButtonElement & ExtraControls>
           <button
             ${defineEsdsButtonAttr}
             esds-button
+            type="button"
             data-esds-button-type=${ifDefined(variant)}
             ?disabled=${args.disabled}
             ?loading=${args.loading}
@@ -187,6 +190,7 @@ export const Types: StoryObj<EsdsButtonAttr & HTMLButtonElement & ExtraControls>
           <button
             ${defineEsdsButtonAttr}
             esds-button
+            type="button"
             data-esds-button-type=${ifDefined(variant)}
             square
             aria-label=${variant}
@@ -215,6 +219,7 @@ export const Sizes: StoryObj<EsdsButtonAttr & HTMLButtonElement & ExtraControls>
           <button
             ${defineEsdsButtonAttr}
             esds-button
+            type="button"
             data-esds-button-size=${ifDefined(variant)}
             ?disabled=${args.disabled}
             ?loading=${args.loading}
@@ -225,6 +230,7 @@ export const Sizes: StoryObj<EsdsButtonAttr & HTMLButtonElement & ExtraControls>
           <button
             ${defineEsdsButtonAttr}
             esds-button
+            type="button"
             data-esds-button-size=${ifDefined(variant)}
             square
             aria-label=${variant}
@@ -263,6 +269,7 @@ export const AuthorAriaLabel: StoryObj = {
       <button
         ${defineEsdsButtonAttr}
         esds-button
+        type="button"
         aria-label="open button"
       >
         <esds-icon name="esds:plus"></esds-icon>

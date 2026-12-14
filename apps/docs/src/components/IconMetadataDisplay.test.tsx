@@ -82,4 +82,24 @@ describe('IconMetadataDisplay', () => {
     expect(screen.getByText('License:')).toBeTruthy();
     expect(screen.getByText('Apache 2.0')).toBeTruthy();
   });
+
+  it('renders the description section', () => {
+    render(
+      <IconMetadataDisplay
+        metadata={{ ...mockMetadata, description: 'An icon representing a house' }}
+      />,
+    );
+    expect(screen.getByText('Description:')).toBeTruthy();
+    expect(screen.getByText('An icon representing a house')).toBeTruthy();
+  });
+
+  it('hides description section when description is missing', () => {
+    render(<IconMetadataDisplay metadata={mockMetadata} />);
+    expect(screen.queryByText('Description:')).toBeNull();
+  });
+
+  it('hides description section when description is empty', () => {
+    render(<IconMetadataDisplay metadata={{ ...mockMetadata, description: '' }} />);
+    expect(screen.queryByText('Description:')).toBeNull();
+  });
 });

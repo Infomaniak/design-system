@@ -73,6 +73,7 @@ export const Default: StoryObj<
     <button
       ${defineEsdsAvatarButtonAttr}
       esds-avatar-button
+      type="button"
       data-esds-avatar-size="${args.size}"
       ?disabled=${args.disabled}
     >
@@ -93,6 +94,7 @@ export const WithImage: StoryObj<
     <button
       ${defineEsdsAvatarButtonAttr}
       esds-avatar-button
+      type="button"
       data-esds-avatar-size="${args.size}"
       ?disabled=${args.disabled}
     >
@@ -111,6 +113,7 @@ export const WithInitials: StoryObj<
     <button
       ${defineEsdsAvatarButtonAttr}
       esds-avatar-button
+      type="button"
       data-esds-avatar-size="${args.size}"
       ?disabled=${args.disabled}
     >
@@ -129,6 +132,7 @@ export const WithIcon: StoryObj<
     <button
       ${defineEsdsAvatarButtonAttr}
       esds-avatar-button
+      type="button"
       data-esds-avatar-size="${args.size}"
       ?disabled=${args.disabled}
     >

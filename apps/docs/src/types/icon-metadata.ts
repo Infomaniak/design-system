@@ -12,6 +12,8 @@ export interface IconMetadata {
   readonly categories: readonly string[];
   /** Associated aliases */
   readonly aliases: readonly string[];
+  /** Human-readable description extracted from the Figma component, if any */
+  readonly description?: string;
   /** Collection/prefix name */
   readonly collection: string;
   /** License information */

@@ -16,8 +16,9 @@ export interface EsdsAvatarButtonAttrDefineOptions {
  *
  * @summary Avatar Button attribute
  * @element esds-avatar-button
- * @attr disabled - Disables the button
- * @attr loading - No loading state
+ * @host button, a
+ * @attr {boolean} disabled - Disables the button
+ * @attr loading - Displays a loading state on the button
  */
 export class EsdsAvatarButtonAttr extends EsdsButtonAttr {
   static override define({

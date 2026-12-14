@@ -28,6 +28,7 @@ import {
   buildOutlinedSvgsFromFigmaComponents,
   type OutlinedSvgWrite,
 } from './build-outlined-svg-from-figma-component.ts';
+import { extractFigmaSvgMetadataFromRawString } from './extract-figma-svg-metadata-from-raw-string/extract-figma-svg-metadata-from-raw-string.ts';
 import { type FigmaSvgMetadata } from './figma-svg-metadata.ts';
 
 export const FIGMA_SVG_OUTLINES_SUB_DIRECTORY_NAME = 'outlines';
@@ -99,16 +100,10 @@ export function extractSvgFilesFromFigmaDesignFile({
             continue;
           }
 
-          const parts: readonly string[] = component.description.split(/\s+/g);
-
           svgsToLoad.push({
             id,
             name: extractIconName(component.name),
-            metadata: {
-              tags: extractSpecialParts(parts, '#'),
-              categories: extractSpecialParts(parts, '@'),
-              aliases: extractSpecialParts(parts, '!'),
-            },
+            metadata: extractFigmaSvgMetadataFromRawString(component.description),
           });
         }
 
@@ -259,16 +254,6 @@ function extractIconName(name: string): string {
   }
 
   return match[1];
-}
-
-function extractSpecialParts(parts: readonly string[], prefix: string): string[] {
-  return parts
-    .filter((input: string): boolean => {
-      return input.startsWith(prefix);
-    })
-    .map((input: string): string => {
-      return input.slice(prefix.length);
-    });
 }
 
 async function fetchFigmaSvgAsset(url: string): Promise<string> {
