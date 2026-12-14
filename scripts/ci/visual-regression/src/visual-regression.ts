@@ -1,5 +1,19 @@
 export const VR_COMMENT_MARKER: string = '<!-- visual-regression-report -->';
 
+/**
+ * Builds the message used when the Playwright report is unavailable: it
+ * explains what blocked the visual regression run when the workflow provides a
+ * reason (e.g. the Storybook deployment was not reachable), and falls back to
+ * a generic message otherwise.
+ */
+export function resolveReportUnavailableMessage(blockedReason?: string): string {
+  if (blockedReason !== undefined && blockedReason !== '') {
+    return `Visual regression could not run: ${blockedReason}.`;
+  }
+
+  return 'Playwright JSON report not found or unreadable.';
+}
+
 export type VisualRegressionStatus = 'passed' | 'failed' | 'errored' | 'no-stories';
 
 export interface VisualRegressionResult {
