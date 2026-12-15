@@ -13,7 +13,7 @@
             "html`<p>\n  Press\n  <kbd\n    ${defineEsdsKbdAttr}\n    esds-kbd\n    data-esds-kbd-size=${",
             {
               "kind": "code",
-              "arg": "size",
+              "arg": "data-esds-kbd-size",
               "text": "'medium'"
             },
             "}\n    >${",

@@ -13,7 +13,7 @@
             "html`<esds-avatar\n  data-esds-avatar-size=${ifDefined(",
             {
               "kind": "code",
-              "arg": "size",
+              "arg": "data-esds-avatar-size",
               "text": "'extra-large'"
             },
             ")}\n  shape=\"${ifDefined(",
@@ -51,7 +51,7 @@
             "html`<esds-avatar\n  data-esds-avatar-size=${ifDefined(",
             {
               "kind": "code",
-              "arg": "size",
+              "arg": "data-esds-avatar-size",
               "text": "'extra-large'"
             },
             ")}\n  shape=\"${ifDefined(",
@@ -71,7 +71,7 @@
             "html`<esds-avatar\n  data-esds-avatar-size=${ifDefined(",
             {
               "kind": "code",
-              "arg": "size",
+              "arg": "data-esds-avatar-size",
               "text": "'extra-large'"
             },
             ")}\n  shape=\"${ifDefined(",
@@ -91,7 +91,7 @@
             "html`<esds-avatar\n  data-esds-avatar-size=${ifDefined(",
             {
               "kind": "code",
-              "arg": "size",
+              "arg": "data-esds-avatar-size",
               "text": "'extra-large'"
             },
             ")}\n  shape=\"${ifDefined(",
@@ -111,7 +111,7 @@
             "html`\n  <style>\n    .avatars-container {\n      display: flex;\n      align-items: center;\n      justify-content: start;\n      gap: 24px;\n    }\n  </style>\n  <div class=\"avatars-container\">\n    <!-- the image fails to load, falling back to the initials -->\n    <esds-avatar\n      data-esds-avatar-size=\"${",
             {
               "kind": "code",
-              "arg": "size",
+              "arg": "data-esds-avatar-size",
               "text": "'extra-large'"
             },
             "}\"\n      shape=\"${ifDefined(",
@@ -123,7 +123,7 @@
             ")}\"\n      image=\"data:image/png;base64,aW52YWxpZA==\"\n      initials=\"AB\"\n    ></esds-avatar>\n    <!-- the image fails to load, falling back to the icon -->\n    <esds-avatar\n      data-esds-avatar-size=\"${",
             {
               "kind": "code",
-              "arg": "size",
+              "arg": "data-esds-avatar-size",
               "text": "'extra-large'"
             },
             "}\"\n      shape=\"${ifDefined(",
@@ -135,7 +135,7 @@
             ")}\"\n      image=\"data:image/png;base64,aW52YWxpZA==\"\n      icon=\"esds:calendar-user\"\n    ></esds-avatar>\n    <!-- the image fails to load, falling back to the default user icon -->\n    <esds-avatar\n      data-esds-avatar-size=\"${",
             {
               "kind": "code",
-              "arg": "size",
+              "arg": "data-esds-avatar-size",
               "text": "'extra-large'"
             },
             "}\"\n      shape=\"${ifDefined(",

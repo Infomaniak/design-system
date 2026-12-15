@@ -45,8 +45,8 @@ It inherits the same behavior and properties as the [esds-button](../button.md).
 | Name | Type | Default | Required | Description |
 | :--- | :--- | :--- | :--- | :--- |
 | disabled | boolean | — | No | Disables the button |
-| loading | — | — | No | Displays a loading state on the button |
-| square | — | — | No | Removes the padding and forces a square icon-only button |
+| loading | boolean | — | No | Displays a loading state on the button |
+| square | boolean | — | No | Removes the padding and forces a square icon-only button |
 | data-esds-button-type | 'primary' \| 'primary-destructive' \| 'secondary' \| 'secondary-destructive' \| 'ghost-primary' \| 'ghost-secondary' \| 'ghost-destructive' | — | No | Applies a button type (`primary`, `secondary`, `ghost-*`, …) |
 | data-esds-button-size | 'small' \| 'medium' \| 'large' | — | No | Applies a button size (`small`, `medium`, `large`) |
 
@@ -55,56 +55,23 @@ It inherits the same behavior and properties as the [esds-button](../button.md).
 ### Default
 
 ```html
-<button
-      esds-avatar-button
-      type="button"
-      data-esds-avatar-size="extra-large"
-    >
-      <esds-avatar
-        shape="circle"
-        icon=""
-        initials=""></esds-avatar>
-    </button>
+<button esds-avatar-button></button>
 ```
 
 ### With Image
 
 ```html
-<button
-      esds-avatar-button
-      type="button"
-      data-esds-avatar-size="extra-large"
-    >
-      <esds-avatar
-        shape="circle"
-        image=""></esds-avatar>
-    </button>
+<button esds-avatar-button></button>
 ```
 
 ### With Initials
 
 ```html
-<button
-      esds-avatar-button
-      type="button"
-      data-esds-avatar-size="extra-large"
-    >
-      <esds-avatar
-        shape="circle"
-        initials="AB"></esds-avatar>
-    </button>
+<button esds-avatar-button></button>
 ```
 
 ### With Icon
 
 ```html
-<button
-      esds-avatar-button
-      type="button"
-      data-esds-avatar-size="extra-large"
-    >
-      <esds-avatar
-        shape="circle"
-        icon="esds:calendar-user"></esds-avatar>
-    </button>
+<button esds-avatar-button></button>
 ```

@@ -2487,8 +2487,9 @@ Tailwind tokens are scoped by their respective namespace.
 
 Sizing utilities (`w-*`, `h-*`, `min-w-*`, `max-w-*`, `size-*`) intentionally resolve no DS token: sizes
 should adapt to their content and container, and fixed dimensions are a product-specific decision — see
-the [Sizing guide](llms/design-tokens/t2/sizing.md). Note that variant-prefixed forms (e.g.
-`hover:w-md`) may still compile due to an engine limitation — avoid them.
+the [Sizing guide](llms/design-tokens/t2/sizing.md). The built-in reset utilities
+`max-w-none` and `max-h-none` keep working. Note that variant-prefixed forms (e.g. `hover:w-md`) may
+still compile due to an engine limitation — avoid them.
 
 #### States
 
@@ -14910,7 +14911,7 @@ T3 tokens are component-specific design tokens that reference T1 (primitive) and
   - The `aqua` and `cyan` primitive palettes swap names: `aqua` is now the sky blue (`#009cd4` at 600) and `cyan` the teal (`#0f6e77` at 600). All semantic tokens were updated so their rendered colors stay the same, but direct uses of `color.aqua.*` / `color.cyan.*` primitives (e.g. `--esds-color-aqua-600`) now return the other palette.
   - The `citrus` data-viz color is replaced by `cyan` (teal): `color.*.dataviz.citrus.*` tokens and the `citrus` dataviz modifier context are renamed to `cyan`, with new values. The `citrus` primitive palette is kept.
 
-- [#561](https://github.com/Infomaniak/design-system/pull/561) [`56bd8b8`](https://github.com/Infomaniak/design-system/commit/56bd8b811ec1f5e98f05c51f9d564e7609b67acb): Removed the sizing utilities resolved from the named spacing tokens: `w-*`, `h-*`, `min-w-*`, `max-w-*` and `size-*` no longer accept the spacing scale names (`w-xs` … `w-8xl`), keeping dimensions token-free as described in the new Sizing documentation page. Spacing utilities (`p-*`, `m-*`, `gap-*`) are unaffected, and arbitrary values (e.g. `w-[56px]`) keep working: capture fixed dimensions in product CSS variables when helpful and consume them with a utility (e.g. `w-(--my-fixed-width)`). Note that variant-prefixed forms (e.g. `hover:w-md`) may still compile and should be avoided.
+- [#561](https://github.com/Infomaniak/design-system/pull/561) [`56bd8b8`](https://github.com/Infomaniak/design-system/commit/56bd8b811ec1f5e98f05c51f9d564e7609b67acb): Removed the sizing utilities resolved from the named spacing tokens: `w-*`, `h-*`, `min-w-*`, `max-w-*` and `size-*` no longer accept the spacing scale names (`w-xs` … `w-8xl`), keeping dimensions token-free as described in the new Sizing documentation page. Spacing utilities (`p-*`, `m-*`, `gap-*`) are unaffected, the built-in `max-w-none` and `max-h-none` reset utilities are preserved (including variant-prefixed forms), and arbitrary values (e.g. `w-[56px]`) keep working: capture fixed dimensions in product CSS variables when helpful and consume them with a utility (e.g. `w-(--my-fixed-width)`). Note that variant-prefixed forms (e.g. `hover:w-md`) may still compile and should be avoided.
 
 ### Patch Changes
 
@@ -16220,8 +16221,8 @@ It inherits the same behavior and properties as the [esds-button](llms/component
 | Name | Type | Default | Required | Description |
 | :--- | :--- | :--- | :--- | :--- |
 | disabled | boolean | — | No | Disables the button |
-| loading | — | — | No | Displays a loading state on the button |
-| square | — | — | No | Removes the padding and forces a square icon-only button |
+| loading | boolean | — | No | Displays a loading state on the button |
+| square | boolean | — | No | Removes the padding and forces a square icon-only button |
 | data-esds-button-type | 'primary' \| 'primary-destructive' \| 'secondary' \| 'secondary-destructive' \| 'ghost-primary' \| 'ghost-secondary' \| 'ghost-destructive' | — | No | Applies a button type (`primary`, `secondary`, `ghost-*`, …) |
 | data-esds-button-size | 'small' \| 'medium' \| 'large' | — | No | Applies a button size (`small`, `medium`, `large`) |
 
@@ -16230,58 +16231,25 @@ It inherits the same behavior and properties as the [esds-button](llms/component
 ### Default
 
 ```html
-<button
-      esds-avatar-button
-      type="button"
-      data-esds-avatar-size="extra-large"
-    >
-      <esds-avatar
-        shape="circle"
-        icon=""
-        initials=""></esds-avatar>
-    </button>
+<button esds-avatar-button></button>
 ```
 
 ### With Image
 
 ```html
-<button
-      esds-avatar-button
-      type="button"
-      data-esds-avatar-size="extra-large"
-    >
-      <esds-avatar
-        shape="circle"
-        image=""></esds-avatar>
-    </button>
+<button esds-avatar-button></button>
 ```
 
 ### With Initials
 
 ```html
-<button
-      esds-avatar-button
-      type="button"
-      data-esds-avatar-size="extra-large"
-    >
-      <esds-avatar
-        shape="circle"
-        initials="AB"></esds-avatar>
-    </button>
+<button esds-avatar-button></button>
 ```
 
 ### With Icon
 
 ```html
-<button
-      esds-avatar-button
-      type="button"
-      data-esds-avatar-size="extra-large"
-    >
-      <esds-avatar
-        shape="circle"
-        icon="esds:calendar-user"></esds-avatar>
-    </button>
+<button esds-avatar-button></button>
 ```
 
 ---
@@ -16703,8 +16671,8 @@ An icon-only button (e.g. a `square` button with only an `esds-icon` inside) has
 | Name | Type | Default | Required | Description |
 | :--- | :--- | :--- | :--- | :--- |
 | disabled | boolean | — | No | Disables the button |
-| loading | — | — | No | Displays a loading state on the button |
-| square | — | — | No | Removes the padding and forces a square icon-only button |
+| loading | boolean | — | No | Displays a loading state on the button |
+| square | boolean | — | No | Removes the padding and forces a square icon-only button |
 | data-esds-button-type | 'primary' \| 'primary-destructive' \| 'secondary' \| 'secondary-destructive' \| 'ghost-primary' \| 'ghost-secondary' \| 'ghost-destructive' | — | No | Applies a button type (`primary`, `secondary`, `ghost-*`, …) |
 | data-esds-button-size | 'small' \| 'medium' \| 'large' | — | No | Applies a button size (`small`, `medium`, `large`) |
 
@@ -17579,6 +17547,8 @@ Adding the custom attribute `esds-text-link` to an `<a>` element, applies the `e
 - [#576](https://github.com/Infomaniak/design-system/pull/576) [`cb39b51`](https://github.com/Infomaniak/design-system/commit/cb39b51de99f5d637be0da4198c5cb7eb81da6c3): Fixed a memory leak where components relying on `SignalWatcher` (including `esds-avatar` and `esds-icon`) were never garbage collected after being removed from the DOM: every mounted instance was permanently retained along with its whole DOM tree, causing unbounded memory growth in views that remount components (wizards, tab switching, pagination, virtualized lists).
 
   The leak came from a `FinalizationRegistry` ↔ `WeakMap` retention cycle inside `@lit-labs/signals`; the dependency is now patched to release its cleanup cell when a component disconnects (reported upstream as [lit/lit#5364](https://github.com/lit/lit/issues/5364)).
+
+- [#580](https://github.com/Infomaniak/design-system/pull/580) [`7cd7d1a`](https://github.com/Infomaniak/design-system/commit/7cd7d1a099d3c67b9e3b2ab86f28e345de9922c5): Vendored the `@lit-labs/signals` patch inside the package (`patches/`, relative `patch:` URL, shipped via `files`) so the memory-leak fix actually reaches consumers: the previous repo-root patch path only resolved inside this monorepo, making published builds of `0.8.x` fail to install outside of it.
 
 ## 0.8.0 (2026-12-08)
 

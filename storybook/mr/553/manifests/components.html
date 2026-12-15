@@ -626,7 +626,7 @@
 <main>
   <div class="wrap">
     <div class="note ok" style="margin-bottom: 16px;">
-              Using <code>custom-elements-manifest</code>. Generation took <strong>0.2s</strong>.
+              Using <code>custom-elements-manifest</code>. Generation took <strong>0.3s</strong>.
             </div>
     <h2 class="section-title">Components</h2>
     <div class="grid" role="list">
@@ -908,9 +908,9 @@ export type EsdsAvatarButtonAttrAttributes = {
   /** Disables the button */
   disabled?: boolean;
   /** Displays a loading state on the button */
-  loading?: string;
+  loading?: boolean;
   /** Removes the padding and forces a square icon-only button */
-  square?: string;
+  square?: boolean;
   /** Applies a button type (`primary`, `secondary`, `ghost-*`, …) */
   &#39;data-esds-button-type&#39;?: &#39;primary&#39; | &#39;primary-destructive&#39; | &#39;secondary&#39; | &#39;secondary-destructive&#39; | &#39;ghost-primary&#39; | &#39;ghost-secondary&#39; | &#39;ghost-destructive&#39;;
   /** Applies a button size (`small`, `medium`, `large`) */
@@ -941,6 +941,7 @@ export type EsdsAvatarButtonAttrAttributes = {
     type=&quot;button&quot;
     data-esds-avatar-size=&quot;${&#39;extra-large&#39;}&quot;
     ?disabled=${false}
+    ?loading=${false}
   &gt;
     &lt;esds-avatar
       shape=&quot;${ifDefined(&#39;circle&#39;)}&quot;
@@ -966,6 +967,7 @@ export type EsdsAvatarButtonAttrAttributes = {
     type=&quot;button&quot;
     data-esds-avatar-size=&quot;${&#39;extra-large&#39;}&quot;
     ?disabled=${false}
+    ?loading=${false}
   &gt;
     &lt;esds-avatar
       shape=&quot;${ifDefined(&#39;circle&#39;)}&quot;
@@ -989,6 +991,7 @@ export type EsdsAvatarButtonAttrAttributes = {
     type=&quot;button&quot;
     data-esds-avatar-size=&quot;${&#39;extra-large&#39;}&quot;
     ?disabled=${false}
+    ?loading=${false}
   &gt;
     &lt;esds-avatar
       shape=&quot;${ifDefined(&#39;circle&#39;)}&quot;
@@ -1012,6 +1015,7 @@ export type EsdsAvatarButtonAttrAttributes = {
     type=&quot;button&quot;
     data-esds-avatar-size=&quot;${&#39;extra-large&#39;}&quot;
     ?disabled=${false}
+    ?loading=${false}
   &gt;
     &lt;esds-avatar
       shape=&quot;${ifDefined(&#39;circle&#39;)}&quot;
@@ -1404,9 +1408,9 @@ export type EsdsButtonAttrAttributes = {
   /** Disables the button */
   disabled?: boolean;
   /** Displays a loading state on the button */
-  loading?: string;
+  loading?: boolean;
   /** Removes the padding and forces a square icon-only button */
-  square?: string;
+  square?: boolean;
   /** Applies a button type (`primary`, `secondary`, `ghost-*`, …) */
   &#39;data-esds-button-type&#39;?: &#39;primary&#39; | &#39;primary-destructive&#39; | &#39;secondary&#39; | &#39;secondary-destructive&#39; | &#39;ghost-primary&#39; | &#39;ghost-secondary&#39; | &#39;ghost-destructive&#39;;
   /** Applies a button size (`small`, `medium`, `large`) */
@@ -1436,6 +1440,7 @@ export type EsdsButtonAttrAttributes = {
   type=&quot;button&quot;
   ?disabled=${false}
   ?loading=${false}
+  ?square=${false}
   data-esds-button-type=${ifDefined(&#39;primary&#39;)}
   data-esds-button-size=${ifDefined(&#39;medium&#39;)}
   @click=&quot;${() =&gt; console.log(&#39;clicked&#39;)}&quot;
@@ -1460,6 +1465,7 @@ export type EsdsButtonAttrAttributes = {
   target=&quot;_blank&quot;
   ?disabled=${false}
   ?loading=${false}
+  ?square=${false}
 &gt;
   &lt;esds-icon name=&quot;esds:plus&quot;&gt;&lt;/esds-icon&gt;
   ${&#39;Link content&#39;}
@@ -1479,6 +1485,7 @@ export type EsdsButtonAttrAttributes = {
   type=&quot;button&quot;
   ?disabled=${false}
   ?loading=${false}
+  ?square=${false}
 &gt;
   ${&#39;Text content&#39;}
 &lt;/button&gt;`</code></pre>
@@ -4499,8 +4506,9 @@ Tailwind tokens are scoped by their respective namespace.
 
 Sizing utilities (`w-*`, `h-*`, `min-w-*`, `max-w-*`, `size-*`) intentionally resolve no DS token: sizes
 should adapt to their content and container, and fixed dimensions are a product-specific decision — see
-the [Sizing guide](./?path=/docs/design-tokens-t2-sizing--docs). Note that variant-prefixed forms (e.g.
-`hover:w-md`) may still compile due to an engine limitation — avoid them.
+the [Sizing guide](./?path=/docs/design-tokens-t2-sizing--docs). The built-in reset utilities
+`max-w-none` and `max-h-none` keep working. Note that variant-prefixed forms (e.g. `hover:w-md`) may
+still compile due to an engine limitation — avoid them.
 
 #### States
 

@@ -30,10 +30,12 @@
           "name": "loading",
           "description": "Displays a loading state on the button",
           "type": {
-            "name": "string"
+            "name": "boolean"
           },
           "table": {
-            "type": {},
+            "type": {
+              "summary": "boolean"
+            },
             "defaultValue": {},
             "category": "attributes"
           }
@@ -42,10 +44,12 @@
           "name": "square",
           "description": "Removes the padding and forces a square icon-only button",
           "type": {
-            "name": "string"
+            "name": "boolean"
           },
           "table": {
-            "type": {},
+            "type": {
+              "summary": "boolean"
+            },
             "defaultValue": {},
             "category": "attributes"
           }
@@ -93,7 +97,7 @@
           }
         }
       },
-      "apiDescription": "## Attributes\n\n```\nexport type EsdsButtonAttrAttributes = {\n  /** Disables the button */\n  disabled?: boolean;\n  /** Displays a loading state on the button */\n  loading?: string;\n  /** Removes the padding and forces a square icon-only button */\n  square?: string;\n  /** Applies a button type (`primary`, `secondary`, `ghost-*`, …) */\n  'data-esds-button-type'?: 'primary' | 'primary-destructive' | 'secondary' | 'secondary-destructive' | 'ghost-primary' | 'ghost-secondary' | 'ghost-destructive';\n  /** Applies a button size (`small`, `medium`, `large`) */\n  'data-esds-button-size'?: 'small' | 'medium' | 'large';\n}\n```",
+      "apiDescription": "## Attributes\n\n```\nexport type EsdsButtonAttrAttributes = {\n  /** Disables the button */\n  disabled?: boolean;\n  /** Displays a loading state on the button */\n  loading?: boolean;\n  /** Removes the padding and forces a square icon-only button */\n  square?: boolean;\n  /** Applies a button type (`primary`, `secondary`, `ghost-*`, …) */\n  'data-esds-button-type'?: 'primary' | 'primary-destructive' | 'secondary' | 'secondary-destructive' | 'ghost-primary' | 'ghost-secondary' | 'ghost-destructive';\n  /** Applies a button size (`small`, `medium`, `large`) */\n  'data-esds-button-size'?: 'small' | 'medium' | 'large';\n}\n```",
       "renderer": "web-components",
       "customElementsManifest": {
         "manifestPath": "../../packages/components/custom-elements.json",
@@ -174,10 +178,16 @@
               "name": "disabled"
             },
             {
+              "type": {
+                "text": "boolean"
+              },
               "description": "Displays a loading state on the button",
               "name": "loading"
             },
             {
+              "type": {
+                "text": "boolean"
+              },
               "description": "Removes the padding and forces a square icon-only button",
               "name": "square"
             },

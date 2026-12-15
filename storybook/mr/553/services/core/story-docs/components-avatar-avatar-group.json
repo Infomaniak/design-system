@@ -13,7 +13,7 @@
             "html`<esds-avatar-group\n  data-esds-avatar-size=${ifDefined(",
             {
               "kind": "code",
-              "arg": "size",
+              "arg": "data-esds-avatar-size",
               "text": "'extra-large'"
             },
             ")}\n  shape=\"${ifDefined(",
