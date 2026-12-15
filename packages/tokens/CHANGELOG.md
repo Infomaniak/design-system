@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.12.0 (2026-12-14)
+
+### Minor Changes
+
+- [#571](https://github.com/Infomaniak/design-system/pull/571) [`e0939a5`](https://github.com/Infomaniak/design-system/commit/e0939a5a5a0bc49e2d5f1dfbb02175837d85496e): **Breaking:** aligned color names with the Figma Token Core.
+
+  - The `aqua` and `cyan` primitive palettes swap names: `aqua` is now the sky blue (`#009cd4` at 600) and `cyan` the teal (`#0f6e77` at 600). All semantic tokens were updated so their rendered colors stay the same, but direct uses of `color.aqua.*` / `color.cyan.*` primitives (e.g. `--esds-color-aqua-600`) now return the other palette.
+  - The `citrus` data-viz color is replaced by `cyan` (teal): `color.*.dataviz.citrus.*` tokens and the `citrus` dataviz modifier context are renamed to `cyan`, with new values. The `citrus` primitive palette is kept.
+
+- [#561](https://github.com/Infomaniak/design-system/pull/561) [`56bd8b8`](https://github.com/Infomaniak/design-system/commit/56bd8b811ec1f5e98f05c51f9d564e7609b67acb): Removed the sizing utilities resolved from the named spacing tokens: `w-*`, `h-*`, `min-w-*`, `max-w-*` and `size-*` no longer accept the spacing scale names (`w-xs` … `w-8xl`), keeping dimensions token-free as described in the new Sizing documentation page. Spacing utilities (`p-*`, `m-*`, `gap-*`) are unaffected, the built-in `max-w-none` and `max-h-none` reset utilities are preserved (including variant-prefixed forms), and arbitrary values (e.g. `w-[56px]`) keep working: capture fixed dimensions in product CSS variables when helpful and consume them with a utility (e.g. `w-(--my-fixed-width)`). Note that variant-prefixed forms (e.g. `hover:w-md`) may still compile and should be avoided.
+
+### Patch Changes
+
+- [#569](https://github.com/Infomaniak/design-system/pull/569) [`0bed2da`](https://github.com/Infomaniak/design-system/commit/0bed2daa3cdc2b381e839caabbb0caaa3c9bde98): Adjusted the dark theme neutral border colors: `color.border.dim1` to `dim4` are now one gray step darker (`gray.500`, `gray.600`, `gray.700`, `gray.800`), matching the updated Figma Token Core.
+
 ## 0.11.0 (2026-12-08)
 
 ### Minor Changes
