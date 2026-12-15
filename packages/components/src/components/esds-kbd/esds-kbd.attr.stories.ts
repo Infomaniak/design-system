@@ -32,18 +32,18 @@ type Story = StoryObj<
   EsdsKbdAttr &
     HTMLElement & {
       text: string;
-      size: (typeof KBD_SIZES)[number];
+      'data-esds-kbd-size': (typeof KBD_SIZES)[number];
     }
 >;
 
 export const Default: Story = {
   args: {
     text: '/',
-    size: 'medium',
+    'data-esds-kbd-size': 'medium',
   },
   argTypes: {
     text: { table: { category: 'Demo inputs' } },
-    size: {
+    'data-esds-kbd-size': {
       control: 'select',
       options: KBD_SIZES,
       table: { category: 'attributes' },
@@ -55,7 +55,7 @@ export const Default: Story = {
       <kbd
         ${defineEsdsKbdAttr}
         esds-kbd
-        data-esds-kbd-size=${args.size}
+        data-esds-kbd-size=${args['data-esds-kbd-size']}
         >${args.text}</kbd
       >
       to open the search.

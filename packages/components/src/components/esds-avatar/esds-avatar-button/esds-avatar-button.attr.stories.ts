@@ -23,6 +23,7 @@ const defineEsdsAvatarButtonAttr = htmlElementRef((element: Element) => {
 
 interface AvatarButtonExtraControls extends AvatarStoryExtraControls {
   disabled: boolean;
+  loading: boolean;
   image: string;
   icon: string;
   initials: string;
@@ -41,8 +42,9 @@ const meta = {
   },
   args: {
     shape: 'circle',
-    size: 'extra-large',
+    'data-esds-avatar-size': 'extra-large',
     disabled: false,
+    loading: false,
     image: AVATAR_STORY_IMAGE,
     icon: '',
     initials: '',
@@ -53,7 +55,7 @@ const meta = {
       options: AVATAR_SHAPES,
       table: { category: 'attributes' },
     },
-    size: {
+    'data-esds-avatar-size': {
       control: 'select',
       options: AVATAR_SIZES,
       table: { category: 'attributes' },
@@ -61,8 +63,20 @@ const meta = {
     image: { table: { category: 'attributes' } },
     icon: { table: { category: 'attributes' } },
     initials: { table: { category: 'attributes' } },
+    // Not applicable here: square comes from the avatar's `shape`,
+    // and type/size from `data-esds-avatar-size`.
+    square: { table: { disable: true } },
+    'data-esds-button-type': { table: { disable: true } },
+    'data-esds-button-size': { table: { disable: true } },
   },
-} satisfies Meta<EsdsAvatarButtonAttr & AvatarButtonExtraControls>;
+} satisfies Meta<
+  EsdsAvatarButtonAttr &
+    AvatarButtonExtraControls & {
+      square: boolean;
+      'data-esds-button-type': string;
+      'data-esds-button-size': string;
+    }
+>;
 
 export default meta;
 
@@ -74,8 +88,9 @@ export const Default: StoryObj<
       ${defineEsdsAvatarButtonAttr}
       esds-avatar-button
       type="button"
-      data-esds-avatar-size="${args.size}"
+      data-esds-avatar-size="${args['data-esds-avatar-size']}"
       ?disabled=${args.disabled}
+      ?loading=${args.loading}
     >
       <esds-avatar
         shape="${ifDefined(args.shape)}"
@@ -95,8 +110,9 @@ export const WithImage: StoryObj<
       ${defineEsdsAvatarButtonAttr}
       esds-avatar-button
       type="button"
-      data-esds-avatar-size="${args.size}"
+      data-esds-avatar-size="${args['data-esds-avatar-size']}"
       ?disabled=${args.disabled}
+      ?loading=${args.loading}
     >
       <esds-avatar
         shape="${ifDefined(args.shape)}"
@@ -114,8 +130,9 @@ export const WithInitials: StoryObj<
       ${defineEsdsAvatarButtonAttr}
       esds-avatar-button
       type="button"
-      data-esds-avatar-size="${args.size}"
+      data-esds-avatar-size="${args['data-esds-avatar-size']}"
       ?disabled=${args.disabled}
+      ?loading=${args.loading}
     >
       <esds-avatar
         shape="${ifDefined(args.shape)}"
@@ -133,8 +150,9 @@ export const WithIcon: StoryObj<
       ${defineEsdsAvatarButtonAttr}
       esds-avatar-button
       type="button"
-      data-esds-avatar-size="${args.size}"
+      data-esds-avatar-size="${args['data-esds-avatar-size']}"
       ?disabled=${args.disabled}
+      ?loading=${args.loading}
     >
       <esds-avatar
         shape="${ifDefined(args.shape)}"

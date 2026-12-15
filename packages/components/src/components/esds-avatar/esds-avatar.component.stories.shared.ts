@@ -6,5 +6,5 @@ export const AVATAR_SIZES = ['extra-large', 'large', 'medium', 'small'] as const
 
 export interface AvatarStoryExtraControls {
   shape: (typeof AVATAR_SHAPES)[number];
-  size: (typeof AVATAR_SIZES)[number];
+  'data-esds-avatar-size': (typeof AVATAR_SIZES)[number];
 }

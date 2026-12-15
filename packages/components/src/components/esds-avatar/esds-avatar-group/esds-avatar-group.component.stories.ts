@@ -27,7 +27,7 @@ const meta = {
   },
   args: {
     shape: 'circle',
-    size: 'extra-large',
+    'data-esds-avatar-size': 'extra-large',
     count: 4,
   },
   argTypes: {
@@ -35,7 +35,7 @@ const meta = {
       control: 'select',
       options: AVATAR_SHAPES,
     },
-    size: {
+    'data-esds-avatar-size': {
       control: 'select',
       options: AVATAR_SIZES,
       table: { category: 'attributes' },
@@ -66,7 +66,7 @@ export const Default: StoryObj<
 > = {
   render: (args) =>
     html`<esds-avatar-group
-      data-esds-avatar-size=${ifDefined(args.size)}
+      data-esds-avatar-size=${ifDefined(args['data-esds-avatar-size'])}
       shape="${ifDefined(args.shape)}"
     >
       ${AVATAR_STORY_PEOPLE.slice(0, args.count).map(

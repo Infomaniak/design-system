@@ -25,14 +25,14 @@ const meta = {
   },
   args: {
     shape: 'circle',
-    size: 'extra-large',
+    'data-esds-avatar-size': 'extra-large',
   },
   argTypes: {
     shape: {
       control: 'select',
       options: AVATAR_SHAPES,
     },
-    size: {
+    'data-esds-avatar-size': {
       control: 'select',
       options: AVATAR_SIZES,
       table: { category: 'attributes' },
@@ -48,7 +48,7 @@ export const Default: StoryObj<EsdsAvatarComponent & AvatarStoryExtraControls> =
   },
   render: (args) =>
     html`<esds-avatar
-      data-esds-avatar-size=${ifDefined(args.size)}
+      data-esds-avatar-size=${ifDefined(args['data-esds-avatar-size'])}
       shape="${ifDefined(args.shape)}"
       image="${ifDefined(args.image)}"
       icon="${ifDefined(args.icon)}"
@@ -59,7 +59,7 @@ export const Default: StoryObj<EsdsAvatarComponent & AvatarStoryExtraControls> =
 export const WithImage: StoryObj<EsdsAvatarComponent & AvatarStoryExtraControls> = {
   render: (args) =>
     html`<esds-avatar
-      data-esds-avatar-size=${ifDefined(args.size)}
+      data-esds-avatar-size=${ifDefined(args['data-esds-avatar-size'])}
       shape="${ifDefined(args.shape)}"
       image="${AVATAR_STORY_IMAGE}"
     ></esds-avatar>`,
@@ -68,7 +68,7 @@ export const WithImage: StoryObj<EsdsAvatarComponent & AvatarStoryExtraControls>
 export const WithInitials: StoryObj<EsdsAvatarComponent & AvatarStoryExtraControls> = {
   render: (args) =>
     html`<esds-avatar
-      data-esds-avatar-size=${ifDefined(args.size)}
+      data-esds-avatar-size=${ifDefined(args['data-esds-avatar-size'])}
       shape="${ifDefined(args.shape)}"
       initials="AB"
     ></esds-avatar>`,
@@ -77,7 +77,7 @@ export const WithInitials: StoryObj<EsdsAvatarComponent & AvatarStoryExtraContro
 export const WithIcon: StoryObj<EsdsAvatarComponent & AvatarStoryExtraControls> = {
   render: (args) =>
     html`<esds-avatar
-      data-esds-avatar-size=${ifDefined(args.size)}
+      data-esds-avatar-size=${ifDefined(args['data-esds-avatar-size'])}
       shape="${ifDefined(args.shape)}"
       icon="esds:calendar-user"
     ></esds-avatar>`,
@@ -96,21 +96,21 @@ export const ImageFallback: StoryObj<EsdsAvatarComponent & AvatarStoryExtraContr
     <div class="avatars-container">
       <!-- the image fails to load, falling back to the initials -->
       <esds-avatar
-        data-esds-avatar-size="${args.size}"
+        data-esds-avatar-size="${args['data-esds-avatar-size']}"
         shape="${ifDefined(args.shape)}"
         image="data:image/png;base64,aW52YWxpZA=="
         initials="AB"
       ></esds-avatar>
       <!-- the image fails to load, falling back to the icon -->
       <esds-avatar
-        data-esds-avatar-size="${args.size}"
+        data-esds-avatar-size="${args['data-esds-avatar-size']}"
         shape="${ifDefined(args.shape)}"
         image="data:image/png;base64,aW52YWxpZA=="
         icon="esds:calendar-user"
       ></esds-avatar>
       <!-- the image fails to load, falling back to the default user icon -->
       <esds-avatar
-        data-esds-avatar-size="${args.size}"
+        data-esds-avatar-size="${args['data-esds-avatar-size']}"
         shape="${ifDefined(args.shape)}"
         image="data:image/png;base64,aW52YWxpZA=="
       ></esds-avatar>
