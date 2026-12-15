@@ -2487,8 +2487,9 @@ Tailwind tokens are scoped by their respective namespace.
 
 Sizing utilities (`w-*`, `h-*`, `min-w-*`, `max-w-*`, `size-*`) intentionally resolve no DS token: sizes
 should adapt to their content and container, and fixed dimensions are a product-specific decision — see
-the [Sizing guide](llms/design-tokens/t2/sizing.md). Note that variant-prefixed forms (e.g.
-`hover:w-md`) may still compile due to an engine limitation — avoid them.
+the [Sizing guide](llms/design-tokens/t2/sizing.md). The built-in reset utilities
+`max-w-none` and `max-h-none` keep working. Note that variant-prefixed forms (e.g. `hover:w-md`) may
+still compile due to an engine limitation — avoid them.
 
 #### States
 
@@ -14910,7 +14911,7 @@ T3 tokens are component-specific design tokens that reference T1 (primitive) and
   - The `aqua` and `cyan` primitive palettes swap names: `aqua` is now the sky blue (`#009cd4` at 600) and `cyan` the teal (`#0f6e77` at 600). All semantic tokens were updated so their rendered colors stay the same, but direct uses of `color.aqua.*` / `color.cyan.*` primitives (e.g. `--esds-color-aqua-600`) now return the other palette.
   - The `citrus` data-viz color is replaced by `cyan` (teal): `color.*.dataviz.citrus.*` tokens and the `citrus` dataviz modifier context are renamed to `cyan`, with new values. The `citrus` primitive palette is kept.
 
-- [#561](https://github.com/Infomaniak/design-system/pull/561) [`56bd8b8`](https://github.com/Infomaniak/design-system/commit/56bd8b811ec1f5e98f05c51f9d564e7609b67acb): Removed the sizing utilities resolved from the named spacing tokens: `w-*`, `h-*`, `min-w-*`, `max-w-*` and `size-*` no longer accept the spacing scale names (`w-xs` … `w-8xl`), keeping dimensions token-free as described in the new Sizing documentation page. Spacing utilities (`p-*`, `m-*`, `gap-*`) are unaffected, and arbitrary values (e.g. `w-[56px]`) keep working: capture fixed dimensions in product CSS variables when helpful and consume them with a utility (e.g. `w-(--my-fixed-width)`). Note that variant-prefixed forms (e.g. `hover:w-md`) may still compile and should be avoided.
+- [#561](https://github.com/Infomaniak/design-system/pull/561) [`56bd8b8`](https://github.com/Infomaniak/design-system/commit/56bd8b811ec1f5e98f05c51f9d564e7609b67acb): Removed the sizing utilities resolved from the named spacing tokens: `w-*`, `h-*`, `min-w-*`, `max-w-*` and `size-*` no longer accept the spacing scale names (`w-xs` … `w-8xl`), keeping dimensions token-free as described in the new Sizing documentation page. Spacing utilities (`p-*`, `m-*`, `gap-*`) are unaffected, the built-in `max-w-none` and `max-h-none` reset utilities are preserved (including variant-prefixed forms), and arbitrary values (e.g. `w-[56px]`) keep working: capture fixed dimensions in product CSS variables when helpful and consume them with a utility (e.g. `w-(--my-fixed-width)`). Note that variant-prefixed forms (e.g. `hover:w-md`) may still compile and should be avoided.
 
 ### Patch Changes
 
