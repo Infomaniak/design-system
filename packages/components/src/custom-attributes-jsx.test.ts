@@ -10,8 +10,10 @@ describe('custom attributes JSX typings', () => {
     // Presence attributes: React 19 drops boolean-valued unknown attributes, so the surface only
     // accepts the empty string.
     expectTypeOf<ButtonProps['esds-button']>().toEqualTypeOf<'' | undefined>();
-    expectTypeOf<ButtonProps['square']>().toEqualTypeOf<'' | undefined>();
-    expectTypeOf<ButtonProps['loading']>().toEqualTypeOf<'' | undefined>();
+    // `loading` and `square` are documented as booleans: they get the same widened form as the
+    // native `disabled` (boolean, plus the presence form for hosts where it is not native).
+    expectTypeOf<ButtonProps['square']>().toEqualTypeOf<boolean | '' | undefined>();
+    expectTypeOf<ButtonProps['loading']>().toEqualTypeOf<boolean | '' | undefined>();
     expectTypeOf<ButtonProps['data-esds-button-type']>().toEqualTypeOf<
       EsdsButtonType | undefined
     >();
@@ -73,9 +75,8 @@ describe('custom attributes JSX typings', () => {
 
     // @ts-expect-error - React 19 drops boolean-valued unknown attributes: the JSX shorthand would never reach the DOM
     const shorthandFlag: ComponentProps<'button'> = { 'esds-button': true };
-    // @ts-expect-error - boolean-valued modifiers are dropped by React 19 as well
-    const shorthandSquare: ComponentProps<'button'> = { square: true };
-    // @ts-expect-error - `loading` has no native boolean form on buttons or anchors
+    // Boolean-documented modifiers accept the boolean form, like the native `disabled`.
+    const booleanSquare: ComponentProps<'button'> = { square: true };
     const booleanLoading: ComponentProps<'button'> = { loading: true };
     // @ts-expect-error - 'banana' is not a valid button type
     const invalidType: ComponentProps<'button'> = { 'data-esds-button-type': 'banana' };
@@ -85,7 +86,7 @@ describe('custom attributes JSX typings', () => {
     void validButton;
     void validAnchor;
     void shorthandFlag;
-    void shorthandSquare;
+    void booleanSquare;
     void booleanLoading;
     void invalidType;
     void invalidSize;
