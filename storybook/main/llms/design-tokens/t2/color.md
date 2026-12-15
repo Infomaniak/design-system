@@ -652,42 +652,42 @@ T2 Color tokens provide semantic color definitions for backgrounds, text, border
       </td>
     </tr>
     <tr>
-      <td><div style=" border-radius: 4px; width: 100%; height: 75px; background: var(--esds-color-background-dataviz-citrus-dim1); border: 1px solid #e5e7eb; " ></div> <div data-preview-value="--esds-color-background-dataviz-citrus-dim1"></div></td>
+      <td><div style=" border-radius: 4px; width: 100%; height: 75px; background: var(--esds-color-background-dataviz-cyan-dim1); border: 1px solid #e5e7eb; " ></div> <div data-preview-value="--esds-color-background-dataviz-cyan-dim1"></div></td>
       <td>
         <div class="token-row">
-          <button class="token-value" data-clipboard="color.background.dataviz.citrus.dim1" type="button">color.background.dataviz.citrus.dim1</button>
+          <button class="token-value" data-clipboard="color.background.dataviz.cyan.dim1" type="button">color.background.dataviz.cyan.dim1</button>
         </div>
         <div class="token-row">
-          CSS: <button class="token-value" data-clipboard="var(--esds-color-background-dataviz-citrus-dim1)" type="button">var(--esds-color-background-dataviz-citrus-dim1)</button>
+          CSS: <button class="token-value" data-clipboard="var(--esds-color-background-dataviz-cyan-dim1)" type="button">var(--esds-color-background-dataviz-cyan-dim1)</button>
         </div>
-        <div class="token-row">Tailwind: <button class="token-value" data-clipboard="bg-dataviz-citrus-dim1" type="button">bg-dataviz-citrus-dim1</button></div>
-        <div class="token-row token-description">Strong citrus data-viz background (dim1).</div>
+        <div class="token-row">Tailwind: <button class="token-value" data-clipboard="bg-dataviz-cyan-dim1" type="button">bg-dataviz-cyan-dim1</button></div>
+        <div class="token-row token-description">Strong cyan data-viz background (dim1).</div>
       </td>
     </tr>
     <tr>
-      <td><div style=" border-radius: 4px; width: 100%; height: 75px; background: var(--esds-color-background-dataviz-citrus-dim2); border: 1px solid #e5e7eb; " ></div> <div data-preview-value="--esds-color-background-dataviz-citrus-dim2"></div></td>
+      <td><div style=" border-radius: 4px; width: 100%; height: 75px; background: var(--esds-color-background-dataviz-cyan-dim2); border: 1px solid #e5e7eb; " ></div> <div data-preview-value="--esds-color-background-dataviz-cyan-dim2"></div></td>
       <td>
         <div class="token-row">
-          <button class="token-value" data-clipboard="color.background.dataviz.citrus.dim2" type="button">color.background.dataviz.citrus.dim2</button>
+          <button class="token-value" data-clipboard="color.background.dataviz.cyan.dim2" type="button">color.background.dataviz.cyan.dim2</button>
         </div>
         <div class="token-row">
-          CSS: <button class="token-value" data-clipboard="var(--esds-color-background-dataviz-citrus-dim2)" type="button">var(--esds-color-background-dataviz-citrus-dim2)</button>
+          CSS: <button class="token-value" data-clipboard="var(--esds-color-background-dataviz-cyan-dim2)" type="button">var(--esds-color-background-dataviz-cyan-dim2)</button>
         </div>
-        <div class="token-row">Tailwind: <button class="token-value" data-clipboard="bg-dataviz-citrus-dim2" type="button">bg-dataviz-citrus-dim2</button></div>
-        <div class="token-row token-description">Soft citrus data-viz background (dim2).</div>
+        <div class="token-row">Tailwind: <button class="token-value" data-clipboard="bg-dataviz-cyan-dim2" type="button">bg-dataviz-cyan-dim2</button></div>
+        <div class="token-row token-description">Soft cyan data-viz background (dim2).</div>
       </td>
     </tr>
     <tr>
-      <td><div style=" border-radius: 4px; width: 100%; height: 75px; background: var(--esds-color-background-dataviz-citrus-dim3); border: 1px solid #e5e7eb; " ></div> <div data-preview-value="--esds-color-background-dataviz-citrus-dim3"></div></td>
+      <td><div style=" border-radius: 4px; width: 100%; height: 75px; background: var(--esds-color-background-dataviz-cyan-dim3); border: 1px solid #e5e7eb; " ></div> <div data-preview-value="--esds-color-background-dataviz-cyan-dim3"></div></td>
       <td>
         <div class="token-row">
-          <button class="token-value" data-clipboard="color.background.dataviz.citrus.dim3" type="button">color.background.dataviz.citrus.dim3</button>
+          <button class="token-value" data-clipboard="color.background.dataviz.cyan.dim3" type="button">color.background.dataviz.cyan.dim3</button>
         </div>
         <div class="token-row">
-          CSS: <button class="token-value" data-clipboard="var(--esds-color-background-dataviz-citrus-dim3)" type="button">var(--esds-color-background-dataviz-citrus-dim3)</button>
+          CSS: <button class="token-value" data-clipboard="var(--esds-color-background-dataviz-cyan-dim3)" type="button">var(--esds-color-background-dataviz-cyan-dim3)</button>
         </div>
-        <div class="token-row">Tailwind: <button class="token-value" data-clipboard="bg-dataviz-citrus-dim3" type="button">bg-dataviz-citrus-dim3</button></div>
-        <div class="token-row token-description">Subtle citrus data-viz background (dim3).</div>
+        <div class="token-row">Tailwind: <button class="token-value" data-clipboard="bg-dataviz-cyan-dim3" type="button">bg-dataviz-cyan-dim3</button></div>
+        <div class="token-row token-description">Subtle cyan data-viz background (dim3).</div>
       </td>
     </tr>
     <tr>
@@ -1744,42 +1744,42 @@ T2 Color tokens provide semantic color definitions for backgrounds, text, border
       </td>
     </tr>
     <tr>
-      <td><div style=" border-radius: 4px; width: 100%; height: 75px; background: var(--esds-color-content-on-dataviz-citrus-dim1); border: 1px solid #e5e7eb; " ></div> <div data-preview-value="--esds-color-content-on-dataviz-citrus-dim1"></div></td>
+      <td><div style=" border-radius: 4px; width: 100%; height: 75px; background: var(--esds-color-content-on-dataviz-cyan-dim1); border: 1px solid #e5e7eb; " ></div> <div data-preview-value="--esds-color-content-on-dataviz-cyan-dim1"></div></td>
       <td>
         <div class="token-row">
-          <button class="token-value" data-clipboard="color.content.on.dataviz.citrus.dim1" type="button">color.content.on.dataviz.citrus.dim1</button>
+          <button class="token-value" data-clipboard="color.content.on.dataviz.cyan.dim1" type="button">color.content.on.dataviz.cyan.dim1</button>
         </div>
         <div class="token-row">
-          CSS: <button class="token-value" data-clipboard="var(--esds-color-content-on-dataviz-citrus-dim1)" type="button">var(--esds-color-content-on-dataviz-citrus-dim1)</button>
+          CSS: <button class="token-value" data-clipboard="var(--esds-color-content-on-dataviz-cyan-dim1)" type="button">var(--esds-color-content-on-dataviz-cyan-dim1)</button>
         </div>
-        <div class="token-row">Tailwind: <button class="token-value" data-clipboard="text-on-dataviz-citrus-dim1" type="button">text-on-dataviz-citrus-dim1</button></div>
-        <div class="token-row token-description">Foreground on strong citrus data-viz backgrounds (dim1).</div>
+        <div class="token-row">Tailwind: <button class="token-value" data-clipboard="text-on-dataviz-cyan-dim1" type="button">text-on-dataviz-cyan-dim1</button></div>
+        <div class="token-row token-description">Foreground on strong cyan data-viz backgrounds (dim1).</div>
       </td>
     </tr>
     <tr>
-      <td><div style=" border-radius: 4px; width: 100%; height: 75px; background: var(--esds-color-content-on-dataviz-citrus-dim2); border: 1px solid #e5e7eb; " ></div> <div data-preview-value="--esds-color-content-on-dataviz-citrus-dim2"></div></td>
+      <td><div style=" border-radius: 4px; width: 100%; height: 75px; background: var(--esds-color-content-on-dataviz-cyan-dim2); border: 1px solid #e5e7eb; " ></div> <div data-preview-value="--esds-color-content-on-dataviz-cyan-dim2"></div></td>
       <td>
         <div class="token-row">
-          <button class="token-value" data-clipboard="color.content.on.dataviz.citrus.dim2" type="button">color.content.on.dataviz.citrus.dim2</button>
+          <button class="token-value" data-clipboard="color.content.on.dataviz.cyan.dim2" type="button">color.content.on.dataviz.cyan.dim2</button>
         </div>
         <div class="token-row">
-          CSS: <button class="token-value" data-clipboard="var(--esds-color-content-on-dataviz-citrus-dim2)" type="button">var(--esds-color-content-on-dataviz-citrus-dim2)</button>
+          CSS: <button class="token-value" data-clipboard="var(--esds-color-content-on-dataviz-cyan-dim2)" type="button">var(--esds-color-content-on-dataviz-cyan-dim2)</button>
         </div>
-        <div class="token-row">Tailwind: <button class="token-value" data-clipboard="text-on-dataviz-citrus-dim2" type="button">text-on-dataviz-citrus-dim2</button></div>
-        <div class="token-row token-description">Foreground on soft citrus data-viz backgrounds (dim2).</div>
+        <div class="token-row">Tailwind: <button class="token-value" data-clipboard="text-on-dataviz-cyan-dim2" type="button">text-on-dataviz-cyan-dim2</button></div>
+        <div class="token-row token-description">Foreground on soft cyan data-viz backgrounds (dim2).</div>
       </td>
     </tr>
     <tr>
-      <td><div style=" border-radius: 4px; width: 100%; height: 75px; background: var(--esds-color-content-on-dataviz-citrus-dim3); border: 1px solid #e5e7eb; " ></div> <div data-preview-value="--esds-color-content-on-dataviz-citrus-dim3"></div></td>
+      <td><div style=" border-radius: 4px; width: 100%; height: 75px; background: var(--esds-color-content-on-dataviz-cyan-dim3); border: 1px solid #e5e7eb; " ></div> <div data-preview-value="--esds-color-content-on-dataviz-cyan-dim3"></div></td>
       <td>
         <div class="token-row">
-          <button class="token-value" data-clipboard="color.content.on.dataviz.citrus.dim3" type="button">color.content.on.dataviz.citrus.dim3</button>
+          <button class="token-value" data-clipboard="color.content.on.dataviz.cyan.dim3" type="button">color.content.on.dataviz.cyan.dim3</button>
         </div>
         <div class="token-row">
-          CSS: <button class="token-value" data-clipboard="var(--esds-color-content-on-dataviz-citrus-dim3)" type="button">var(--esds-color-content-on-dataviz-citrus-dim3)</button>
+          CSS: <button class="token-value" data-clipboard="var(--esds-color-content-on-dataviz-cyan-dim3)" type="button">var(--esds-color-content-on-dataviz-cyan-dim3)</button>
         </div>
-        <div class="token-row">Tailwind: <button class="token-value" data-clipboard="text-on-dataviz-citrus-dim3" type="button">text-on-dataviz-citrus-dim3</button></div>
-        <div class="token-row token-description">Foreground on subtle citrus data-viz backgrounds (dim3).</div>
+        <div class="token-row">Tailwind: <button class="token-value" data-clipboard="text-on-dataviz-cyan-dim3" type="button">text-on-dataviz-cyan-dim3</button></div>
+        <div class="token-row token-description">Foreground on subtle cyan data-viz backgrounds (dim3).</div>
       </td>
     </tr>
     <tr>
@@ -2576,16 +2576,16 @@ T2 Color tokens provide semantic color definitions for backgrounds, text, border
       </td>
     </tr>
     <tr>
-      <td><div style=" border-radius: 4px; width: 100%; height: 75px; background: var(--esds-color-content-dataviz-citrus); border: 1px solid #e5e7eb; " ></div> <div data-preview-value="--esds-color-content-dataviz-citrus"></div></td>
+      <td><div style=" border-radius: 4px; width: 100%; height: 75px; background: var(--esds-color-content-dataviz-cyan); border: 1px solid #e5e7eb; " ></div> <div data-preview-value="--esds-color-content-dataviz-cyan"></div></td>
       <td>
         <div class="token-row">
-          <button class="token-value" data-clipboard="color.content.dataviz.citrus" type="button">color.content.dataviz.citrus</button>
+          <button class="token-value" data-clipboard="color.content.dataviz.cyan" type="button">color.content.dataviz.cyan</button>
         </div>
         <div class="token-row">
-          CSS: <button class="token-value" data-clipboard="var(--esds-color-content-dataviz-citrus)" type="button">var(--esds-color-content-dataviz-citrus)</button>
+          CSS: <button class="token-value" data-clipboard="var(--esds-color-content-dataviz-cyan)" type="button">var(--esds-color-content-dataviz-cyan)</button>
         </div>
-        <div class="token-row">Tailwind: <button class="token-value" data-clipboard="text-dataviz-citrus" type="button">text-dataviz-citrus</button></div>
-        <div class="token-row token-description">Citrus data-viz foreground color.</div>
+        <div class="token-row">Tailwind: <button class="token-value" data-clipboard="text-dataviz-cyan" type="button">text-dataviz-cyan</button></div>
+        <div class="token-row token-description">Cyan data-viz foreground color.</div>
       </td>
     </tr>
     <tr>
@@ -3239,42 +3239,42 @@ T2 Color tokens provide semantic color definitions for backgrounds, text, border
       </td>
     </tr>
     <tr>
-      <td><div style=" border-radius: 4px; width: 100%; height: 75px; background: var(--esds-color-border-on-dataviz-citrus-dim1); border: 1px solid #e5e7eb; " ></div> <div data-preview-value="--esds-color-border-on-dataviz-citrus-dim1"></div></td>
+      <td><div style=" border-radius: 4px; width: 100%; height: 75px; background: var(--esds-color-border-on-dataviz-cyan-dim1); border: 1px solid #e5e7eb; " ></div> <div data-preview-value="--esds-color-border-on-dataviz-cyan-dim1"></div></td>
       <td>
         <div class="token-row">
-          <button class="token-value" data-clipboard="color.border.on.dataviz.citrus.dim1" type="button">color.border.on.dataviz.citrus.dim1</button>
+          <button class="token-value" data-clipboard="color.border.on.dataviz.cyan.dim1" type="button">color.border.on.dataviz.cyan.dim1</button>
         </div>
         <div class="token-row">
-          CSS: <button class="token-value" data-clipboard="var(--esds-color-border-on-dataviz-citrus-dim1)" type="button">var(--esds-color-border-on-dataviz-citrus-dim1)</button>
+          CSS: <button class="token-value" data-clipboard="var(--esds-color-border-on-dataviz-cyan-dim1)" type="button">var(--esds-color-border-on-dataviz-cyan-dim1)</button>
         </div>
-        <div class="token-row">Tailwind: <button class="token-value" data-clipboard="border-on-dataviz-citrus-dim1" type="button">border-on-dataviz-citrus-dim1</button> <button class="token-value" data-clipboard="outline-on-dataviz-citrus-dim1" type="button">outline-on-dataviz-citrus-dim1</button></div>
-        <div class="token-row token-description">Border on strong citrus data-viz backgrounds (dim1).</div>
+        <div class="token-row">Tailwind: <button class="token-value" data-clipboard="border-on-dataviz-cyan-dim1" type="button">border-on-dataviz-cyan-dim1</button> <button class="token-value" data-clipboard="outline-on-dataviz-cyan-dim1" type="button">outline-on-dataviz-cyan-dim1</button></div>
+        <div class="token-row token-description">Border on strong cyan data-viz backgrounds (dim1).</div>
       </td>
     </tr>
     <tr>
-      <td><div style=" border-radius: 4px; width: 100%; height: 75px; background: var(--esds-color-border-on-dataviz-citrus-dim2); border: 1px solid #e5e7eb; " ></div> <div data-preview-value="--esds-color-border-on-dataviz-citrus-dim2"></div></td>
+      <td><div style=" border-radius: 4px; width: 100%; height: 75px; background: var(--esds-color-border-on-dataviz-cyan-dim2); border: 1px solid #e5e7eb; " ></div> <div data-preview-value="--esds-color-border-on-dataviz-cyan-dim2"></div></td>
       <td>
         <div class="token-row">
-          <button class="token-value" data-clipboard="color.border.on.dataviz.citrus.dim2" type="button">color.border.on.dataviz.citrus.dim2</button>
+          <button class="token-value" data-clipboard="color.border.on.dataviz.cyan.dim2" type="button">color.border.on.dataviz.cyan.dim2</button>
         </div>
         <div class="token-row">
-          CSS: <button class="token-value" data-clipboard="var(--esds-color-border-on-dataviz-citrus-dim2)" type="button">var(--esds-color-border-on-dataviz-citrus-dim2)</button>
+          CSS: <button class="token-value" data-clipboard="var(--esds-color-border-on-dataviz-cyan-dim2)" type="button">var(--esds-color-border-on-dataviz-cyan-dim2)</button>
         </div>
-        <div class="token-row">Tailwind: <button class="token-value" data-clipboard="border-on-dataviz-citrus-dim2" type="button">border-on-dataviz-citrus-dim2</button> <button class="token-value" data-clipboard="outline-on-dataviz-citrus-dim2" type="button">outline-on-dataviz-citrus-dim2</button></div>
-        <div class="token-row token-description">Border on soft citrus data-viz backgrounds (dim2).</div>
+        <div class="token-row">Tailwind: <button class="token-value" data-clipboard="border-on-dataviz-cyan-dim2" type="button">border-on-dataviz-cyan-dim2</button> <button class="token-value" data-clipboard="outline-on-dataviz-cyan-dim2" type="button">outline-on-dataviz-cyan-dim2</button></div>
+        <div class="token-row token-description">Border on soft cyan data-viz backgrounds (dim2).</div>
       </td>
     </tr>
     <tr>
-      <td><div style=" border-radius: 4px; width: 100%; height: 75px; background: var(--esds-color-border-on-dataviz-citrus-dim3); border: 1px solid #e5e7eb; " ></div> <div data-preview-value="--esds-color-border-on-dataviz-citrus-dim3"></div></td>
+      <td><div style=" border-radius: 4px; width: 100%; height: 75px; background: var(--esds-color-border-on-dataviz-cyan-dim3); border: 1px solid #e5e7eb; " ></div> <div data-preview-value="--esds-color-border-on-dataviz-cyan-dim3"></div></td>
       <td>
         <div class="token-row">
-          <button class="token-value" data-clipboard="color.border.on.dataviz.citrus.dim3" type="button">color.border.on.dataviz.citrus.dim3</button>
+          <button class="token-value" data-clipboard="color.border.on.dataviz.cyan.dim3" type="button">color.border.on.dataviz.cyan.dim3</button>
         </div>
         <div class="token-row">
-          CSS: <button class="token-value" data-clipboard="var(--esds-color-border-on-dataviz-citrus-dim3)" type="button">var(--esds-color-border-on-dataviz-citrus-dim3)</button>
+          CSS: <button class="token-value" data-clipboard="var(--esds-color-border-on-dataviz-cyan-dim3)" type="button">var(--esds-color-border-on-dataviz-cyan-dim3)</button>
         </div>
-        <div class="token-row">Tailwind: <button class="token-value" data-clipboard="border-on-dataviz-citrus-dim3" type="button">border-on-dataviz-citrus-dim3</button> <button class="token-value" data-clipboard="outline-on-dataviz-citrus-dim3" type="button">outline-on-dataviz-citrus-dim3</button></div>
-        <div class="token-row token-description">Border on subtle citrus data-viz backgrounds (dim3).</div>
+        <div class="token-row">Tailwind: <button class="token-value" data-clipboard="border-on-dataviz-cyan-dim3" type="button">border-on-dataviz-cyan-dim3</button> <button class="token-value" data-clipboard="outline-on-dataviz-cyan-dim3" type="button">outline-on-dataviz-cyan-dim3</button></div>
+        <div class="token-row token-description">Border on subtle cyan data-viz backgrounds (dim3).</div>
       </td>
     </tr>
     <tr>
@@ -3915,16 +3915,16 @@ T2 Color tokens provide semantic color definitions for backgrounds, text, border
       </td>
     </tr>
     <tr>
-      <td><div style=" border-radius: 4px; width: 100%; height: 75px; background: var(--esds-color-border-dataviz-citrus); border: 1px solid #e5e7eb; " ></div> <div data-preview-value="--esds-color-border-dataviz-citrus"></div></td>
+      <td><div style=" border-radius: 4px; width: 100%; height: 75px; background: var(--esds-color-border-dataviz-cyan); border: 1px solid #e5e7eb; " ></div> <div data-preview-value="--esds-color-border-dataviz-cyan"></div></td>
       <td>
         <div class="token-row">
-          <button class="token-value" data-clipboard="color.border.dataviz.citrus" type="button">color.border.dataviz.citrus</button>
+          <button class="token-value" data-clipboard="color.border.dataviz.cyan" type="button">color.border.dataviz.cyan</button>
         </div>
         <div class="token-row">
-          CSS: <button class="token-value" data-clipboard="var(--esds-color-border-dataviz-citrus)" type="button">var(--esds-color-border-dataviz-citrus)</button>
+          CSS: <button class="token-value" data-clipboard="var(--esds-color-border-dataviz-cyan)" type="button">var(--esds-color-border-dataviz-cyan)</button>
         </div>
-        <div class="token-row">Tailwind: <button class="token-value" data-clipboard="border-dataviz-citrus" type="button">border-dataviz-citrus</button> <button class="token-value" data-clipboard="outline-dataviz-citrus" type="button">outline-dataviz-citrus</button></div>
-        <div class="token-row token-description">Citrus data-viz border color.</div>
+        <div class="token-row">Tailwind: <button class="token-value" data-clipboard="border-dataviz-cyan" type="button">border-dataviz-cyan</button> <button class="token-value" data-clipboard="outline-dataviz-cyan" type="button">outline-dataviz-cyan</button></div>
+        <div class="token-row token-description">Cyan data-viz border color.</div>
       </td>
     </tr>
     <tr>

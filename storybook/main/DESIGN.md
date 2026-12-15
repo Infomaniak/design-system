@@ -332,9 +332,9 @@ This design tokens reference is part of the Infomaniak Design System. It contain
 | color.background.dataviz.purple.dim1 | #9346ff | #b185ff | var(--esds-color-background-dataviz-purple-dim1) | Strong purple data-viz background (dim1). |
 | color.background.dataviz.purple.dim2 | #e0d4ff | #6c18bf | var(--esds-color-background-dataviz-purple-dim2) | Soft purple data-viz background (dim2). |
 | color.background.dataviz.purple.dim3 | #f6f2ff | #370b6a | var(--esds-color-background-dataviz-purple-dim3) | Subtle purple data-viz background (dim3). |
-| color.background.dataviz.citrus.dim1 | #83bb03 | #9fd506 | var(--esds-color-background-dataviz-citrus-dim1) | Strong citrus data-viz background (dim1). |
-| color.background.dataviz.citrus.dim2 | #d5f289 | #375c07 | var(--esds-color-background-dataviz-citrus-dim2) | Soft citrus data-viz background (dim2). |
-| color.background.dataviz.citrus.dim3 | #f4fce2 | #182d04 | var(--esds-color-background-dataviz-citrus-dim3) | Subtle citrus data-viz background (dim3). |
+| color.background.dataviz.cyan.dim1 | #0a848f | #009fad | var(--esds-color-background-dataviz-cyan-dim1) | Strong cyan data-viz background (dim1). |
+| color.background.dataviz.cyan.dim2 | #6fe5f4 | #04454b | var(--esds-color-background-dataviz-cyan-dim2) | Soft cyan data-viz background (dim2). |
+| color.background.dataviz.cyan.dim3 | #e1fbff | #001f23 | var(--esds-color-background-dataviz-cyan-dim3) | Subtle cyan data-viz background (dim3). |
 | color.background.dataviz.pink.dim1 | #fa4b78 | #ff7693 | var(--esds-color-background-dataviz-pink-dim1) | Strong pink data-viz background (dim1). |
 | color.background.dataviz.pink.dim2 | #ffc7cf | #9f1643 | var(--esds-color-background-dataviz-pink-dim2) | Soft pink data-viz background (dim2). |
 | color.background.dataviz.pink.dim3 | #fff1f3 | #4d0b1e | var(--esds-color-background-dataviz-pink-dim3) | Subtle pink data-viz background (dim3). |
@@ -416,9 +416,9 @@ This design tokens reference is part of the Infomaniak Design System. It contain
 | color.content.on.dataviz.pink.dim1 | #fff1f3 | #4d0b1e | var(--esds-color-content-on-dataviz-pink-dim1) | Foreground on strong pink data-viz backgrounds (dim1). |
 | color.content.on.dataviz.pink.dim2 | #801937 | #ffe2e5 | var(--esds-color-content-on-dataviz-pink-dim2) | Foreground on soft pink data-viz backgrounds (dim2). |
 | color.content.on.dataviz.pink.dim3 | #c31551 | #ffa1b1 | var(--esds-color-content-on-dataviz-pink-dim3) | Foreground on subtle pink data-viz backgrounds (dim3). |
-| color.content.on.dataviz.citrus.dim1 | #182d04 | #182d04 | var(--esds-color-content-on-dataviz-citrus-dim1) | Foreground on strong citrus data-viz backgrounds (dim1). |
-| color.content.on.dataviz.citrus.dim2 | #2e4c0a | #e8f9c0 | var(--esds-color-content-on-dataviz-citrus-dim2) | Foreground on soft citrus data-viz backgrounds (dim2). |
-| color.content.on.dataviz.citrus.dim3 | #477300 | #bae744 | var(--esds-color-content-on-dataviz-citrus-dim3) | Foreground on subtle citrus data-viz backgrounds (dim3). |
+| color.content.on.dataviz.cyan.dim1 | #e1fbff | #001f23 | var(--esds-color-content-on-dataviz-cyan-dim1) | Foreground on strong cyan data-viz backgrounds (dim1). |
+| color.content.on.dataviz.cyan.dim2 | #023137 | #b4f6ff | var(--esds-color-content-on-dataviz-cyan-dim2) | Foreground on soft cyan data-viz backgrounds (dim2). |
+| color.content.on.dataviz.cyan.dim3 | #0c5961 | #4cc6d4 | var(--esds-color-content-on-dataviz-cyan-dim3) | Foreground on subtle cyan data-viz backgrounds (dim3). |
 | color.content.on.dataviz.purple.dim1 | #f6f2ff | #370b6a | var(--esds-color-content-on-dataviz-purple-dim1) | Foreground on strong purple data-viz backgrounds (dim1). |
 | color.content.on.dataviz.purple.dim2 | #59169c | #efe8ff | var(--esds-color-content-on-dataviz-purple-dim2) | Foreground on soft purple data-viz backgrounds (dim2). |
 | color.content.on.dataviz.purple.dim3 | #811ee3 | #cab1ff | var(--esds-color-content-on-dataviz-purple-dim3) | Foreground on subtle purple data-viz backgrounds (dim3). |
@@ -480,7 +480,7 @@ This design tokens reference is part of the Infomaniak Design System. It contain
 | color.content.dataviz.emerald | #15864e | #3cb572 | var(--esds-color-content-dataviz-emerald) | Emerald data-viz foreground color. |
 | color.content.dataviz.orange | #f97207 | #ffa032 | var(--esds-color-content-dataviz-orange) | Orange data-viz foreground color. |
 | color.content.dataviz.pink | #e91e63 | #ff7693 | var(--esds-color-content-dataviz-pink) | Pink data-viz foreground color. |
-| color.content.dataviz.citrus | #5f9202 | #9fd506 | var(--esds-color-content-dataviz-citrus) | Citrus data-viz foreground color. |
+| color.content.dataviz.cyan | #0f6e77 | #009fad | var(--esds-color-content-dataviz-cyan) | Cyan data-viz foreground color. |
 | color.content.dataviz.purple | #8f30f7 | #b185ff | var(--esds-color-content-dataviz-purple) | Purple data-viz foreground color. |
 | color.content.dataviz.yellow | #ecb306 | #fccf20 | var(--esds-color-content-dataviz-yellow) | Yellow data-viz foreground color. |
 | color.content.dataviz.gray | #45556c | #90a1b9 | var(--esds-color-content-dataviz-gray) | Gray data-viz foreground color. |
@@ -531,9 +531,9 @@ This design tokens reference is part of the Infomaniak Design System. It contain
 | color.border.on.dataviz.pink.dim1 | #0000 | #0000 | var(--esds-color-border-on-dataviz-pink-dim1) | Border on strong pink data-viz backgrounds (dim1). |
 | color.border.on.dataviz.pink.dim2 | #801937 | #ffe2e5 | var(--esds-color-border-on-dataviz-pink-dim2) | Border on soft pink data-viz backgrounds (dim2). |
 | color.border.on.dataviz.pink.dim3 | #c31551 | #ffa1b1 | var(--esds-color-border-on-dataviz-pink-dim3) | Border on subtle pink data-viz backgrounds (dim3). |
-| color.border.on.dataviz.citrus.dim1 | #0000 | #0000 | var(--esds-color-border-on-dataviz-citrus-dim1) | Border on strong citrus data-viz backgrounds (dim1). |
-| color.border.on.dataviz.citrus.dim2 | #2e4c0a | #e8f9c0 | var(--esds-color-border-on-dataviz-citrus-dim2) | Border on soft citrus data-viz backgrounds (dim2). |
-| color.border.on.dataviz.citrus.dim3 | #477300 | #bae744 | var(--esds-color-border-on-dataviz-citrus-dim3) | Border on subtle citrus data-viz backgrounds (dim3). |
+| color.border.on.dataviz.cyan.dim1 | #0000 | #0000 | var(--esds-color-border-on-dataviz-cyan-dim1) | Border on strong cyan data-viz backgrounds (dim1). |
+| color.border.on.dataviz.cyan.dim2 | #023137 | #b4f6ff | var(--esds-color-border-on-dataviz-cyan-dim2) | Border on soft cyan data-viz backgrounds (dim2). |
+| color.border.on.dataviz.cyan.dim3 | #0c5961 | #4cc6d4 | var(--esds-color-border-on-dataviz-cyan-dim3) | Border on subtle cyan data-viz backgrounds (dim3). |
 | color.border.on.dataviz.purple.dim1 | #0000 | #0000 | var(--esds-color-border-on-dataviz-purple-dim1) | Border on strong purple data-viz backgrounds (dim1). |
 | color.border.on.dataviz.purple.dim2 | #59169c | #efe8ff | var(--esds-color-border-on-dataviz-purple-dim2) | Border on soft purple data-viz backgrounds (dim2). |
 | color.border.on.dataviz.purple.dim3 | #811ee3 | #cab1ff | var(--esds-color-border-on-dataviz-purple-dim3) | Border on subtle purple data-viz backgrounds (dim3). |
@@ -583,16 +583,16 @@ This design tokens reference is part of the Infomaniak Design System. It contain
 | color.border.dataviz.emerald | #15864e | #3cb572 | var(--esds-color-border-dataviz-emerald) | Emerald data-viz border color. |
 | color.border.dataviz.orange | #f97207 | #ffa032 | var(--esds-color-border-dataviz-orange) | Orange data-viz border color. |
 | color.border.dataviz.pink | #e91e63 | #ff7693 | var(--esds-color-border-dataviz-pink) | Pink data-viz border color. |
-| color.border.dataviz.citrus | #5f9202 | #9fd506 | var(--esds-color-border-dataviz-citrus) | Citrus data-viz border color. |
+| color.border.dataviz.cyan | #0f6e77 | #009fad | var(--esds-color-border-dataviz-cyan) | Cyan data-viz border color. |
 | color.border.dataviz.purple | #8f30f7 | #b185ff | var(--esds-color-border-dataviz-purple) | Purple data-viz border color. |
 | color.border.dataviz.yellow | #ecb306 | #fccf20 | var(--esds-color-border-dataviz-yellow) | Yellow data-viz border color. |
 | color.border.dataviz.gray | #45556c | #90a1b9 | var(--esds-color-border-dataviz-gray) | Gray data-viz border color. |
 | color.border.dataviz.brown | #9f5b29 | #d0905a | var(--esds-color-border-dataviz-brown) | Brown data-viz border color. |
 | color.border.dataviz.magenta | #c002b4 | #e76edf | var(--esds-color-border-dataviz-magenta) | Magenta data-viz border color. |
-| color.border.dim1 | #90a1b9 | #90a1b9 | var(--esds-color-border-dim1) | Strongest neutral border color with interaction states. |
-| color.border.dim2 | #cad5e2 | #62748e | var(--esds-color-border-dim2) | Strong neutral border color with interaction states. |
-| color.border.dim3 | #e2e8f0 | #45556c | var(--esds-color-border-dim3) | Subtle neutral border color with interaction states. |
-| color.border.dim4 | #f1f5f9 | #314158 | var(--esds-color-border-dim4) | Faintest neutral border color with interaction states. |
+| color.border.dim1 | #90a1b9 | #62748e | var(--esds-color-border-dim1) | Strongest neutral border color with interaction states. |
+| color.border.dim2 | #cad5e2 | #45556c | var(--esds-color-border-dim2) | Strong neutral border color with interaction states. |
+| color.border.dim3 | #e2e8f0 | #314158 | var(--esds-color-border-dim3) | Subtle neutral border color with interaction states. |
+| color.border.dim4 | #f1f5f9 | #192334 | var(--esds-color-border-dim4) | Faintest neutral border color with interaction states. |
 | color.border.feedback.error | #db1a1a | #fe6b6b | var(--esds-color-border-feedback-error) | Error feedback border colors. |
 | color.border.feedback.success | #12a74a | #41e17c | var(--esds-color-border-feedback-success) | Success feedback border colors. |
 | color.border.feedback.warning | #dd4f02 | #ffa032 | var(--esds-color-border-feedback-warning) | Warning feedback border colors. |
@@ -734,7 +734,7 @@ This design tokens reference is part of the Infomaniak Design System. It contain
 | Token Name | Light Value | Dark Value | CSS Variable | Description |
 |---|---|---|---|---|
 | avatar.size | 48px | 48px | var(--esds-avatar-size) | Default avatar size. |
-| avatar.border.color | #f1f5f9 | #314158 | var(--esds-avatar-border-color) | Default avatar border color. |
+| avatar.border.color | #f1f5f9 | #192334 | var(--esds-avatar-border-color) | Default avatar border color. |
 | avatar.border.width | 2px | 2px | var(--esds-avatar-border-width) | Default avatar border width. |
 | avatar.border.radius.circle | 1000px | 1000px | var(--esds-avatar-border-radius-circle) | Corner radius for circle avatars. |
 | avatar.border.radius.square | 8px | 8px | var(--esds-avatar-border-radius-square) | Corner radius for square avatars. |
@@ -801,7 +801,7 @@ This design tokens reference is part of the Infomaniak Design System. It contain
 | heading.2xl.font.base | 400 3.5rem/60px Infomaniak Sans | 400 3.5rem/60px Infomaniak Sans | var(--esds-heading-2xl-font-base) | 2x-large heading typography (regular weight). |
 | heading.2xl.font.emphasized | 500 3.5rem/60px Infomaniak Sans | 500 3.5rem/60px Infomaniak Sans | var(--esds-heading-2xl-font-emphasized) | 2x-large heading typography (medium weight). |
 | kbd.background-color | #fff | #192334 | var(--esds-kbd-background-color) | Default keyboard key background color. |
-| kbd.border.color | #e2e8f0 | #45556c | var(--esds-kbd-border-color) | Default keyboard key border color. |
+| kbd.border.color | #e2e8f0 | #314158 | var(--esds-kbd-border-color) | Default keyboard key border color. |
 | kbd.border.width | 1px | 1px | var(--esds-kbd-border-width) | Default keyboard key border width. |
 | kbd.border.radius | 6px | 6px | var(--esds-kbd-border-radius) | Default keyboard key corner radius. |
 | kbd.content.color | #62748e | #90a1b9 | var(--esds-kbd-content-color) | Default keyboard key label color. |
@@ -809,7 +809,7 @@ This design tokens reference is part of the Infomaniak Design System. It contain
 | kbd.gap | 2px | 2px | var(--esds-kbd-gap) | Default gap between keys inside a multi-key keyboard shortcut. |
 | kbd.padding.block | 2px | 2px | var(--esds-kbd-padding-block) | Default keyboard key block padding. |
 | kbd.padding.inline | 4px | 4px | var(--esds-kbd-padding-inline) | Default keyboard key inline padding. |
-| separator.color | #cad5e2 | #62748e | var(--esds-separator-color) | Default separator line color (strong neutral border). |
+| separator.color | #cad5e2 | #45556c | var(--esds-separator-color) | Default separator line color (strong neutral border). |
 | separator.padding | 2px | 2px | var(--esds-separator-padding) | Default padding across the separator line. |
 | separator.width | 1px | 1px | var(--esds-separator-width) | Default separator line width. |
 | text-link.content.color.default | #0077cf | #36adfa | var(--esds-text-link-content-color-default) | Default text link color. |

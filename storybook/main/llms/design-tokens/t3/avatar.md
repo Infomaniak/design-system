@@ -193,7 +193,7 @@
       </td>
     </tr>
     <tr>
-      <td><div style=" background: #f3f4f6; padding: 8px 12px; border-radius: 4px; border: 1px solid #e5e7eb; font-family: monospace; font-size: 14px; color: #9ca3af; display: inline-block; min-width: 60px; text-align: center; " > var(--esds-avatar-opacity-disabled) </div></td>
+      <td><div style=" position: relative; width: 100px; height: 100px; display: inline-block; border-radius: 4px; overflow: hidden; border: 1px solid #e5e7eb; " > <div style=" position: absolute; top: 0; left: 0; right: 0; bottom: 0; background-color: #f0f0f0; background-image: linear-gradient(45deg, #ccc 25%, transparent 25%), linear-gradient(-45deg, #ccc 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #ccc 75%), linear-gradient(-45deg, transparent 75%, #ccc 75%); background-size: 12px 12px; background-position: 0 0, 0 6px, 6px -6px, -6px 0px; " ></div> <div style=" position: absolute; top: 0; left: 0; right: 0; bottom: 0; background-color: #22c55e; opacity: var(--esds-avatar-opacity-disabled); " ></div> </div> <div data-preview-value="--esds-avatar-opacity-disabled"></div></td>
       <td>
         <div class="token-row">
           <button class="token-value" data-clipboard="avatar.opacity.disabled" type="button">avatar.opacity.disabled</button>
