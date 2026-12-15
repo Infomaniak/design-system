@@ -1,8 +1,6 @@
 import { EsdsIconComponent } from '@infomaniak-design-system/components';
 import type { Meta, StoryObj } from '@storybook/web-components-vite';
-import { getStorybookHelpers } from '@wc-toolkit/storybook-helpers';
 import { html } from 'lit';
-import { storybookInteractiveControls } from '../../../../../apps/docs/src/helpers/storybook-interactive-controls.ts';
 import { htmlElementRef } from '../../helpers/.private/component/html-element-ref.ts';
 import { AttributeRegistry } from '../../helpers/custom-attribute/custom-attribute.ts';
 import documentation from './esds-text-link.attr.md?raw';
@@ -16,8 +14,6 @@ const defineEsdsLinkAttr = htmlElementRef((element: Element) => {
   });
 });
 
-const { args, argTypes } = getStorybookHelpers<EsdsTextLinkAttr>('esds-text-link');
-
 const meta = {
   title: 'Components/Text Link',
   component: 'esds-text-link',
@@ -29,8 +25,6 @@ const meta = {
       },
     },
   },
-  args,
-  argTypes,
 } satisfies Meta<EsdsTextLinkAttr>;
 
 export default meta;
@@ -38,9 +32,12 @@ export default meta;
 type Story = StoryObj<EsdsTextLinkAttr & HTMLAnchorElement>;
 
 export const Default: Story = {
-  ...storybookInteractiveControls({
+  args: {
     href: 'https://infomaniak.com',
-  }),
+  },
+  argTypes: {
+    href: { table: { category: 'attributes' } },
+  },
   render: (args) =>
     html`<a
       ${defineEsdsLinkAttr}
@@ -51,11 +48,16 @@ export const Default: Story = {
 };
 
 export const External: Story = {
-  ...storybookInteractiveControls({
+  args: {
     href: 'https://infomaniak.com',
     target: '_blank',
     rel: 'noopener noreferrer nofollow',
-  }),
+  },
+  argTypes: {
+    href: { table: { category: 'attributes' } },
+    target: { table: { category: 'attributes' } },
+    rel: { table: { category: 'attributes' } },
+  },
   render: (args) => html`
     <a
       ${defineEsdsLinkAttr}
@@ -69,10 +71,14 @@ export const External: Story = {
 };
 
 export const Download: Story = {
-  ...storybookInteractiveControls({
+  args: {
     href: '/some-file.pdf',
     download: 'my-file.pdf',
-  }),
+  },
+  argTypes: {
+    href: { table: { category: 'attributes' } },
+    download: { table: { category: 'attributes' } },
+  },
   render: (args) => html`
     <a
       ${defineEsdsLinkAttr}
@@ -103,9 +109,12 @@ export const WithIcon: Story = {
 };
 
 export const Underline: Story = {
-  ...storybookInteractiveControls({
+  args: {
     href: 'https://infomaniak.com',
-  }),
+  },
+  argTypes: {
+    href: { table: { category: 'attributes' } },
+  },
   parameters: {
     docs: {
       description: {

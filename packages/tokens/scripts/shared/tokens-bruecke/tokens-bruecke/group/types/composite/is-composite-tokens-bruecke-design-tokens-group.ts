@@ -1,4 +1,4 @@
-import { isObject } from '@vitest/utils/helpers';
+import { isObject } from '../../../../../../../../../scripts/helpers/misc/object/is-object.ts';
 import type { GenericTokensBrueckeDesignToken } from '../../../token/generic-tokens-bruecke-design-token.ts';
 import { isTokensBrueckeDesignToken } from '../../../token/is-tokens-bruecke-design-token.ts';
 import type { TokensBrueckeDesignTokensTree } from '../../../tree/tokens-bruecke-design-tokens-tree.ts';

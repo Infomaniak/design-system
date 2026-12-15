@@ -1,6 +1,6 @@
 import React from 'react';
 import { withReset } from 'storybook/internal/components';
-import { styled, type CSSObject, type StorybookTheme } from 'storybook/theming';
+import { styled, type CSSObject, type StorybookTheme } from 'storybook/theming/emotion';
 
 export interface CollapsibleProps {
   readonly summary: React.ReactNode;

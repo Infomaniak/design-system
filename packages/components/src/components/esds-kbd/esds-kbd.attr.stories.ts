@@ -1,7 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/web-components-vite';
-import { getStorybookHelpers } from '@wc-toolkit/storybook-helpers';
 import { html } from 'lit';
-import { storybookInteractiveControls } from '../../../../../apps/docs/src/helpers/storybook-interactive-controls.ts';
 import { htmlElementRef } from '../../helpers/.private/component/html-element-ref.ts';
 import { AttributeRegistry } from '../../helpers/custom-attribute/custom-attribute.ts';
 import documentation from './esds-kbd.attr.md?raw';
@@ -15,8 +13,6 @@ const defineEsdsKbdAttr = htmlElementRef((element: Element) => {
 
 const KBD_SIZES = ['medium', 'large'] as const;
 
-const { args, argTypes } = getStorybookHelpers<EsdsKbdAttr>('esds-kbd');
-
 const meta = {
   title: 'Components/Kbd',
   component: 'esds-kbd',
@@ -28,8 +24,6 @@ const meta = {
       },
     },
   },
-  args,
-  argTypes,
 } satisfies Meta<EsdsKbdAttr>;
 
 export default meta;
@@ -38,22 +32,30 @@ type Story = StoryObj<
   EsdsKbdAttr &
     HTMLElement & {
       text: string;
-      size: (typeof KBD_SIZES)[number];
+      'data-esds-kbd-size': (typeof KBD_SIZES)[number];
     }
 >;
 
 export const Default: Story = {
-  ...storybookInteractiveControls({
+  args: {
     text: '/',
-    size: { value: 'medium', type: 'select', options: KBD_SIZES },
-  }),
+    'data-esds-kbd-size': 'medium',
+  },
+  argTypes: {
+    text: { table: { category: 'Demo inputs' } },
+    'data-esds-kbd-size': {
+      control: 'select',
+      options: KBD_SIZES,
+      table: { category: 'attributes' },
+    },
+  },
   render: (args) =>
     html`<p>
       Press
       <kbd
         ${defineEsdsKbdAttr}
         esds-kbd
-        data-esds-kbd-size=${args.size}
+        data-esds-kbd-size=${args['data-esds-kbd-size']}
         >${args.text}</kbd
       >
       to open the search.

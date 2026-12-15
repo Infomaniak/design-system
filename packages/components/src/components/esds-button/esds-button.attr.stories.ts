@@ -1,12 +1,7 @@
 import { EsdsIconComponent, EsdsKbdAttr } from '@infomaniak-design-system/components';
 import type { Meta, StoryObj } from '@storybook/web-components-vite';
-import { getStorybookHelpers } from '@wc-toolkit/storybook-helpers';
 import { html } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
-import {
-  storybookInteractiveControls,
-  type StoryPropertyConfigLike,
-} from '../../../../../apps/docs/src/helpers/storybook-interactive-controls.ts';
 import { htmlElementRef } from '../../helpers/.private/component/html-element-ref.ts';
 import { AttributeRegistry } from '../../helpers/custom-attribute/custom-attribute.ts';
 import documentation from './esds-button.attr.md?raw';
@@ -23,8 +18,6 @@ const defineEsdsButtonAttr = htmlElementRef((element: Element) => {
   });
 });
 
-const { args, argTypes } = getStorybookHelpers<EsdsButtonAttr>('esds-button');
-
 const meta = {
   title: 'Components/Button',
   component: 'esds-button',
@@ -36,8 +29,6 @@ const meta = {
       },
     },
   },
-  args,
-  argTypes,
 } satisfies Meta<EsdsButtonAttr>;
 
 export default meta;
@@ -45,18 +36,10 @@ export default meta;
 interface ExtraControls {
   disabled: boolean;
   loading: boolean;
+  square: boolean;
+  'data-esds-button-type': (typeof BUTTON_TYPES)[number];
+  'data-esds-button-size': (typeof BUTTON_SIZES)[number];
 }
-
-const extraControls: Record<string, StoryPropertyConfigLike> = {
-  disabled: {
-    value: false,
-    type: 'boolean',
-  },
-  loading: {
-    value: false,
-    type: 'boolean',
-  },
-};
 
 const BUTTON_TYPES = [
   'primary',
@@ -82,28 +65,19 @@ const BUTTON_GRID_STYLES = html`<style>
 </style>`;
 
 export const Button: StoryObj<
-  EsdsButtonAttr &
-    HTMLButtonElement &
-    ExtraControls & {
-      content: string;
-      buttonType: (typeof BUTTON_TYPES)[number];
-      size: (typeof BUTTON_SIZES)[number];
-    }
+  EsdsButtonAttr & HTMLButtonElement & ExtraControls & { content: string }
 > = {
-  ...storybookInteractiveControls({
-    ...extraControls,
+  args: {
+    disabled: false,
+    loading: false,
+    square: false,
     content: 'Text content',
-    buttonType: {
-      value: 'primary',
-      type: 'select',
-      options: BUTTON_TYPES,
-    },
-    size: {
-      value: 'medium',
-      type: 'select',
-      options: BUTTON_SIZES,
-    },
-  }),
+    'data-esds-button-type': 'primary',
+    'data-esds-button-size': 'medium',
+  },
+  argTypes: {
+    content: { table: { category: 'Demo inputs' } },
+  },
   render: (args) =>
     html`<button
       ${defineEsdsButtonAttr}
@@ -111,8 +85,9 @@ export const Button: StoryObj<
       type="button"
       ?disabled=${args.disabled}
       ?loading=${args.loading}
-      data-esds-button-type=${ifDefined(args.buttonType)}
-      data-esds-button-size=${ifDefined(args.size)}
+      ?square=${args.square}
+      data-esds-button-type=${ifDefined(args['data-esds-button-type'])}
+      data-esds-button-size=${ifDefined(args['data-esds-button-size'])}
       @click="${() => console.log('clicked')}"
     >
       <esds-icon name="esds:plus"></esds-icon>
@@ -122,17 +97,22 @@ export const Button: StoryObj<
 };
 
 export const Link: StoryObj<
-  EsdsButtonAttr &
-    HTMLAnchorElement &
-    ExtraControls & {
-      content: string;
-    }
+  EsdsButtonAttr & HTMLAnchorElement & ExtraControls & { content: string }
 > = {
-  ...storybookInteractiveControls({
-    ...extraControls,
+  args: {
+    disabled: false,
+    loading: false,
+    square: false,
     content: 'Link content',
     href: 'https://infomaniak.com',
-  }),
+  },
+  argTypes: {
+    content: { table: { category: 'Demo inputs' } },
+    href: { table: { category: 'attributes' } },
+    // The type/size are demonstrated in the Button story; they would be dead controls here.
+    'data-esds-button-type': { table: { disable: true } },
+    'data-esds-button-size': { table: { disable: true } },
+  },
   render: (args) =>
     html`<a
       ${defineEsdsButtonAttr}
@@ -141,6 +121,7 @@ export const Link: StoryObj<
       target="_blank"
       ?disabled=${args.disabled}
       ?loading=${args.loading}
+      ?square=${args.square}
     >
       <esds-icon name="esds:plus"></esds-icon>
       ${args.content}
@@ -148,16 +129,20 @@ export const Link: StoryObj<
 };
 
 export const TextOnly: StoryObj<
-  EsdsButtonAttr &
-    HTMLButtonElement &
-    ExtraControls & {
-      content: string;
-    }
+  EsdsButtonAttr & HTMLButtonElement & ExtraControls & { content: string }
 > = {
-  ...storybookInteractiveControls({
-    ...extraControls,
+  args: {
+    disabled: false,
+    loading: false,
+    square: false,
     content: 'Text content',
-  }),
+  },
+  argTypes: {
+    content: { table: { category: 'Demo inputs' } },
+    // The type/size are demonstrated in the Button story; they would be dead controls here.
+    'data-esds-button-type': { table: { disable: true } },
+    'data-esds-button-size': { table: { disable: true } },
+  },
   render: (args) =>
     html`<button
       ${defineEsdsButtonAttr}
@@ -165,13 +150,23 @@ export const TextOnly: StoryObj<
       type="button"
       ?disabled=${args.disabled}
       ?loading=${args.loading}
+      ?square=${args.square}
     >
       ${args.content}
     </button>`,
 };
 
 export const Types: StoryObj<EsdsButtonAttr & HTMLButtonElement & ExtraControls> = {
-  ...storybookInteractiveControls(extraControls),
+  args: {
+    disabled: false,
+    loading: false,
+  },
+  argTypes: {
+    // Static grids: each row sets its own variant/size, so the CEM controls would be dead.
+    square: { table: { disable: true } },
+    'data-esds-button-type': { table: { disable: true } },
+    'data-esds-button-size': { table: { disable: true } },
+  },
   render: (args) => html`
     ${BUTTON_GRID_STYLES}
     <div class="buttons-container">
@@ -207,7 +202,16 @@ export const Types: StoryObj<EsdsButtonAttr & HTMLButtonElement & ExtraControls>
 };
 
 export const Sizes: StoryObj<EsdsButtonAttr & HTMLButtonElement & ExtraControls> = {
-  ...storybookInteractiveControls(extraControls),
+  args: {
+    disabled: false,
+    loading: false,
+  },
+  argTypes: {
+    // Static grids: each row sets its own variant/size, so the CEM controls would be dead.
+    square: { table: { disable: true } },
+    'data-esds-button-type': { table: { disable: true } },
+    'data-esds-button-size': { table: { disable: true } },
+  },
   render: (args) => html`
     ${BUTTON_GRID_STYLES}
     <div class="buttons-container">

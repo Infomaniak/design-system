@@ -21,7 +21,7 @@ export interface {{attrClass name}}DefineOptions {
  * @element {{name}}
  * @host *
  */
-export class {{attrClass name}} extends CustomAttribute implements CustomAttributeDefinition  {
+export class {{attrClass name}} extends CustomAttribute implements CustomAttributeDefinition {
   static define({ registry = AttributeRegistry.root }: {{attrClass name}}DefineOptions = {}): void {
     registry.defineOptionally('{{name}}', {{attrClass name}});
   }
@@ -44,4 +44,3 @@ export class {{attrClass name}} extends CustomAttribute implements CustomAttribu
     this.#cleanup = undefined;
   }
 }
-
