@@ -368,18 +368,29 @@ export function buildTailwindTokens({
           ),
       ];
 
+      // NOTE: `spacing.none` feeds the functional `max-w`/`max-h` fallback chain
+      // (`--max-width-*` → `--spacing-*`) and would shadow the built-in static utilities
+      // `max-w-none`/`max-h-none` with a zero max-size (the last declaration wins), so
+      // matching theme keys are bound to keep the statics resolving `none`.
+      const allThemeVariableDeclarations: readonly CssVariableDeclaration[] = [
+        ...themeVariableDeclarations,
+        ...block((): readonly CssVariableDeclaration[] => {
+          return spacingTokenKeys.includes('none') ? MAX_SIZE_NONE_THEME_KEYS : [];
+        }),
+      ];
+
       // NOTE: theme modifiers (dark/light) only swap `--esds-color-*`, so spacing, radius
       // and border width values are literals or references to theme-invariant variables.
       // They must NOT be inlined: `@theme inline` substitutes values in utilities and drops
       // the variables from the Theme object, hiding them from value-resolution tooling.
       const themeInvariantVariables: string = cssVariableDeclarationsToString(
-        themeVariableDeclarations.filter((declaration: CssVariableDeclaration): boolean => {
+        allThemeVariableDeclarations.filter((declaration: CssVariableDeclaration): boolean => {
           return isThemeInvariant(declaration);
         }),
       );
 
       const swappableVariables: string = cssVariableDeclarationsToString(
-        themeVariableDeclarations.filter((declaration: CssVariableDeclaration): boolean => {
+        allThemeVariableDeclarations.filter((declaration: CssVariableDeclaration): boolean => {
           return !isThemeInvariant(declaration);
         }),
       );
@@ -392,12 +403,7 @@ export function buildTailwindTokens({
 
     const valueGuards: readonly string[] = [
       ...NUMERIC_VALUE_GUARDS,
-      ...block((): readonly string[] => {
-        const namedSizingValueGuard: string | undefined =
-          buildNamedSizingValueGuard(spacingTokenKeys);
-
-        return namedSizingValueGuard === undefined ? [] : [namedSizingValueGuard];
-      }),
+      ...buildNamedSizingValueGuards(spacingTokenKeys),
     ];
 
     const components: string = await logger.asyncTask('components', async () => {
@@ -464,7 +470,10 @@ function isThemeInvariant(declaration: CssVariableDeclaration): boolean {
     declaration.name.startsWith('--spacing') ||
     declaration.name.startsWith('--radius') ||
     declaration.name.startsWith('--border-width') ||
-    declaration.name.startsWith('--outline-width')
+    declaration.name.startsWith('--outline-width') ||
+    MAX_SIZE_NONE_THEME_KEYS.some(
+      (themeKey: CssVariableDeclaration): boolean => themeKey.name === declaration.name,
+    )
   );
 }
 
@@ -479,20 +488,41 @@ function isThemeInvariant(declaration: CssVariableDeclaration): boolean {
 // stays in sync with the scale. Known limitations, same as the numeric guards:
 // variant-prefixed forms (`hover:w-md`) still compile, and editors keep suggesting the
 // utilities.
-const NAMED_SIZING_UTILITY_PREFIXES: readonly string[] = [
-  'w',
-  'min-w',
-  'max-w',
-  'h',
-  'min-h',
-  'max-h',
-  'size',
+const NAMED_SIZING_UTILITY_PREFIXES: readonly string[] = ['w', 'min-w', 'h', 'min-h', 'size'];
+
+// NOTE: `max-w-none` and `max-h-none` are built-in static utilities (`max-width: none` /
+// `max-height: none`) that remove maximum-size constraints: they must keep working, so
+// the `none` spacing key is not guarded for these prefixes (see
+// `buildNamedSizingValueGuards`), and matching theme keys are bound to keep the statics'
+// semantics winning over the functional fallback (see `MAX_SIZE_NONE_THEME_KEYS`).
+const NAMED_MAX_SIZING_UTILITY_PREFIXES: readonly string[] = ['max-w', 'max-h'];
+
+// NOTE: bound when a `spacing.none` token exists. The functional `max-w`/`max-h`
+// utilities resolve `--max-width-*`/`--max-height-*` before `--spacing-*`, so without
+// these keys the fallback would resolve `--spacing-none` (zero) and shadow the built-in
+// static utilities `max-w-none`/`max-h-none` (the last declaration wins).
+const MAX_SIZE_NONE_THEME_KEYS: readonly CssVariableDeclaration[] = [
+  { name: '--max-width-none', value: 'none' },
+  { name: '--max-height-none', value: 'none' },
 ];
 
-function buildNamedSizingValueGuard(spacingKeys: readonly string[]): string | undefined {
+function buildNamedSizingValueGuards(spacingKeys: readonly string[]): readonly string[] {
   if (spacingKeys.length === 0) {
-    return undefined;
+    return [];
   }
 
-  return `@source not inline("{${NAMED_SIZING_UTILITY_PREFIXES.join(',')}}-{${spacingKeys.join(',')}}");`;
+  // `none` is excluded from the max sizing prefixes so the built-in static utilities
+  // `max-w-none`/`max-h-none` keep being generated.
+  const maxSizeKeys: readonly string[] = spacingKeys.filter(
+    (key: string): boolean => key !== 'none',
+  );
+
+  return [
+    `@source not inline("{${NAMED_SIZING_UTILITY_PREFIXES.join(',')}}-{${spacingKeys.join(',')}}");`,
+    ...(maxSizeKeys.length === 0
+      ? []
+      : [
+          `@source not inline("{${NAMED_MAX_SIZING_UTILITY_PREFIXES.join(',')}}-{${maxSizeKeys.join(',')}}");`,
+        ]),
+  ];
 }
