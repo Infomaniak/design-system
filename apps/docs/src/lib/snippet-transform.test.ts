@@ -19,7 +19,7 @@ describe('sanitizeLitSnippet', () => {
       sanitizeLitSnippet(
         [
           'html`<esds-avatar',
-          '  data-esds-avatar-size=${ifDefined(args.size)}',
+          "  data-esds-avatar-size=${ifDefined(args['data-esds-avatar-size'])}",
           '  shape="${ifDefined(args.shape)}"',
           '  image="${ifDefined(args.image)}"',
           '  icon="${ifDefined(undefined)}"',
@@ -30,7 +30,7 @@ describe('sanitizeLitSnippet', () => {
     ).toBe(
       [
         '<esds-avatar',
-        '  data-esds-avatar-size="${args.size}"',
+        '  data-esds-avatar-size="${args[\'data-esds-avatar-size\']}"',
         '  shape="${args.shape}"',
         '  image="${args.image}"',
         '></esds-avatar>',

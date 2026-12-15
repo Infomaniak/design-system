@@ -45,8 +45,8 @@ export function sanitizeLitSnippet(source: string): string {
   result = result.replace(/=\$\{ifDefined\('([^']*)'\)\}/g, '="$1"');
   result = result.replace(/="\$\{ifDefined\('([^']*)'\)\}"/g, '="$1"');
   // `ifDefined` over an identifier keeps the identifier as a placeholder.
-  result = result.replace(/=\$\{ifDefined\(([\w$.]+)\)\}/g, '="${$1}"');
-  result = result.replace(/="\$\{ifDefined\(([\w$.]+)\)\}"/g, '="${$1}"');
+  result = result.replace(/=\$\{ifDefined\(([\w$.[\]'"-]+)\)\}/g, '="${$1}"');
+  result = result.replace(/="\$\{ifDefined\(([\w$.[\]'"-]+)\)\}"/g, '="${$1}"');
 
   // Property bindings of reflected attributes become plain attributes.
   result = result.replace(/\.([\w-]+)=\$\{'([^']*)'\}/g, '$1="$2"');
