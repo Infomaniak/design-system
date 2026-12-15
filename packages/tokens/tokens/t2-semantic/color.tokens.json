@@ -135,21 +135,21 @@
         "kchat": {
           "$description": "kChat product brand background colors.",
           "dim1": {
-            "$value": "{color.cyan.600}",
+            "$value": "{color.aqua.600}",
             "$description": "Strong kChat brand background (dim1).",
             "$extensions": {
               "scopes": []
             }
           },
           "dim2": {
-            "$value": "{color.cyan.200}",
+            "$value": "{color.aqua.200}",
             "$description": "Soft kChat brand background (dim2).",
             "$extensions": {
               "scopes": []
             }
           },
           "dim3": {
-            "$value": "{color.cyan.50}",
+            "$value": "{color.aqua.50}",
             "$description": "Subtle kChat brand background (dim3).",
             "$extensions": {
               "scopes": []
@@ -183,21 +183,21 @@
         "calendar": {
           "$description": "Calendar product brand background colors.",
           "dim1": {
-            "$value": "{color.aqua.500}",
+            "$value": "{color.cyan.500}",
             "$description": "Strong Calendar brand background (dim1).",
             "$extensions": {
               "scopes": []
             }
           },
           "dim2": {
-            "$value": "{color.aqua.200}",
+            "$value": "{color.cyan.200}",
             "$description": "Soft Calendar brand background (dim2).",
             "$extensions": {
               "scopes": []
             }
           },
           "dim3": {
-            "$value": "{color.aqua.50}",
+            "$value": "{color.cyan.50}",
             "$description": "Subtle Calendar brand background (dim3).",
             "$extensions": {
               "scopes": []
@@ -399,25 +399,25 @@
             }
           }
         },
-        "citrus": {
-          "$description": "Citrus data-viz background colors.",
+        "cyan": {
+          "$description": "Cyan data-viz background colors.",
           "dim1": {
-            "$value": "{color.citrus.500}",
-            "$description": "Strong citrus data-viz background (dim1).",
+            "$value": "{color.cyan.500}",
+            "$description": "Strong cyan data-viz background (dim1).",
             "$extensions": {
               "scopes": []
             }
           },
           "dim2": {
-            "$value": "{color.citrus.200}",
-            "$description": "Soft citrus data-viz background (dim2).",
+            "$value": "{color.cyan.200}",
+            "$description": "Soft cyan data-viz background (dim2).",
             "$extensions": {
               "scopes": []
             }
           },
           "dim3": {
-            "$value": "{color.citrus.50}",
-            "$description": "Subtle citrus data-viz background (dim3).",
+            "$value": "{color.cyan.50}",
+            "$description": "Subtle cyan data-viz background (dim3).",
             "$extensions": {
               "scopes": []
             }
@@ -758,14 +758,14 @@
               }
             },
             "dim2": {
-              "$value": "{color.aqua.900}",
+              "$value": "{color.cyan.900}",
               "$description": "Foreground on soft Calendar brand backgrounds (dim2).",
               "$extensions": {
                 "scopes": []
               }
             },
             "dim3": {
-              "$value": "{color.aqua.700}",
+              "$value": "{color.cyan.700}",
               "$description": "Foreground on subtle Calendar brand backgrounds (dim3).",
               "$extensions": {
                 "scopes": []
@@ -830,14 +830,14 @@
               }
             },
             "dim2": {
-              "$value": "{color.cyan.900}",
+              "$value": "{color.aqua.900}",
               "$description": "Foreground on soft kChat brand backgrounds (dim2).",
               "$extensions": {
                 "scopes": []
               }
             },
             "dim3": {
-              "$value": "{color.cyan.700}",
+              "$value": "{color.aqua.700}",
               "$description": "Foreground on subtle kChat brand backgrounds (dim3).",
               "$extensions": {
                 "scopes": []
@@ -1087,25 +1087,25 @@
               }
             }
           },
-          "citrus": {
-            "$description": "Foreground on citrus data-viz backgrounds.",
+          "cyan": {
+            "$description": "Foreground on cyan data-viz backgrounds.",
             "dim1": {
-              "$value": "{color.citrus.950}",
-              "$description": "Foreground on strong citrus data-viz backgrounds (dim1).",
+              "$value": "{color.cyan.50}",
+              "$description": "Foreground on strong cyan data-viz backgrounds (dim1).",
               "$extensions": {
                 "scopes": []
               }
             },
             "dim2": {
-              "$value": "{color.citrus.900}",
-              "$description": "Foreground on soft citrus data-viz backgrounds (dim2).",
+              "$value": "{color.cyan.900}",
+              "$description": "Foreground on soft cyan data-viz backgrounds (dim2).",
               "$extensions": {
                 "scopes": []
               }
             },
             "dim3": {
-              "$value": "{color.citrus.700}",
-              "$description": "Foreground on subtle citrus data-viz backgrounds (dim3).",
+              "$value": "{color.cyan.700}",
+              "$description": "Foreground on subtle cyan data-viz backgrounds (dim3).",
               "$extensions": {
                 "scopes": []
               }
@@ -1413,7 +1413,7 @@
           }
         },
         "kchat": {
-          "$value": "{color.cyan.600}",
+          "$value": "{color.aqua.600}",
           "$description": "kChat product brand foreground colors.",
           "$extensions": {
             "scopes": []
@@ -1427,7 +1427,7 @@
           }
         },
         "calendar": {
-          "$value": "{color.aqua.700}",
+          "$value": "{color.cyan.700}",
           "$description": "Calendar product brand foreground colors.",
           "$extensions": {
             "scopes": []
@@ -1578,9 +1578,9 @@
             "scopes": ["ALL_FILLS"]
           }
         },
-        "citrus": {
-          "$value": "{color.citrus.600}",
-          "$description": "Citrus data-viz foreground color.",
+        "cyan": {
+          "$value": "{color.cyan.600}",
+          "$description": "Cyan data-viz foreground color.",
           "$extensions": {
             "scopes": ["ALL_FILLS"]
           }
@@ -1728,14 +1728,14 @@
               }
             },
             "dim2": {
-              "$value": "{color.cyan.900}",
+              "$value": "{color.aqua.900}",
               "$description": "Border on soft kChat brand backgrounds (dim2).",
               "$extensions": {
                 "scopes": []
               }
             },
             "dim3": {
-              "$value": "{color.cyan.700}",
+              "$value": "{color.aqua.700}",
               "$description": "Border on subtle kChat brand backgrounds (dim3).",
               "$extensions": {
                 "scopes": []
@@ -1774,14 +1774,14 @@
               }
             },
             "dim2": {
-              "$value": "{color.aqua.900}",
+              "$value": "{color.cyan.900}",
               "$description": "Border on soft Calendar brand backgrounds (dim2).",
               "$extensions": {
                 "scopes": []
               }
             },
             "dim3": {
-              "$value": "{color.aqua.700}",
+              "$value": "{color.cyan.700}",
               "$description": "Border on subtle Calendar brand backgrounds (dim3).",
               "$extensions": {
                 "scopes": []
@@ -1975,24 +1975,24 @@
               }
             }
           },
-          "citrus": {
+          "cyan": {
             "dim1": {
               "$value": "{color.transparent}",
-              "$description": "Border on strong citrus data-viz backgrounds (dim1).",
+              "$description": "Border on strong cyan data-viz backgrounds (dim1).",
               "$extensions": {
                 "scopes": []
               }
             },
             "dim2": {
-              "$value": "{color.citrus.900}",
-              "$description": "Border on soft citrus data-viz backgrounds (dim2).",
+              "$value": "{color.cyan.900}",
+              "$description": "Border on soft cyan data-viz backgrounds (dim2).",
               "$extensions": {
                 "scopes": []
               }
             },
             "dim3": {
-              "$value": "{color.citrus.700}",
-              "$description": "Border on subtle citrus data-viz backgrounds (dim3).",
+              "$value": "{color.cyan.700}",
+              "$description": "Border on subtle cyan data-viz backgrounds (dim3).",
               "$extensions": {
                 "scopes": []
               }
@@ -2295,7 +2295,7 @@
           }
         },
         "kchat": {
-          "$value": "{color.cyan.600}",
+          "$value": "{color.aqua.600}",
           "$description": "kChat product brand border colors.",
           "$extensions": {
             "scopes": []
@@ -2309,7 +2309,7 @@
           }
         },
         "calendar": {
-          "$value": "{color.aqua.500}",
+          "$value": "{color.cyan.500}",
           "$description": "Calendar product brand border colors.",
           "$extensions": {
             "scopes": []
@@ -2374,9 +2374,9 @@
             "scopes": []
           }
         },
-        "citrus": {
-          "$value": "{color.citrus.600}",
-          "$description": "Citrus data-viz border color.",
+        "cyan": {
+          "$value": "{color.cyan.600}",
+          "$description": "Cyan data-viz border color.",
           "$extensions": {
             "scopes": []
           }

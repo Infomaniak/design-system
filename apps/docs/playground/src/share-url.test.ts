@@ -143,8 +143,12 @@ describe('ShareUrlSync', () => {
       project.modified = true;
       project.config = EDITED_CONFIG;
       project.compileDone();
-      await new Promise((resolve) => setTimeout(resolve, 20));
-      expect(await decodeConfig(url())).toEqual(EDITED_CONFIG);
+      await vi.waitFor(
+        async () => {
+          expect(await decodeConfig(url())).toEqual(EDITED_CONFIG);
+        },
+        { timeout: 1_000, interval: 10 },
+      );
     });
 
     it('should restore the hash-less loaded URL when the edits are undone', async () => {

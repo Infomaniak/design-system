@@ -1,0 +1,50 @@
+diff --git a/development/lib/signal-watcher.js b/development/lib/signal-watcher.js
+index 6c2ff7e02d254f362141499b1d3227946e01d083..de325a91b8ea0662d869fb27524f3e7dccd39525 100644
+--- a/development/lib/signal-watcher.js
++++ b/development/lib/signal-watcher.js
+@@ -127,7 +127,16 @@ export function SignalWatcher(Base) {
+                 this.watch();
+             }));
+             elementForWatcher.set(watcher, this);
+-            elementFinalizationRegistry.register(this, watcher);
++            // PATCH (Infomaniak design-system): register with an unregister token so this cell
++            // can be dropped on clean teardown. Without a token, this FinalizationRegistry cell
++            // (target: element, held: watcher) combined with the `elementForWatcher` WeakMap
++            // entry (key: watcher, value: element) forms an uncollectable cycle that permanently
++            // retains EVERY SignalWatcher host element after it is removed from the DOM
++            // (reproduced at scale: 100% of mounted instances leaked, +267% heap growth).
++            // Upstream issue: https://github.com/lit/lit/issues/5364 (open as of 2026-12-11).
++            // TODO: check the upstream issue / new releases periodically and DROP THIS PATCH
++            // once a fixed @lit-labs/signals version (> 0.3.0) ships.
++            elementFinalizationRegistry.register(this, watcher, this);
+             watcher.watch(this.__performUpdateSignal);
+             watcher.watch(...Array.from(this.__effects).map(([signal]) => signal));
+         }
+@@ -148,6 +157,11 @@ export function SignalWatcher(Base) {
+                 return shouldUnwatch;
+             }));
+             if (!keepAlive) {
++                // PATCH (Infomaniak design-system): drop the FinalizationRegistry cell now — its
++                // held value (the watcher) keeps the `elementForWatcher` WeakMap pair alive,
++                // whose value keeps this element alive, keeping the cell itself alive.
++                // Upstream issue: https://github.com/lit/lit/issues/5364.
++                elementFinalizationRegistry.unregister(this);
+                 this.__performUpdateSignal = undefined;
+                 this._watcher = undefined;
+                 this.__effects.clear();
+diff --git a/lib/signal-watcher.js b/lib/signal-watcher.js
+index 41392b23e21ed22efd7def2289df617a754aaac1..5cd206db956520bd544b377243cde2b4d26692fd 100644
+--- a/lib/signal-watcher.js
++++ b/lib/signal-watcher.js
+@@ -3,5 +3,10 @@ import{Signal as t}from"signal-polyfill";
+  * @license
+  * Copyright 2023 Google LLC
+  * SPDX-License-Identifier: BSD-3-Clause
+- */let i=!1;const s=new t.subtle.Watcher(()=>{i||(i=!0,queueMicrotask(()=>{i=!1;for(const t of s.getPending())t.get();s.watch()}))}),h=Symbol("SignalWatcherBrand"),e=new FinalizationRegistry(i=>{i.unwatch(...t.subtle.introspectSources(i))}),n=new WeakMap;function o(i){return!0===i[h]?(console.warn("SignalWatcher should not be applied to the same class more than once."),i):class extends i{constructor(){super(...arguments),this._$St=new Map,this._$So=new t.State(0),this._$Si=!1}_$Sl(){var t,i;const s=[],h=[];this._$St.forEach((t,i)=>{((null==t?void 0:t.beforeUpdate)?s:h).push(i)});const e=null===(t=this.h)||void 0===t?void 0:t.getPending().filter(t=>t!==this._$Su&&!this._$St.has(t));s.forEach(t=>t.get()),null===(i=this._$Su)||void 0===i||i.get(),e.forEach(t=>t.get()),h.forEach(t=>t.get())}_$Sv(){this.isUpdatePending||queueMicrotask(()=>{this.isUpdatePending||this._$Sl()})}_$S_(){if(void 0!==this.h)return;this._$Su=new t.Computed(()=>{this._$So.get(),super.performUpdate()});const i=this.h=new t.subtle.Watcher(function(){const t=n.get(this);void 0!==t&&(!1===t._$Si&&(new Set(this.getPending()).has(t._$Su)?t.requestUpdate():t._$Sv()),this.watch())});n.set(i,this),e.register(this,i),i.watch(this._$Su),i.watch(...Array.from(this._$St).map(([t])=>t))}_$Sp(){if(void 0===this.h)return;let i=!1;this.h.unwatch(...t.subtle.introspectSources(this.h).filter(t=>{var s;const h=!0!==(null===(s=this._$St.get(t))||void 0===s?void 0:s.manualDispose);return h&&this._$St.delete(t),i||(i=!h),h})),i||(this._$Su=void 0,this.h=void 0,this._$St.clear())}updateEffect(i,s){var h;this._$S_();const e=new t.Computed(()=>{i()});return this.h.watch(e),this._$St.set(e,s),null!==(h=null==s?void 0:s.beforeUpdate)&&void 0!==h&&h?t.subtle.untrack(()=>e.get()):this.updateComplete.then(()=>t.subtle.untrack(()=>e.get())),()=>{this._$St.delete(e),this.h.unwatch(e),!1===this.isConnected&&this._$Sp()}}performUpdate(){this.isUpdatePending&&(this._$S_(),this._$Si=!0,this._$So.set(this._$So.get()+1),this._$Si=!1,this._$Sl())}connectedCallback(){super.connectedCallback(),this.requestUpdate()}disconnectedCallback(){super.disconnectedCallback(),queueMicrotask(()=>{!1===this.isConnected&&this._$Sp()})}}}export{o as SignalWatcher};
++ */let i=!1;const s=new t.subtle.Watcher(()=>{i||(i=!0,queueMicrotask(()=>{i=!1;for(const t of s.getPending())t.get();s.watch()}))}),h=Symbol("SignalWatcherBrand"),e=new FinalizationRegistry(i=>{i.unwatch(...t.subtle.introspectSources(i))}),n=new WeakMap;function o(i){return!0===i[h]?(console.warn("SignalWatcher should not be applied to the same class more than once."),i):class extends i{constructor(){super(...arguments),this._$St=new Map,this._$So=new t.State(0),this._$Si=!1}_$Sl(){var t,i;const s=[],h=[];this._$St.forEach((t,i)=>{((null==t?void 0:t.beforeUpdate)?s:h).push(i)});const e=null===(t=this.h)||void 0===t?void 0:t.getPending().filter(t=>t!==this._$Su&&!this._$St.has(t));s.forEach(t=>t.get()),null===(i=this._$Su)||void 0===i||i.get(),e.forEach(t=>t.get()),h.forEach(t=>t.get())}_$Sv(){this.isUpdatePending||queueMicrotask(()=>{this.isUpdatePending||this._$Sl()})}_$S_(){if(void 0!==this.h)return;this._$Su=new t.Computed(()=>{this._$So.get(),super.performUpdate()});const i=this.h=new t.subtle.Watcher(function(){const t=n.get(this);void 0!==t&&(!1===t._$Si&&(new Set(this.getPending()).has(t._$Su)?t.requestUpdate():t._$Sv()),this.watch())});n.set(i,this),
++/* PATCH (Infomaniak design-system): register with an unregister token — without it, this cell
++   (target: element, held: watcher) + the WeakMap below form an uncollectable cycle that
++   permanently retains every SignalWatcher host element after removal from the DOM.
++   Upstream: https://github.com/lit/lit/issues/5364 — TODO: drop this patch once upstream ships a fix. */
++e.register(this,i,this),i.watch(this._$Su),i.watch(...Array.from(this._$St).map(([t])=>t))}_$Sp(){if(void 0===this.h)return;let i=!1;this.h.unwatch(...t.subtle.introspectSources(this.h).filter(t=>{var s;const h=!0!==(null===(s=this._$St.get(t))||void 0===s?void 0:s.manualDispose);return h&&this._$St.delete(t),i||(i=!h),h})),i||(e.unregister(this),this._$Su=void 0,this.h=void 0,this._$St.clear())}updateEffect(i,s){var h;this._$S_();const e=new t.Computed(()=>{i()});return this.h.watch(e),this._$St.set(e,s),null!==(h=null==s?void 0:s.beforeUpdate)&&void 0!==h&&h?t.subtle.untrack(()=>e.get()):this.updateComplete.then(()=>t.subtle.untrack(()=>e.get())),()=>{this._$St.delete(e),this.h.unwatch(e),!1===this.isConnected&&this._$Sp()}}performUpdate(){this.isUpdatePending&&(this._$S_(),this._$Si=!0,this._$So.set(this._$So.get()+1),this._$Si=!1,this._$Sl())}connectedCallback(){super.connectedCallback(),this.requestUpdate()}disconnectedCallback(){super.disconnectedCallback(),queueMicrotask(()=>{!1===this.isConnected&&this._$Sp()})}}}export{o as SignalWatcher};
+ //# sourceMappingURL=signal-watcher.js.map
