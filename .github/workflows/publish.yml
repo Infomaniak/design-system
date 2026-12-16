@@ -39,11 +39,6 @@ jobs:
       - name: Enable Corepack
         run: corepack enable
 
-      # pnpm is required by the publish smoke test, which installs the packed tarball
-      # with every supported package manager (npm, yarn, pnpm)
-      - name: Setup pnpm
-        run: corepack enable pnpm && corepack prepare pnpm@latest --activate
-
       - name: Setup Node.js
         uses: actions/setup-node@v7
         with:

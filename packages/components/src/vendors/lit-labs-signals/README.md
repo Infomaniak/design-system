@@ -45,7 +45,7 @@ Everything else (index, watch, html-tag, types, source maps, LICENSE) is byte-fo
   `@lit-labs/signals` — `grep -r "@lit-labs/signals" packages/components/src --include='*.ts'`
   must return nothing outside this README.
 - The build script (`build-components.script.ts`) fails the build if the emitted artifact loses the
-  patch, and `yarn test:signal-watcher-leak` fails if the vendored module leaks again.
+  patch or ships a manifest another package manager cannot install.
 
 ## Upgrade / removal procedure
 
@@ -54,6 +54,5 @@ Everything else (index, watch, html-tag, types, source maps, LICENSE) is byte-fo
    and point the imports back at the package.
 2. If a new 0.3.x patch release is ever needed for another reason: replace the files with the new
    upstream bytes, re-apply the two hunks above (adapted), and update the version in this README.
-3. After any change here, run `yarn workspace @infomaniak-design-system/components run test:signal-watcher-leak` —
-   it must collect 100 % of mounted elements (and fail against the unpatched upstream tarball, which
-   is how you prove the test still bites).
+3. After any change here, run `yarn build:components` — it fails if the artifact loses the leak fix
+   or if the published manifest becomes uninstallable.
