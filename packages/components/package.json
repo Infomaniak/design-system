@@ -4,8 +4,7 @@
   "type": "module",
   "files": [
     "dist",
-    "custom-elements.json",
-    "patches"
+    "custom-elements.json"
   ],
   "sideEffects": false,
   "exports": {
@@ -28,7 +27,8 @@
     "generate": "plop",
     "generate:public-api": "yarn generate public-api",
     "generate:custom-attributes-jsx": "node --no-warnings=ExperimentalWarning tooling/generate-custom-attributes-jsx.ts",
-    "generate:sources": "yarn generate:custom-attributes-jsx && yarn generate:public-api"
+    "generate:sources": "yarn generate:custom-attributes-jsx && yarn generate:public-api",
+    "test:signal-watcher-leak": "node --expose-gc --no-warnings=ExperimentalWarning scripts/scripts/test-signal-watcher-leak/test-signal-watcher-leak.script.ts"
   },
   "description": "Infomaniak's Design System - Components",
   "keywords": [
@@ -37,7 +37,6 @@
   ],
   "private": true,
   "dependencies": {
-    "@lit-labs/signals": "patch:@lit-labs/signals@npm%3A0.3.0#./patches/@lit-labs-signals-npm-0.3.0-740b88ed67.patch",
     "idb": "^8.0.4",
     "lit": "^3.3.3",
     "signal-polyfill": "^0.2.2",

@@ -1,4 +1,3 @@
-import { signal, SignalWatcher } from '@lit-labs/signals';
 import { html, LitElement, type TemplateResult, unsafeCSS } from 'lit';
 import { property } from 'lit/decorators.js';
 import { batch } from 'signal-utils/subtle/batched-effect';
@@ -7,6 +6,7 @@ import { onConnected } from '../../helpers/.private/component/on-connected.ts';
 import type { CleanUpFunction } from '../../helpers/.private/misc/clean-up-function.ts';
 import { componentEffect } from '../../helpers/.private/signal/component/component-effect/component-effect.ts';
 import { hostInject } from '../../helpers/.private/signal/component/host-inject/host-inject.ts';
+import { signal, SignalWatcher } from '../../vendors/lit-labs-signals/index.js';
 
 import { signalProperty } from '../../helpers/.private/signal/component/signal-property/signal-property.ts';
 import type { Signal } from '../../helpers/.private/signal/signal/signal.ts';

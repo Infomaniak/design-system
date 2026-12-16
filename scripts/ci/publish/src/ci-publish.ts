@@ -16,6 +16,7 @@ import { getImpactedPackageJsonFiles } from '../../../helpers/publish/discover/g
 import { ENV_PUBLISH_CONFIG } from '../../../helpers/publish/publish-config/env/get-env-publish-config.ts';
 import type { PublishConfig } from '../../../helpers/publish/publish-config/publish-config.ts';
 import type { CiPublishContext } from './context/infer-ci-publish-context.ts';
+import { runPublishSmoke } from './publish-smoke/publish-smoke.ts';
 
 export interface CiPublishOptions extends Omit<CiPublishContext, 'shouldPublish'> {
   readonly rootDirectory: string;
@@ -109,6 +110,16 @@ export async function ciPublish({
     await runYarnWorkspacesCommand('build', {
       [ENV_BUILD_CONFIG]: JSON.stringify(buildConfig),
     });
+
+    if (dryRun) {
+      logger.info('SKIP: publish smoke (dry-run).');
+    } else {
+      await runPublishSmoke({
+        packagesToBuild,
+        rootDirectory,
+        logger,
+      });
+    }
 
     await runYarnWorkspacesCommand('publish', {
       [ENV_PUBLISH_CONFIG]: JSON.stringify({

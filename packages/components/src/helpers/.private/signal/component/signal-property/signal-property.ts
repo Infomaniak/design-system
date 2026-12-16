@@ -1,6 +1,6 @@
-import { signal } from '@lit-labs/signals';
 import type { ReactiveController, ReactiveControllerHost } from 'lit';
 import { batch } from 'signal-utils/subtle/batched-effect';
+import { signal } from '../../../../../vendors/lit-labs-signals/index.js';
 import type { SignalOptions } from '../../signal/signal-options.ts';
 import type { WritableSignal } from '../../signal/writable-signal.ts';
 import { untracked } from '../../untracked/untracked.ts';

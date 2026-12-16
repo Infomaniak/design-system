@@ -55,8 +55,10 @@ design-system/
 │   │   └── dist/                # Build output (gitignored)
 │   └── components/              # Web components library
 │       ├── src/                 # Component source + stories (public-api.ts and custom-attributes-jsx.generated.ts are gitignored, generated)
+│       │   └── vendors/         # Vendored upstream packages, verbatim bytes + patches (see the README inside — lit-labs-signals)
 │       ├── cem/                 # Custom elements manifest plugins (custom-attribute sources scanner, IDE contributions)
 │       ├── tooling/             # Source generators (public-api, custom-attributes JSX typings) + ensure-generated-sources guard
+│       ├── scripts/scripts/     # build-components, publish-components, test-signal-watcher-leak (GC-based, needs --expose-gc)
 │       └── tests/visual-regression/      # Playwright visual regression suite
 │           ├── visual-regression.spec.ts # Orchestrator (loops manifest, diffs per story)
 │           └── helpers.ts                # URL builder, manifest fetcher, story filter
@@ -92,27 +94,28 @@ design-system/
 
 ### Command Patterns
 
-| Task                          | Command                                                                                |
-| ----------------------------- | -------------------------------------------------------------------------------------- |
-| Install deps                  | `yarn install`                                                                         |
-| Dev server (docs)             | `cd apps/docs && yarn dev`                                                             |
-| Dev server (Storybook)        | `cd apps/docs && yarn storybook`                                                       |
-| Build all packages            | `yarn build`                                                                           |
-| Regenerate components sources | `cd packages/components && yarn generate:sources` (auto: install, build, tests, check) |
-| Build tokens only             | `yarn build:tokens` (validates the tokens as part of the build)                        |
-| Build SF Symbols (iOS)        | `yarn build:sf-symbols`                                                                |
-| Build Android icons           | `yarn build:android-icons`                                                             |
-| Build Figma plugin (icons)    | `yarn build:figma-plugin-icons`                                                        |
-| Dev Figma plugin (watch)      | `yarn dev:figma-plugin-icons`                                                          |
-| Run tests                     | `yarn test`                                                                            |
-| Test coverage                 | `yarn test:coverage`                                                                   |
-| Visual regression tests       | `yarn test:vrt`                                                                        |
-| Format code                   | `yarn format`                                                                          |
-| PR validation                 | `yarn ci:on-pull-request`                                                              |
-| CI publish (manual)           | `GITHUB_REF_NAME=develop yarn ci:publish`                                              |
-| CI visual regression comment  | `yarn ci:visual-regression --mode=comment`                                             |
-| Create changeset              | `yarn changeset`                                                                       |
-| Version + changelog (manual)  | `yarn changeset:version`                                                               |
+| Task                          | Command                                                                                            |
+| ----------------------------- | -------------------------------------------------------------------------------------------------- |
+| Install deps                  | `yarn install`                                                                                     |
+| Dev server (docs)             | `cd apps/docs && yarn dev`                                                                         |
+| Dev server (Storybook)        | `cd apps/docs && yarn storybook`                                                                   |
+| Build all packages            | `yarn build`                                                                                       |
+| Regenerate components sources | `cd packages/components && yarn generate:sources` (auto: install, build, tests, check)             |
+| Build tokens only             | `yarn build:tokens` (validates the tokens as part of the build)                                    |
+| Build SF Symbols (iOS)        | `yarn build:sf-symbols`                                                                            |
+| Build Android icons           | `yarn build:android-icons`                                                                         |
+| Build Figma plugin (icons)    | `yarn build:figma-plugin-icons`                                                                    |
+| Dev Figma plugin (watch)      | `yarn dev:figma-plugin-icons`                                                                      |
+| Run tests                     | `yarn test`                                                                                        |
+| Test coverage                 | `yarn test:coverage`                                                                               |
+| Test memory leak (signals)    | `cd packages/components && yarn test:signal-watcher-leak` (build first for the esds-icon scenario) |
+| Visual regression tests       | `yarn test:vrt`                                                                                    |
+| Format code                   | `yarn format`                                                                                      |
+| PR validation                 | `yarn ci:on-pull-request`                                                                          |
+| CI publish (manual)           | `GITHUB_REF_NAME=develop yarn ci:publish`                                                          |
+| CI visual regression comment  | `yarn ci:visual-regression --mode=comment`                                                         |
+| Create changeset              | `yarn changeset`                                                                                   |
+| Version + changelog (manual)  | `yarn changeset:version`                                                                           |
 
 ### Code Style
 
@@ -156,6 +159,26 @@ Tokens follow Design Tokens Community Group format (v3 tiers):
 - **t1-primitive/**: Base values (colors, spacing, etc.)
 - **t2-semantic/**: Contextual meanings (bg-primary)
 - **t3-component/**: Component-specific tokens
+
+### Vendored Dependencies (packages/components/src/vendors)
+
+- Some upstream packages are **vendored** (verbatim copies with a patch applied) instead of being
+  declared as dependencies — currently `@lit-labs/signals` (memory-leak fix, upstream
+  [lit/lit#5364](https://github.com/lit/lit/issues/5364)). See the README inside the vendor
+  directory for the rationale, the patch, and the upgrade/removal procedure.
+- **Never** reformat, lint, or hand-edit vendored files (prettier and eslint ignore them). The only
+  legitimate diff is re-applying/adjusting the documented patch.
+- Source imports must point at the vendored module (`.../vendors/lit-labs-signals/index.js`), never
+  at the npm package name; the build fails if the published manifest re-declares the dependency or
+  if the artifact loses the patch (`verifyBuiltArtifact` in `build-components.script.ts`).
+- `yarn workspace @infomaniak-design-system/components run test:signal-watcher-leak` mounts 500
+  elements and asserts they are all garbage-collected after disconnection; it runs against the
+  vendored source and (after a build) the emitted artifact. Point it at an unpatched
+  `@lit-labs/signals` tarball with `--target` to prove it still detects the leak.
+- The release pipeline smoke-tests every publishable package: `npm pack` the built dist, install the
+  tarball in a clean project with **npm, yarn and pnpm**, import it and assert the components
+  register (`scripts/ci/publish/src/publish-smoke/`). Never ship a manifest using a protocol
+  (`patch:`, `link:`, …) that another package manager cannot resolve.
 
 ### Component Documentation (CEM)
 
