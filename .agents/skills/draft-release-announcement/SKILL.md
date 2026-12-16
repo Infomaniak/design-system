@@ -26,9 +26,9 @@ The diff contains everything you need:
 - **`packages/*/CHANGELOG.md` additions** → the authoritative change list. Verbose and engineer-oriented: compress it, shift the audience (see step 4).
 - **Deleted `.changeset/*.md` files** → the original short summaries. They appear as `-` lines and are often the best condensed source.
 - **Beyond changelogs, check for user-facing changes:**
-  - `packages/assets/images/svg/assets/server/esds.json` — a bump of `info.version` means a new icons release (the announced icons version is the one in `esds.json`, not the svg-assets `package.json`);
+  - `packages/assets/images/icons/assets/server/esds.json` — a bump of `info.version` means a new icons release (the announced icons version is the one in `esds.json`, not the icons `package.json`);
   - docs pages (`apps/docs/src/stories/**/*.mdx`) added, removed or renamed;
-  - `packages/assets/images/svg/scripts/shared/sf-symbols/` changes (iOS SF Symbols generation);
+  - `packages/assets/images/icons/scripts/shared/sf-symbols/` changes (iOS SF Symbols generation);
   - Storybook UI tweaks (`apps/docs/src/components/`).
 - **Ignore internal-only changes:** workflows, AGENTS.md, tests, CI scripts, tooling.
 
@@ -77,7 +77,7 @@ Repeat the package block for each released package, in the section-mapping table
 | Tokens          | 🪙    | `@infomaniak-design-system/tokens`             | `package.json`             | `Disponible via` + Changelog                  |
 | Composants      | 🛠     | `@infomaniak-design-system/components`         | `package.json`             | `Disponible via` + Changelog                  |
 | Infomaniak Sans | ✍️    | `@infomaniak-design-system/fonts`              | `package.json`             | Changelog only (font served via CDN, not npm) |
-| Icônes          | 🎨    | `packages/assets/images/svg` (icon gallery)    | `esds.json` `info.version` | gallery link only (no npm line)               |
+| Icônes          | 🎨    | `packages/assets/images/icons` (icon gallery)  | `esds.json` `info.version` | gallery link only (no npm line)               |
 | Figma plugins   | 🔌    | `@infomaniak-design-system/figma-plugin-icons` | `package.json`             | guide link + Changelog                        |
 
 - Only include sections for packages that actually released in the covered PRs.

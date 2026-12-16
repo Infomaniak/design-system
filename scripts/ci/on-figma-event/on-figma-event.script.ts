@@ -20,7 +20,7 @@ await runScript('on-figma-event', async (logger: Logger): Promise<void> => {
     isFigmaWebhookV2FileVersionUpdateEvent(figmaWebhookEvent) &&
     figmaWebhookEvent.file_key === figmaIconFileKey
   ) {
-    await execCommandInherit(logger, 'yarn', ['run', 'import:assets:images:svg'], {
+    await execCommandInherit(logger, 'yarn', ['run', 'import:assets:images:icons'], {
       env: {
         ...process.env,
         [ENV_SHOULD_NOTIFY]: 'false',

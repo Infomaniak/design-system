@@ -11,18 +11,18 @@ interface MetadataModule {
     directly would throw a SyntaxError for every file without that key.
 */
 const METADATA_MODULES = import.meta.glob<MetadataModule>(
-  '../../../../packages/assets/images/svg/assets/svg/*/figma/*.metadata.json',
+  '../../../../packages/assets/images/icons/assets/svg/figma/*.metadata.json',
   { eager: true, import: 'default' },
 );
 
 /*
   NOTE:
     The committed metadata files describe the icons of the "esds" Iconify collection only
-    (built from `svg/monotone/figma` by `import-and-build-figma-icons.ts`). Keys are bare
+    (built from `assets/svg/figma` by `import-and-build-figma-icons.ts`). Keys are bare
     icon names, shared with other collections (45 names are shared with
     `esds-legacy-global`): always look descriptions up through `getIconDescription`, never
     directly by name. If legacy icons ever gain their own `metadata.json` files (under
-    `svg/monotone/legacy/<collection>/`, mapping to `esds-legacy-<collection>`), this
+    `assets/svg/legacy/<collection>/`, mapping to `esds-legacy-<collection>`), this
     module must grow a per-collection mapping.
 */
 export const ICON_DESCRIPTIONS_PREFIX = 'esds';
