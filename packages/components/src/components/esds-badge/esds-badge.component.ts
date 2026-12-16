@@ -1,6 +1,6 @@
-import { SignalWatcher } from '@lit-labs/signals';
 import { html, LitElement, unsafeCSS } from 'lit';
 import { defineComponent } from '../../helpers/.private/component/define-component.ts';
+import { SignalWatcher } from '../../vendors/lit-labs-signals/index.js';
 
 import style from './esds-badge.component.css?inline';
 

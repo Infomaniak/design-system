@@ -55,8 +55,10 @@ design-system/
 │   │   └── dist/                # Build output (gitignored)
 │   └── components/              # Web components library
 │       ├── src/                 # Component source + stories (public-api.ts and custom-attributes-jsx.generated.ts are gitignored, generated)
+│       │   └── vendors/         # Vendored upstream packages, verbatim bytes + patches (see the README inside — lit-labs-signals)
 │       ├── cem/                 # Custom elements manifest plugins (custom-attribute sources scanner, IDE contributions)
 │       ├── tooling/             # Source generators (public-api, custom-attributes JSX typings) + ensure-generated-sources guard
+│       ├── scripts/scripts/     # build-components, publish-components
 │       └── tests/visual-regression/      # Playwright visual regression suite
 │           ├── visual-regression.spec.ts # Orchestrator (loops manifest, diffs per story)
 │           └── helpers.ts                # URL builder, manifest fetcher, story filter
@@ -156,6 +158,20 @@ Tokens follow Design Tokens Community Group format (v3 tiers):
 - **t1-primitive/**: Base values (colors, spacing, etc.)
 - **t2-semantic/**: Contextual meanings (bg-primary)
 - **t3-component/**: Component-specific tokens
+
+### Vendored Dependencies (packages/components/src/vendors)
+
+- Some upstream packages are **vendored** (verbatim copies with a patch applied) instead of being
+  declared as dependencies — currently `@lit-labs/signals` (memory-leak fix, upstream
+  [lit/lit#5364](https://github.com/lit/lit/issues/5364)). See the README inside the vendor
+  directory for the rationale, the patch, and the upgrade/removal procedure.
+- **Never** reformat, lint, or hand-edit vendored files (prettier and eslint ignore them). The only
+  legitimate diff is re-applying/adjusting the documented patch.
+- Source imports must point at the vendored module (`.../vendors/lit-labs-signals/index.js`), never
+  at the npm package name; the build fails if the published manifest re-declares the dependency or
+  if the artifact loses the patch (`verifyBuiltArtifact` in `build-components.script.ts`).
+- Never ship a manifest using a dependency protocol (`patch:`, `link:`, …) that another package
+  manager cannot resolve: the build guard rejects `patch:` specs and `patches` files entries.
 
 ### Component Documentation (CEM)
 

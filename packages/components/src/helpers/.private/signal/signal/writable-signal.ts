@@ -1,4 +1,4 @@
-import type { Signal as TC39Signal } from '@lit-labs/signals';
+import type { Signal as TC39Signal } from '../../../../vendors/lit-labs-signals/index.js';
 
 /**
  * Represents a writable reactive signal that holds a state of type `GValue`.
