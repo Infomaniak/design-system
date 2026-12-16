@@ -7,11 +7,11 @@ inputs:
     required: false
     default: 'https://iconify.preprod.dev.infomaniak.ch/'
   base_font_css_url:
-    description: 'Fonts CSS URL injected at build time. Empty keeps the default dev stylesheet.'
+    description: 'Base font CSS URL injected at build time. Empty keeps the default dev stylesheet.'
     required: false
     default: ''
   mono_font_css_url:
-    description: 'Monospace fonts CSS URL injected at build time. Empty keeps the default dev stylesheet.'
+    description: 'Monospace font CSS URL injected at build time. Empty keeps the default dev stylesheet.'
     required: false
     default: ''
   kchat_webhook_id:
