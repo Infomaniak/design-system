@@ -109,5 +109,5 @@ For complete single-file context ingestion, see [Full Design System Documentatio
 ## Optional
 
 - [Design Tokens/CHANGELOG](llms/design-tokens/changelog.md): New tokens:
-- [Components/CHANGELOG](llms/components/changelog.md): The leak came from a `FinalizationRegistry` ↔ `WeakMap` retention cycle inside `@lit-labs/signals`; the dependency is...
+- [Components/CHANGELOG](llms/components/changelog.md): The `@lit-labs/signals` memory-leak fix is now vendored inside the package instead of being applied through a depende...
 - [DESIGN.md (raw token reference)](DESIGN.md): Machine-readable token hierarchy with resolved values for all themes, optimized for AI consumption.
