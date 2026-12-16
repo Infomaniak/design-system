@@ -1,4 +1,4 @@
-import { Signal as TC39Signal } from '@lit-labs/signals';
+import { Signal as TC39Signal } from '../../../../vendors/lit-labs-signals/index.js';
 
 /**
  * Executes the provided callback function in an untracked context, ensuring that any reactive tracking
