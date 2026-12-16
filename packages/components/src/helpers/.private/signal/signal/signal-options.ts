@@ -1,4 +1,4 @@
-import type { Signal as TC39Signal } from '@lit-labs/signals';
+import type { Signal as TC39Signal } from '../../../../vendors/lit-labs-signals/index.js';
 
 /**
  * Represents the configuration options for a Signal instance adhering to the TC39 Signal proposal.

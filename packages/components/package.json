@@ -1,11 +1,10 @@
 {
   "name": "@infomaniak-design-system/components",
-  "version": "0.8.1",
+  "version": "0.8.2",
   "type": "module",
   "files": [
     "dist",
-    "custom-elements.json",
-    "patches"
+    "custom-elements.json"
   ],
   "sideEffects": false,
   "exports": {
@@ -37,7 +36,6 @@
   ],
   "private": true,
   "dependencies": {
-    "@lit-labs/signals": "patch:@lit-labs/signals@npm%3A0.3.0#./patches/@lit-labs-signals-npm-0.3.0-740b88ed67.patch",
     "idb": "^8.0.4",
     "lit": "^3.3.3",
     "signal-polyfill": "^0.2.2",

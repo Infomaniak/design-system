@@ -1,4 +1,3 @@
-import { signal, SignalWatcher } from '@lit-labs/signals';
 import {
   html,
   LitElement,
@@ -13,6 +12,7 @@ import { defineComponent } from '../../helpers/.private/component/define-compone
 import { hostAttribute } from '../../helpers/.private/signal/component/host-attribute/host-attribute.ts';
 import { signalProperty } from '../../helpers/.private/signal/component/signal-property/signal-property.ts';
 import type { WritableSignal } from '../../helpers/.private/signal/signal/writable-signal.ts';
+import { signal, SignalWatcher } from '../../vendors/lit-labs-signals/index.js';
 import { EsdsIconComponent } from '../esds-icon/esds-icon.component.ts';
 
 import style from './esds-avatar.component.css?inline';
