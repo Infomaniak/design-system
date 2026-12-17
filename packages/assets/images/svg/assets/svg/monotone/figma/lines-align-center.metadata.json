@@ -1,18 +1,20 @@
 {
   "description": "",
   "tags": [
-    "text-align-left",
-    "align-left",
+    "text-align-center",
+    "align-center",
     "alignment",
     "align",
-    "left",
+    "center",
+    "centered",
     "paragraph",
-    "layout",
     "text-format",
     "formatting",
     "editor",
     "rich-text"
   ],
   "categories": [],
-  "aliases": []
+  "aliases": [
+    "text-align-center"
+  ]
 }
