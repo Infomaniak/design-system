@@ -14,5 +14,7 @@
     "rich-text"
   ],
   "categories": [],
-  "aliases": []
+  "aliases": [
+    "text-align-right"
+  ]
 }
