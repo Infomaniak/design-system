@@ -1,15 +1,14 @@
 {
   "description": "",
   "tags": [
-    "checkmark-list",
-    "checklist",
-    "todo",
-    "task",
-    "task-list",
+    "number-list",
+    "numbered-list",
+    "ordered-list",
     "list",
-    "done",
-    "complete",
-    "tickbox",
+    "ol",
+    "steps",
+    "enumerate",
+    "bullet",
     "text-format",
     "formatting",
     "editor",
@@ -17,6 +16,6 @@
   ],
   "categories": [],
   "aliases": [
-    "checkmark-list"
+    "number-list"
   ]
 }

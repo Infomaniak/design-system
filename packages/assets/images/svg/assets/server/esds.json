@@ -2,7 +2,7 @@
   "prefix": "esds",
   "info": {
     "name": "Infomaniak \"esds\" icons",
-    "version": "0.0.39",
+    "version": "0.0.40",
     "author": {
       "name": "Infomaniak"
     },
@@ -10,9 +10,9 @@
       "title": "GPL-3.0-only",
       "spdx": "GPL-3.0-only"
     },
-    "total": 283
+    "total": 284
   },
-  "lastModified": 1796913808,
+  "lastModified": 1797514255,
   "icons": {
     "a-large-small": {
       "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"calc((1em / 32) + 1px)\" d=\"m15 16 2.536-7.328a1.02 1.02 0 011.928 0L22 16m-6.303-2h5.606M2 16l4.039-9.69a.5.5 0 01.923 0L11 16m-7.696-3h6.392\" vector-effect=\"non-scaling-stroke\"/>"
@@ -95,7 +95,7 @@
     "broom": {
       "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"calc((1em / 32) + 1px)\" d=\"m16 22-1-4m4-4a1 1 0 001-1v-1a2 2 0 00-2-2h-3a1 1 0 01-1-1V4a2 2 0 10-4 0v5a1 1 0 01-1 1H6a2 2 0 00-2 2v1a1 1 0 001 1m14 0H5m14 0 1.973 6.767A1 1 0 0120 22H4a1 1 0 01-.973-1.233L5 14m3 8 1-4\" vector-effect=\"non-scaling-stroke\"/>"
     },
-    "bubble-left-text": {
+    "bubble-lines": {
       "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"calc((1em / 32) + 1px)\" d=\"M7 11h10M7 15h6M7 7h8m7 10a2 2 0 01-2 2H6.828a2 2 0 00-1.414.586l-2.202 2.202A.71.71 0 012 21.286V5a2 2 0 012-2h16a2 2 0 012 2z\" vector-effect=\"non-scaling-stroke\"/>"
     },
     "bubble-top-right-circle": {
@@ -139,6 +139,9 @@
     },
     "check": {
       "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"calc((1em / 32) + 1px)\" d=\"M20 7 9 18l-5-5\" vector-effect=\"non-scaling-stroke\"/>"
+    },
+    "checks-lines": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"calc((1em / 32) + 1px)\" d=\"M13 5h8m-8 7h8m-8 7h8M3 17l2 2 4-4M3 7l2 2 4-4\" vector-effect=\"non-scaling-stroke\"/>"
     },
     "chevron-down": {
       "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"calc((1em / 32) + 1px)\" d=\"m6 9 6 6 6-6\" vector-effect=\"non-scaling-stroke\"/>"
@@ -293,7 +296,7 @@
     "door-open": {
       "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"calc((1em / 32) + 1px)\" d=\"M11 20H2m17 0-6.758 1.689a1 1 0 01-1.242-.97V4.562a2.004 2.004 0 011.585-1.956 2 2 0 01.9.016l4 1A2 2 0 0119 5.562zm0 0h3M11 4H8a2 2 0 00-2 2v14m8-8h.01\" vector-effect=\"non-scaling-stroke\"/>"
     },
-    "dots-list": {
+    "dots-lines": {
       "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"calc((1em / 32) + 1px)\" d=\"M3 5h.01M3 12h.01M3 19h.01M8 5h13M8 12h13M8 19h13\" vector-effect=\"non-scaling-stroke\"/>"
     },
     "dots-nine": {
@@ -365,11 +368,11 @@
     "file-chart": {
       "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"calc((1em / 32) + 1px)\" d=\"M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8m-6-6a2.4 2.4 0 011.704.706l3.588 3.588A2.4 2.4 0 0120 8m-6-6v5a1 1 0 001 1h5M8 18v-2m4 2v-4m4 4v-6\" vector-effect=\"non-scaling-stroke\"/>"
     },
+    "file-lines": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"calc((1em / 32) + 1px)\" d=\"M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8m-6-6a2.4 2.4 0 011.704.706l3.588 3.588A2.4 2.4 0 0120 8m-6-6v5a1 1 0 001 1h5M10 9H8m8 4H8m8 4H8\" vector-effect=\"non-scaling-stroke\"/>"
+    },
     "file-sun-mountain": {
       "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"calc((1em / 32) + 1px)\" d=\"M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8m-6-6a2.4 2.4 0 011.704.706l3.588 3.588A2.4 2.4 0 0120 8m-6-6v5a1 1 0 001 1h5m0 9-1.296-1.296a2.41 2.41 0 00-3.408 0L9 22m3-10a2 2 0 11-4 0 2 2 0 014 0\" vector-effect=\"non-scaling-stroke\"/>"
-    },
-    "file-text": {
-      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"calc((1em / 32) + 1px)\" d=\"M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8m-6-6a2.4 2.4 0 011.704.706l3.588 3.588A2.4 2.4 0 0120 8m-6-6v5a1 1 0 001 1h5M10 9H8m8 4H8m8 4H8\" vector-effect=\"non-scaling-stroke\"/>"
     },
     "file-zipper": {
       "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"calc((1em / 32) + 1px)\" d=\"M13.659 22H18a2 2 0 002-2V8m0 0a2.4 2.4 0 00-.706-1.706l-3.588-3.588A2.4 2.4 0 0014 2m6 6h-5a1 1 0 01-1-1V2m0 0H6a2 2 0 00-2 2v11.5M8 12v-1m0 7v-2m0 2a2 2 0 100 4 2 2 0 000-4M8 7V6\" vector-effect=\"non-scaling-stroke\"/>"
@@ -470,8 +473,29 @@
     "lightbulb": {
       "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"calc((1em / 32) + 1px)\" d=\"M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 106 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5m0 4h6m-5 4h4\" vector-effect=\"non-scaling-stroke\"/>"
     },
-    "line-align-justify-left": {
+    "lines-align-center": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"calc((1em / 32) + 1px)\" d=\"M21 5H3m14 7H7m12 7H5\" vector-effect=\"non-scaling-stroke\"/>"
+    },
+    "lines-align-justify-left": {
       "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"calc((1em / 32) + 1px)\" d=\"M3 5h18M3 12h18M3 19h10\" vector-effect=\"non-scaling-stroke\"/>"
+    },
+    "lines-align-left": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"calc((1em / 32) + 1px)\" d=\"M21 5H3m12 7H3m14 7H3\" vector-effect=\"non-scaling-stroke\"/>"
+    },
+    "lines-align-right": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"calc((1em / 32) + 1px)\" d=\"M21 5H3m18 7H9m12 7H7\" vector-effect=\"non-scaling-stroke\"/>"
+    },
+    "lines-decrease-center": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"calc((1em / 32) + 1px)\" d=\"M2 5h20M6 12h12m-9 7h6\" vector-effect=\"non-scaling-stroke\"/>"
+    },
+    "lines-decrease-left": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"calc((1em / 32) + 1px)\" d=\"M15 12H3m0-7h18M9 19H3\" vector-effect=\"non-scaling-stroke\"/>"
+    },
+    "lines-equal": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"calc((1em / 32) + 1px)\" d=\"M4 5h16M4 12h16M4 19h16\" vector-effect=\"non-scaling-stroke\"/>"
+    },
+    "lines-magnifying-glass": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"calc((1em / 32) + 1px)\" d=\"M21 5H3m7 7H3m7 7H3m18 0-1.9-1.9M20 15a3 3 0 11-6 0 3 3 0 016 0\" vector-effect=\"non-scaling-stroke\"/>"
     },
     "link": {
       "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"calc((1em / 32) + 1px)\" d=\"M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71\" vector-effect=\"non-scaling-stroke\"/>"
@@ -481,21 +505,6 @@
     },
     "link-horizontal": {
       "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"calc((1em / 32) + 1px)\" d=\"M9 17H7A5 5 0 017 7h2m6 0h2a5 5 0 110 10h-2m-7-5h8\" vector-effect=\"non-scaling-stroke\"/>"
-    },
-    "list": {
-      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"calc((1em / 32) + 1px)\" d=\"M4 5h16M4 12h16M4 19h16\" vector-effect=\"non-scaling-stroke\"/>"
-    },
-    "list-check": {
-      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"calc((1em / 32) + 1px)\" d=\"M13 5h8m-8 7h8m-8 7h8M3 17l2 2 4-4M3 7l2 2 4-4\" vector-effect=\"non-scaling-stroke\"/>"
-    },
-    "list-filter": {
-      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"calc((1em / 32) + 1px)\" d=\"M2 5h20M6 12h12m-9 7h6\" vector-effect=\"non-scaling-stroke\"/>"
-    },
-    "list-left": {
-      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"calc((1em / 32) + 1px)\" d=\"M15 12H3m0-7h18M9 19H3\" vector-effect=\"non-scaling-stroke\"/>"
-    },
-    "list-magnifying-glass": {
-      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"calc((1em / 32) + 1px)\" d=\"M21 5H3m7 7H3m7 7H3m18 0-1.9-1.9M20 15a3 3 0 11-6 0 3 3 0 016 0\" vector-effect=\"non-scaling-stroke\"/>"
     },
     "lock": {
       "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"calc((1em / 32) + 1px)\" d=\"M7 11V7a5 5 0 1110 0v4M5 11h14a2 2 0 012 2v7a2 2 0 01-2 2H5a2 2 0 01-2-2v-7a2 2 0 012-2\" vector-effect=\"non-scaling-stroke\"/>"
@@ -545,7 +554,7 @@
     "network": {
       "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"calc((1em / 32) + 1px)\" d=\"M5 16v-3a1 1 0 011-1h12a1 1 0 011 1v3m-7-4V8m5 8h4a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 01-1-1v-4a1 1 0 011-1M3 16h4a1 1 0 011 1v4a1 1 0 01-1 1H3a1 1 0 01-1-1v-4a1 1 0 011-1m7-14h4a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 01-1-1V3a1 1 0 011-1\" vector-effect=\"non-scaling-stroke\"/>"
     },
-    "number-list": {
+    "numbers-lines": {
       "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"calc((1em / 32) + 1px)\" d=\"M11 5h10m-10 7h10m-10 7h10M4 4h1v5M4 9h2m.5 11H3.4c0-1 2.6-1.925 2.6-3.5a1.5 1.5 0 00-2.6-1.02\" vector-effect=\"non-scaling-stroke\"/>"
     },
     "paper-plane": {
@@ -719,6 +728,9 @@
     "square-arrow-down-left": {
       "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"calc((1em / 32) + 1px)\" d=\"M14 4a1 1 0 011-1m0 7a1 1 0 01-1-1m7-5a1 1 0 00-1-1m1 6a1 1 0 01-1 1M9 7l-3 3-3-3m3 3V5a2 2 0 012-2h2M4 14h5a1 1 0 011 1v5a1 1 0 01-1 1H4a1 1 0 01-1-1v-5a1 1 0 011-1\" vector-effect=\"non-scaling-stroke\"/>"
     },
+    "square-arrow-out-up-center": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"calc((1em / 32) + 1px)\" d=\"M16.2 9h1.2a1.2 1.2 0 011.2 1.2v9.6a1.2 1.2 0 01-1.2 1.2H6.6a1.2 1.2 0 01-1.2-1.2v-9.6A1.2 1.2 0 016.6 9h1.2M12 3v8.4M15 6l-3-3-3 3\" vector-effect=\"non-scaling-stroke\"/>"
+    },
     "square-arrow-out-up-right": {
       "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"calc((1em / 32) + 1px)\" d=\"M21 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h6m10 0-9 9m9-3V3h-6\" vector-effect=\"non-scaling-stroke\"/>"
     },
@@ -766,15 +778,6 @@
     },
     "text": {
       "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"calc((1em / 32) + 1px)\" d=\"M12 4v16M4 7V5a1 1 0 011-1h14a1 1 0 011 1v2M9 20h6\" vector-effect=\"non-scaling-stroke\"/>"
-    },
-    "text-align-center": {
-      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"calc((1em / 32) + 1px)\" d=\"M21 5H3m14 7H7m12 7H5\" vector-effect=\"non-scaling-stroke\"/>"
-    },
-    "text-align-left": {
-      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"calc((1em / 32) + 1px)\" d=\"M21 5H3m12 7H3m14 7H3\" vector-effect=\"non-scaling-stroke\"/>"
-    },
-    "text-align-right": {
-      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"calc((1em / 32) + 1px)\" d=\"M21 5H3m18 7H9m12 7H7\" vector-effect=\"non-scaling-stroke\"/>"
     },
     "text-x": {
       "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"calc((1em / 32) + 1px)\" d=\"M4 7V4h16v3M5 20h6m2-16L8 20m7-5 5 5m0-5-5 5\" vector-effect=\"non-scaling-stroke\"/>"
@@ -865,11 +868,50 @@
     }
   },
   "aliases": {
+    "bubble-left-text": {
+      "parent": "bubble-lines"
+    },
     "checkmark-list": {
-      "parent": "list-check"
+      "parent": "checks-lines"
+    },
+    "dots-list": {
+      "parent": "dots-lines"
     },
     "dots-six": {
       "parent": "dots-six-vertical"
+    },
+    "file-text": {
+      "parent": "file-lines"
+    },
+    "line-align-justify-left": {
+      "parent": "lines-align-justify-left"
+    },
+    "list": {
+      "parent": "lines-equal"
+    },
+    "list-check": {
+      "parent": "checks-lines"
+    },
+    "list-filter": {
+      "parent": "lines-decrease-center"
+    },
+    "list-left": {
+      "parent": "lines-decrease-left"
+    },
+    "list-magnifying-glass": {
+      "parent": "lines-magnifying-glass"
+    },
+    "number-list": {
+      "parent": "numbers-lines"
+    },
+    "text-align-center": {
+      "parent": "lines-align-center"
+    },
+    "text-align-left": {
+      "parent": "lines-align-left"
+    },
+    "text-align-right": {
+      "parent": "lines-align-right"
     }
   },
   "categories": {
@@ -901,7 +943,7 @@
       "box-lid",
       "briefcase",
       "broom",
-      "bubble-left-text",
+      "bubble-lines",
       "bubble-top-right-circle",
       "bucket-drop",
       "bug",
@@ -916,6 +958,7 @@
       "calendar-user",
       "card-user",
       "check",
+      "checks-lines",
       "chevron-down",
       "chevron-left",
       "chevron-left-slash-chevron-right",
@@ -967,7 +1010,7 @@
       "crown",
       "diamonds-stacked-vertical",
       "door-open",
-      "dots-list",
+      "dots-lines",
       "dots-nine",
       "dots-six-horizontal",
       "dots-six-vertical",
@@ -991,8 +1034,8 @@
       "file-braces",
       "file-bullet-lines",
       "file-chart",
+      "file-lines",
       "file-sun-mountain",
-      "file-text",
       "file-zipper",
       "flag",
       "folder",
@@ -1026,15 +1069,17 @@
       "label-cross",
       "languages",
       "lightbulb",
-      "line-align-justify-left",
+      "lines-align-center",
+      "lines-align-justify-left",
+      "lines-align-left",
+      "lines-align-right",
+      "lines-decrease-center",
+      "lines-decrease-left",
+      "lines-equal",
+      "lines-magnifying-glass",
       "link",
       "link-broken",
       "link-horizontal",
-      "list",
-      "list-check",
-      "list-filter",
-      "list-left",
-      "list-magnifying-glass",
       "lock",
       "lock-open",
       "looped-square",
@@ -1051,7 +1096,7 @@
       "mouse-pointer-sparkle",
       "music-note",
       "network",
-      "number-list",
+      "numbers-lines",
       "paper-plane",
       "paperclip",
       "pen",
@@ -1109,6 +1154,7 @@
       "square-arrow-anticlockwise",
       "square-arrow-clockwise",
       "square-arrow-down-left",
+      "square-arrow-out-up-center",
       "square-arrow-out-up-right",
       "square-corners",
       "square-corners-face",
@@ -1125,9 +1171,6 @@
       "sun",
       "tag",
       "text",
-      "text-align-center",
-      "text-align-left",
-      "text-align-right",
       "text-x",
       "thumbs-down",
       "thumbs-up",
@@ -1303,29 +1346,29 @@
       "triangle-exclamation-mark-filled"
     ],
     "#align": [
-      "line-align-justify-left",
-      "list-left",
-      "text-align-center",
-      "text-align-left",
-      "text-align-right"
+      "lines-align-center",
+      "lines-align-justify-left",
+      "lines-align-left",
+      "lines-align-right",
+      "lines-decrease-left"
     ],
     "#align-center": [
-      "text-align-center"
+      "lines-align-center"
     ],
     "#align-left": [
-      "text-align-left"
+      "lines-align-left"
     ],
     "#align-right": [
-      "text-align-right"
+      "lines-align-right"
     ],
     "#alignleft": [
-      "list-left"
+      "lines-decrease-left"
     ],
     "#alignment": [
-      "line-align-justify-left",
-      "text-align-center",
-      "text-align-left",
-      "text-align-right"
+      "lines-align-center",
+      "lines-align-justify-left",
+      "lines-align-left",
+      "lines-align-right"
     ],
     "#alt": [
       "key-option-apple"
@@ -1435,7 +1478,7 @@
       "columns-four",
       "columns-three",
       "grid-three-two",
-      "line-align-justify-left",
+      "lines-align-justify-left",
       "rows-four",
       "rows-three"
     ],
@@ -1470,10 +1513,11 @@
     ],
     "#article": [
       "file-bullet-lines",
-      "file-text"
+      "file-lines"
     ],
     "#ascend": [
-      "arrow-up"
+      "arrow-up",
+      "square-arrow-out-up-center"
     ],
     "#aside": [
       "sidebar-left"
@@ -1598,7 +1642,7 @@
       "tree-palm"
     ],
     "#beginning": [
-      "line-align-justify-left"
+      "lines-align-justify-left"
     ],
     "#bell": [
       "alarm-clock"
@@ -1732,7 +1776,7 @@
     ],
     "#browse": [
       "folder-open",
-      "list-magnifying-glass",
+      "lines-magnifying-glass",
       "magnifying-glass"
     ],
     "#brush": [
@@ -1753,14 +1797,14 @@
       "zigzag-arrow-up-right"
     ],
     "#bullet": [
-      "dots-list",
-      "number-list"
+      "dots-lines",
+      "numbers-lines"
     ],
     "#bulleted": [
-      "dots-list"
+      "dots-lines"
     ],
     "#bulletpoints": [
-      "list"
+      "lines-equal"
     ],
     "#bullhorn": [
       "megaphone"
@@ -1889,10 +1933,10 @@
       "grid-three-two"
     ],
     "#center": [
-      "text-align-center"
+      "lines-align-center"
     ],
     "#centered": [
-      "text-align-center"
+      "lines-align-center"
     ],
     "#chain": [
       "link",
@@ -1910,7 +1954,7 @@
       "pie-slice"
     ],
     "#chat": [
-      "bubble-left-text",
+      "bubble-lines",
       "bubble-top-right-circle"
     ],
     "#check": [
@@ -1921,7 +1965,7 @@
       "squares-stacked-check"
     ],
     "#checklist": [
-      "list-check"
+      "checks-lines"
     ],
     "#checkmark": [
       "circle-check",
@@ -1929,7 +1973,7 @@
       "envelope-check"
     ],
     "#checkmark-list": [
-      "list-check"
+      "checks-lines"
     ],
     "#checkout": [
       "shopping-cart"
@@ -2090,7 +2134,7 @@
       "looped-square"
     ],
     "#comment": [
-      "bubble-left-text",
+      "bubble-lines",
       "bubble-top-right-circle",
       "double-quotes-closing"
     ],
@@ -2113,10 +2157,10 @@
     ],
     "#complete": [
       "check",
+      "checks-lines",
       "circle-check",
       "circle-check-filled",
       "cloud-check",
-      "list-check",
       "squares-stacked-check"
     ],
     "#completed": [
@@ -2195,7 +2239,7 @@
     ],
     "#content": [
       "file-bullet-lines",
-      "file-text"
+      "file-lines"
     ],
     "#context-menu": [
       "dots-three-vertical"
@@ -2216,7 +2260,7 @@
       "sliders-vertical"
     ],
     "#conversation": [
-      "bubble-left-text",
+      "bubble-lines",
       "bubble-top-right-circle"
     ],
     "#cooperation": [
@@ -2524,7 +2568,8 @@
       "chevrons-left-right",
       "circle-arrow-left",
       "circle-arrow-right",
-      "square-arrow-down-left"
+      "square-arrow-down-left",
+      "square-arrow-out-up-center"
     ],
     "#directory": [
       "book-user",
@@ -2571,7 +2616,7 @@
       "magnifying-glass"
     ],
     "#discussion": [
-      "bubble-left-text"
+      "bubble-lines"
     ],
     "#disk": [
       "hard-drive",
@@ -2618,13 +2663,13 @@
     "#doc": [
       "file",
       "file-bullet-lines",
-      "file-text"
+      "file-lines"
     ],
     "#document": [
       "book",
       "file",
       "file-bullet-lines",
-      "file-text",
+      "file-lines",
       "file-zipper",
       "folder",
       "paperclip",
@@ -2640,10 +2685,10 @@
     "#done": [
       "calendar-check",
       "check",
+      "checks-lines",
       "circle-check",
       "circle-check-filled",
       "cloud-check",
-      "list-check",
       "squares-stacked-check"
     ],
     "#donotdisturb": [
@@ -2660,7 +2705,7 @@
     "#dots": [
       "calendar-dots",
       "circle-ellipsis",
-      "dots-list",
+      "dots-lines",
       "dots-nine",
       "dots-six-horizontal",
       "dots-six-vertical",
@@ -2745,6 +2790,7 @@
     ],
     "#editor": [
       "bold",
+      "checks-lines",
       "double-quotes-closing",
       "heading-1",
       "heading-2",
@@ -2752,13 +2798,12 @@
       "heading-4",
       "highlighter",
       "italic",
-      "list-check",
-      "number-list",
+      "lines-align-center",
+      "lines-align-left",
+      "lines-align-right",
+      "numbers-lines",
       "strikethrough",
       "text",
-      "text-align-center",
-      "text-align-left",
-      "text-align-right",
       "text-x",
       "underline"
     ],
@@ -2842,10 +2887,10 @@
       "zigzag-arrow-up-right"
     ],
     "#entries": [
-      "list"
+      "lines-equal"
     ],
     "#enumerate": [
-      "number-list"
+      "numbers-lines"
     ],
     "#envelope": [
       "envelope",
@@ -3009,7 +3054,7 @@
       "user-star"
     ],
     "#feedback": [
-      "bubble-left-text",
+      "bubble-lines",
       "bubble-top-right-circle",
       "bug",
       "smile"
@@ -3023,7 +3068,7 @@
     "#file": [
       "file-braces",
       "file-bullet-lines",
-      "file-text",
+      "file-lines",
       "file-zipper",
       "folder",
       "paperclip"
@@ -3050,14 +3095,14 @@
     ],
     "#filter": [
       "funnel",
-      "list-filter",
-      "list-magnifying-glass",
+      "lines-decrease-center",
+      "lines-magnifying-glass",
       "sliders-horizontal",
       "sliders-vertical"
     ],
     "#find": [
       "envelope-magnifying-glass",
-      "list-magnifying-glass",
+      "lines-magnifying-glass",
       "magnifying-glass",
       "magnifying-glass-minus",
       "magnifying-glass-plus",
@@ -3120,24 +3165,24 @@
       "a-large-small",
       "bold",
       "italic",
-      "list-left",
+      "lines-decrease-left",
       "rectangle-underline-dashed",
       "toggle-case",
       "underline"
     ],
     "#formatting": [
+      "checks-lines",
       "heading-1",
       "heading-2",
       "heading-3",
       "heading-4",
       "highlighter",
-      "list-check",
-      "number-list",
+      "lines-align-center",
+      "lines-align-left",
+      "lines-align-right",
+      "numbers-lines",
       "strikethrough",
       "text",
-      "text-align-center",
-      "text-align-left",
-      "text-align-right",
       "text-x"
     ],
     "#forward": [
@@ -3567,11 +3612,11 @@
       "plus"
     ],
     "#indent": [
-      "list-left"
+      "lines-decrease-left"
     ],
     "#index": [
       "house",
-      "list-magnifying-glass"
+      "lines-magnifying-glass"
     ],
     "#individual": [
       "user"
@@ -3666,8 +3711,8 @@
       "cloud-exclamation-mark"
     ],
     "#items": [
-      "dots-list",
-      "list"
+      "dots-lines",
+      "lines-equal"
     ],
     "#job": [
       "briefcase"
@@ -3683,7 +3728,7 @@
       "file-braces"
     ],
     "#justify": [
-      "line-align-justify-left"
+      "lines-align-justify-left"
     ],
     "#kanban": [
       "square-split-top"
@@ -3751,7 +3796,8 @@
       "columns-four",
       "columns-three",
       "grid-three-two",
-      "line-align-justify-left",
+      "lines-align-justify-left",
+      "lines-align-left",
       "rectangle-overline-underline",
       "rectangle-squares-two",
       "rectangle-two",
@@ -3762,8 +3808,7 @@
       "sidebar-left-chevron-left",
       "sidebar-left-chevron-right",
       "square-split-top",
-      "squares-four",
-      "text-align-left"
+      "squares-four"
     ],
     "#leader": [
       "crown"
@@ -3778,10 +3823,10 @@
       "chevrons-left-right",
       "circle-arrow-left",
       "clipboard-arrow-left",
-      "line-align-justify-left",
+      "lines-align-justify-left",
+      "lines-align-left",
       "sidebar-left-chevron-left",
-      "square-arrow-down-left",
-      "text-align-left"
+      "square-arrow-down-left"
     ],
     "#less": [
       "chevron-up",
@@ -3840,9 +3885,9 @@
       "strikethrough"
     ],
     "#lines": [
-      "list",
-      "list-filter",
-      "list-left",
+      "lines-decrease-center",
+      "lines-decrease-left",
+      "lines-equal",
       "rectangle-overline-underline",
       "rows-four",
       "rows-three",
@@ -3858,14 +3903,14 @@
       "square-arrow-out-up-right"
     ],
     "#list": [
-      "dots-list",
+      "checks-lines",
+      "dots-lines",
       "file-bullet-lines",
-      "list",
-      "list-check",
-      "list-filter",
-      "list-left",
-      "list-magnifying-glass",
-      "number-list",
+      "lines-decrease-center",
+      "lines-decrease-left",
+      "lines-equal",
+      "lines-magnifying-glass",
+      "numbers-lines",
       "rows-three",
       "rows-two"
     ],
@@ -3873,14 +3918,14 @@
       "triangle-right"
     ],
     "#listview": [
-      "dots-list",
-      "list"
+      "dots-lines",
+      "lines-equal"
     ],
     "#literature": [
       "book"
     ],
     "#livechat": [
-      "bubble-left-text",
+      "bubble-lines",
       "headset"
     ],
     "#loader": [
@@ -3926,7 +3971,7 @@
     ],
     "#lookup": [
       "envelope-magnifying-glass",
-      "list-magnifying-glass",
+      "lines-magnifying-glass",
       "magnifying-glass",
       "magnifying-glass-minus",
       "magnifying-glass-plus",
@@ -3970,7 +4015,7 @@
       "magnifying-glass"
     ],
     "#magnify": [
-      "list-magnifying-glass",
+      "lines-magnifying-glass",
       "magnifying-glass-minus",
       "magnifying-glass-plus"
     ],
@@ -4084,15 +4129,15 @@
     ],
     "#menu": [
       "circle-ellipsis",
-      "dots-list",
+      "dots-lines",
       "dots-nine",
       "dots-six-vertical",
       "dots-three-horizontal",
       "dots-three-vertical",
       "house",
-      "list",
-      "list-filter",
-      "list-left",
+      "lines-decrease-center",
+      "lines-decrease-left",
+      "lines-equal",
       "rectangle-dots-three",
       "sidebar-left",
       "sidebar-left-chevron-left",
@@ -4104,7 +4149,7 @@
     ],
     "#message": [
       "bell",
-      "bubble-left-text",
+      "bubble-lines",
       "bubble-top-right-circle",
       "circle-line-circle",
       "envelope",
@@ -4122,7 +4167,7 @@
       "inbox"
     ],
     "#messaging": [
-      "bubble-left-text"
+      "bubble-lines"
     ],
     "#meta": [
       "looped-square"
@@ -4219,7 +4264,11 @@
       "clipboard-arrow-left",
       "dots-six-horizontal",
       "dots-six-vertical",
-      "square-arrow-down-left"
+      "square-arrow-down-left",
+      "square-arrow-out-up-center"
+    ],
+    "#movement": [
+      "square-arrow-out-up-center"
     ],
     "#movie": [
       "video-camera"
@@ -4268,7 +4317,8 @@
       "circle-arrow-right",
       "sidebar-left",
       "sidebar-left-chevron-left",
-      "sidebar-left-chevron-right"
+      "sidebar-left-chevron-right",
+      "square-arrow-out-up-center"
     ],
     "#negative": [
       "thumbs-down"
@@ -4341,7 +4391,8 @@
       "speaker-waves"
     ],
     "#north": [
-      "arrow-up"
+      "arrow-up",
+      "square-arrow-out-up-center"
     ],
     "#northeast": [
       "arrow-up-right"
@@ -4353,8 +4404,8 @@
       "circle-slash"
     ],
     "#note": [
-      "bubble-left-text",
-      "file-text",
+      "bubble-lines",
+      "file-lines",
       "music-note",
       "pin"
     ],
@@ -4386,10 +4437,10 @@
       "hash-sign"
     ],
     "#number-list": [
-      "number-list"
+      "numbers-lines"
     ],
     "#numbered-list": [
-      "number-list"
+      "numbers-lines"
     ],
     "#object": [
       "iso-cube"
@@ -4425,7 +4476,7 @@
       "check"
     ],
     "#ol": [
-      "number-list"
+      "numbers-lines"
     ],
     "#on": [
       "power"
@@ -4463,18 +4514,18 @@
       "dots-three-horizontal",
       "dots-three-vertical",
       "funnel",
-      "list-filter",
+      "lines-decrease-center",
       "rectangle-dots-three"
     ],
     "#order": [
-      "list-left",
+      "lines-decrease-left",
       "shopping-cart"
     ],
     "#ordered": [
-      "list"
+      "lines-equal"
     ],
     "#ordered-list": [
-      "number-list"
+      "numbers-lines"
     ],
     "#organization": [
       "building"
@@ -4528,7 +4579,7 @@
     "#page": [
       "file",
       "file-bullet-lines",
-      "file-text"
+      "file-lines"
     ],
     "#pages": [
       "book"
@@ -4556,7 +4607,7 @@
     ],
     "#paper": [
       "file",
-      "file-text"
+      "file-lines"
     ],
     "#paperclip": [
       "paperclip"
@@ -4565,10 +4616,10 @@
       "paper-plane"
     ],
     "#paragraph": [
-      "list-left",
-      "text-align-center",
-      "text-align-left",
-      "text-align-right"
+      "lines-align-center",
+      "lines-align-left",
+      "lines-align-right",
+      "lines-decrease-left"
     ],
     "#partnership": [
       "handshake",
@@ -4722,17 +4773,18 @@
     ],
     "#pointer": [
       "mouse-pointer",
-      "mouse-pointer-sparkle"
+      "mouse-pointer-sparkle",
+      "square-arrow-out-up-center"
     ],
     "#points": [
-      "dots-list"
+      "dots-lines"
     ],
     "#portfolio": [
       "briefcase",
       "rectangle-double-overline"
     ],
     "#position": [
-      "line-align-justify-left",
+      "lines-align-justify-left",
       "map-pin"
     ],
     "#positive": [
@@ -4861,7 +4913,7 @@
       "circle-question-filled",
       "envelope-magnifying-glass",
       "envelope-question-mark",
-      "list-magnifying-glass",
+      "lines-magnifying-glass",
       "magnifying-glass",
       "shield-question-mark"
     ],
@@ -4973,7 +5025,7 @@
     ],
     "#refine": [
       "funnel",
-      "list-filter"
+      "lines-decrease-center"
     ],
     "#refresh": [
       "circle-arrow-clockwise",
@@ -5067,7 +5119,7 @@
       "arrow-turn-up-left",
       "arrow-turn-up-right",
       "arrows-turn-up-left",
-      "bubble-left-text",
+      "bubble-lines",
       "bubble-top-right-circle"
     ],
     "#replyall": [
@@ -5077,7 +5129,7 @@
       "bug",
       "file-bullet-lines",
       "file-chart",
-      "file-text",
+      "file-lines",
       "flag",
       "pie-slice"
     ],
@@ -5172,26 +5224,26 @@
       "bookmark-slash"
     ],
     "#rich-text": [
+      "checks-lines",
       "double-quotes-closing",
       "heading-1",
       "heading-2",
       "heading-3",
       "heading-4",
       "highlighter",
-      "list-check",
-      "number-list",
+      "lines-align-center",
+      "lines-align-left",
+      "lines-align-right",
+      "numbers-lines",
       "strikethrough",
       "text",
-      "text-align-center",
-      "text-align-left",
-      "text-align-right",
       "text-x"
     ],
     "#right": [
       "chevron-right",
       "chevrons-left-right",
       "circle-arrow-right",
-      "text-align-right"
+      "lines-align-right"
     ],
     "#ring": [
       "bell",
@@ -5237,8 +5289,8 @@
       "arrow-turn-up-right"
     ],
     "#rows": [
-      "list",
-      "list-filter",
+      "lines-decrease-center",
+      "lines-equal",
       "rows-four",
       "rows-three",
       "rows-two",
@@ -5248,7 +5300,7 @@
       "crown"
     ],
     "#rtl": [
-      "text-align-right"
+      "lines-align-right"
     ],
     "#safe": [
       "lock",
@@ -5321,8 +5373,8 @@
     ],
     "#search": [
       "envelope-magnifying-glass",
-      "list-filter",
-      "list-magnifying-glass",
+      "lines-decrease-center",
+      "lines-magnifying-glass",
       "magnifying-glass",
       "magnifying-glass-minus",
       "magnifying-glass-plus",
@@ -5403,7 +5455,7 @@
       "dots-three-horizontal",
       "dots-three-vertical",
       "funnel",
-      "list-filter",
+      "lines-decrease-center",
       "rectangle-dots-three",
       "sliders-horizontal",
       "sliders-vertical",
@@ -5426,6 +5478,7 @@
       "link-horizontal",
       "paper-plane",
       "share",
+      "square-arrow-out-up-center",
       "square-arrow-out-up-right",
       "tray-arrow-up"
     ],
@@ -5570,8 +5623,8 @@
       "chevrons-up-down",
       "dots-six-horizontal",
       "funnel",
-      "list-filter",
-      "list-left"
+      "lines-decrease-center",
+      "lines-decrease-left"
     ],
     "#sortable": [
       "dots-six-vertical"
@@ -5681,7 +5734,7 @@
     ],
     "#start": [
       "house",
-      "line-align-justify-left",
+      "lines-align-justify-left",
       "power",
       "triangle-right"
     ],
@@ -5693,7 +5746,7 @@
       "pie-slice"
     ],
     "#steps": [
-      "number-list",
+      "numbers-lines",
       "zigzag-arrow-up-right"
     ],
     "#sticker": [
@@ -5855,7 +5908,7 @@
       "tag"
     ],
     "#talk": [
-      "bubble-left-text",
+      "bubble-lines",
       "mic"
     ],
     "#target": [
@@ -5863,13 +5916,13 @@
       "square-corners"
     ],
     "#task": [
-      "list-check"
+      "checks-lines"
     ],
     "#task-list": [
-      "list-check"
+      "checks-lines"
     ],
     "#tasks": [
-      "list"
+      "lines-equal"
     ],
     "#team": [
       "users-stacked"
@@ -5885,39 +5938,39 @@
       "bold",
       "file",
       "file-bullet-lines",
-      "file-text",
+      "file-lines",
       "italic",
       "languages",
-      "line-align-justify-left",
-      "list-left",
-      "list-magnifying-glass",
+      "lines-align-justify-left",
+      "lines-decrease-left",
+      "lines-magnifying-glass",
       "rectangle-underline-dashed",
       "text",
       "toggle-case",
       "underline"
     ],
     "#text-align-center": [
-      "text-align-center"
+      "lines-align-center"
     ],
     "#text-align-left": [
-      "text-align-left"
+      "lines-align-left"
     ],
     "#text-align-right": [
-      "text-align-right"
+      "lines-align-right"
     ],
     "#text-format": [
+      "checks-lines",
       "heading-1",
       "heading-2",
       "heading-3",
       "heading-4",
       "highlighter",
-      "list-check",
-      "number-list",
+      "lines-align-center",
+      "lines-align-left",
+      "lines-align-right",
+      "numbers-lines",
       "strikethrough",
       "text",
-      "text-align-center",
-      "text-align-left",
-      "text-align-right",
       "text-x"
     ],
     "#text-style": [
@@ -5935,7 +5988,7 @@
       "sun"
     ],
     "#thread": [
-      "bubble-left-text"
+      "bubble-lines"
     ],
     "#three": [
       "columns-three",
@@ -5967,7 +6020,7 @@
       "circle-check-filled"
     ],
     "#tickbox": [
-      "list-check"
+      "checks-lines"
     ],
     "#tidy": [
       "broom"
@@ -6003,7 +6056,7 @@
       "calendar-number-one"
     ],
     "#todo": [
-      "list-check"
+      "checks-lines"
     ],
     "#toggle": [
       "chevron-down",
@@ -6034,7 +6087,8 @@
       "arrow-up",
       "chevron-up",
       "crown",
-      "line-align-justify-left"
+      "lines-align-justify-left",
+      "square-arrow-out-up-center"
     ],
     "#topic": [
       "hash-sign"
@@ -6131,7 +6185,7 @@
       "heading-3",
       "heading-4",
       "italic",
-      "list-left",
+      "lines-decrease-left",
       "strikethrough",
       "text",
       "toggle-case",
@@ -6182,7 +6236,7 @@
       "speaker-waves"
     ],
     "#unordered": [
-      "dots-list"
+      "dots-lines"
     ],
     "#unread": [
       "bubble-top-right-circle",
@@ -6239,6 +6293,12 @@
     ],
     "#upstairs": [
       "zigzag-arrow-up-right"
+    ],
+    "#upward": [
+      "square-arrow-out-up-center"
+    ],
+    "#upwards": [
+      "square-arrow-out-up-center"
     ],
     "#urgent": [
       "envelope-exclamation-mark",
@@ -6307,7 +6367,8 @@
     "#vertical": [
       "arrows-up-down",
       "chevrons-up-down",
-      "sliders-vertical"
+      "sliders-vertical",
+      "square-arrow-out-up-center"
     ],
     "#video": [
       "triangle-right",
