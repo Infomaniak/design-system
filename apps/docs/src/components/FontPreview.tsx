@@ -1,6 +1,11 @@
 import React from 'react';
 
-const FontPreview: React.FC = () => (
+export interface FontPreviewProps {
+  readonly fontFamily: string;
+  readonly fontWeight: string;
+}
+
+const FontPreview: React.FC<FontPreviewProps> = ({ fontFamily, fontWeight }) => (
   <div
     style={{
       display: 'flex',
@@ -14,7 +19,8 @@ const FontPreview: React.FC = () => (
         fontSize: '3.5rem',
         lineHeight: '1.5',
         color: 'var(--esds-color-content-secondary)',
-        fontFamily: 'var(--esds-font-family-base), sans-serif',
+        fontFamily,
+        fontWeight,
       }}
     >
       Aa
@@ -24,7 +30,8 @@ const FontPreview: React.FC = () => (
         fontSize: '1rem',
         lineHeight: '1.5',
         color: 'var(--esds-color-content-primary)',
-        fontFamily: 'var(--esds-font-family-base), sans-serif',
+        fontFamily,
+        fontWeight,
       }}
     >
       ABCDEFGHIJKLMNOPQRSTUVWXYZ

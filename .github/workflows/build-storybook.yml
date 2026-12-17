@@ -29,5 +29,6 @@ jobs:
         uses: ./.github/actions/build-deploy-storybook
         with:
           iconify_api_url: ${{ (github.ref == 'refs/heads/main' || github.ref_type == 'tag') && 'https://iconify.infomaniak.com/' || 'https://iconify.preprod.dev.infomaniak.ch/' }}
-          fonts_css_url: ${{ (github.ref == 'refs/heads/main' || github.ref_type == 'tag') && 'https://fonts.storage.infomaniak.com/design-system/latest/infomaniak-sans.min.css' || 'https://fonts.storage.infomaniak.com/design-system/dev/infomaniak-sans.min.css' }}
+          base_font_css_url: ${{ (github.ref == 'refs/heads/main' || github.ref_type == 'tag') && 'https://fonts.storage.infomaniak.com/design-system/latest/infomaniak-sans.min.css' || 'https://fonts.storage.infomaniak.com/design-system/dev/infomaniak-sans.min.css' }}
+          mono_font_css_url: ${{ (github.ref == 'refs/heads/main' || github.ref_type == 'tag') && 'https://fonts.storage.infomaniak.com/design-system/latest/infomaniak-mono.min.css' || 'https://fonts.storage.infomaniak.com/design-system/dev/infomaniak-mono.min.css' }}
           kchat_webhook_id: ${{ secrets.KCHAT_WEBHOOK_ID }}

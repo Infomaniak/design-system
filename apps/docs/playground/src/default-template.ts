@@ -16,6 +16,7 @@ const TEMPLATE_INDEX_HTML = `<!doctype html>
   <link rel="stylesheet" href="https://unpkg.com/@infomaniak-design-system/tokens@latest/css/tokens.root.css">
   <link rel="stylesheet" href="https://unpkg.com/@infomaniak-design-system/tokens@latest/css/modifiers/all.attr.css">
   <link rel="stylesheet" href="https://fonts.storage.infomaniak.com/design-system/latest/infomaniak-sans.min.css">
+  <link rel="stylesheet" href="https://fonts.storage.infomaniak.com/design-system/latest/infomaniak-mono.min.css">
   <style>
     body {
       background-color: var(--esds-color-background-elevation-surface);

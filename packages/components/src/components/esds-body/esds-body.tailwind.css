@@ -1,3 +1,5 @@
+/* BASE */
+
 @utility esds-body-xs {
   font: var(--esds-body-xs-font-base);
 }
@@ -28,4 +30,38 @@
 
 @utility esds-body-lg-emphasized {
   font: var(--esds-body-lg-font-emphasized);
+}
+
+/* MONO */
+
+@utility esds-body-mono-xs {
+  font: var(--esds-body-mono-xs-font-base);
+}
+
+@utility esds-body-mono-xs-emphasized {
+  font: var(--esds-body-mono-xs-font-emphasized);
+}
+
+@utility esds-body-mono-sm {
+  font: var(--esds-body-mono-sm-font-base);
+}
+
+@utility esds-body-mono-sm-emphasized {
+  font: var(--esds-body-mono-sm-font-emphasized);
+}
+
+@utility esds-body-mono-md {
+  font: var(--esds-body-mono-md-font-base);
+}
+
+@utility esds-body-mono-md-emphasized {
+  font: var(--esds-body-mono-md-font-emphasized);
+}
+
+@utility esds-body-mono-lg {
+  font: var(--esds-body-mono-lg-font-base);
+}
+
+@utility esds-body-mono-lg-emphasized {
+  font: var(--esds-body-mono-lg-font-emphasized);
 }

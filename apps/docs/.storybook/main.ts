@@ -3,7 +3,8 @@ import { dirname } from 'path';
 import { fileURLToPath } from 'url';
 import { type InlineConfig, mergeConfig } from 'vite';
 import { viteTc39DecoratorsPlugin } from '../../../plugins/vite-tc39-decorators-plugin.ts';
-import { FONTS_CSS_URL_DEFAULT } from '../src/lib/font-css-url.ts';
+import { getViteBaseFontCssUrlFromProcess } from '../src/lib/font/base/get-vite-base-font-css-url-from-process.ts';
+import { getViteMonoFontCssUrlFromProcess } from '../src/lib/font/mono/get-vite-mono-font-css-url-from-process.ts';
 import { webComponentAutoReload } from './vite-web-component-autoreload.ts';
 
 /**
@@ -41,15 +42,14 @@ const config: StorybookConfig = {
     });
   },
   /**
-   * Injects the remote Infomaniak Sans stylesheet into the manager head.
+   * Injects the remote font stylesheets into the manager head.
    *
    * Resolved here at build time because `manager-head.html` cannot see
    * VITE_* env vars (they are only replaced in the Vite-built preview), which
    * previously forced a hardcoded URL in the HTML.
    */
   managerHead: (head: string): string => {
-    const fontsCssUrl: string = process.env.VITE_FONTS_CSS_URL ?? FONTS_CSS_URL_DEFAULT;
-    return `${head}<link rel="stylesheet" href="${fontsCssUrl}">`;
+    return `${head}<link rel="stylesheet" href="${getViteBaseFontCssUrlFromProcess()}"><link rel="stylesheet" href="${getViteMonoFontCssUrlFromProcess()}">`;
   },
 };
 export default config;

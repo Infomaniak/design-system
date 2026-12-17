@@ -2,7 +2,7 @@
 
 Contains the list of Infomaniak's Design System fonts.
 
-- [Documentation ↗](https://infomaniak.github.io/design-system/storybook/main/?path=/docs/typography--docs)
+- [Documentation ↗](https://infomaniak.github.io/design-system/storybook/main/?path=/docs/typography-getting-started--docs)
 - [Handbook ↗](https://handbook.design-ik.ch/procedure-inter-infomaniaksans/)
 - [CONTRIBUTING](./CONTRIBUTING.md)
 
@@ -12,7 +12,7 @@ Contains the list of Infomaniak's Design System fonts.
 
 To use the font in desktop apps (e.g. Figma), download the TTF files and install them locally.
 
-Full guide in the [Storybook docs ↗](https://infomaniak.github.io/design-system/storybook/main/?path=/docs/designers-guide-install-the-font--docs).
+Full guide in the [Storybook docs ↗](https://infomaniak.github.io/design-system/storybook/main/?path=/docs/typography-getting-started--docs#install-the-fonts-locally).
 
 ### Web
 

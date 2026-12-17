@@ -16,8 +16,9 @@ import Collapsible from '../src/components/Collapsible.tsx';
 import DocsLink from '../src/components/docs-link.tsx';
 import FontPreview from '../src/components/FontPreview.tsx';
 import Table from '../src/components/Table.tsx';
-import { FONT_BASE } from '../src/lib/font-stack.ts';
-import { loadFontsCss } from '../src/lib/fonts-css.ts';
+import { FONT_BASE } from '../src/lib/font/base/font-base.ts';
+import { loadBaseFontCss } from '../src/lib/font/base/get-vite-base-font-css-url-from-import-meta.ts';
+import { loadMonoFontCss } from '../src/lib/font/mono/get-vite-mono-font-css-url-from-import-meta.ts';
 import { iconifyApi } from '../src/lib/iconify-api.ts';
 
 setCustomElementsManifest(customElements);
@@ -43,8 +44,8 @@ import '../src/styles/fonts.css';
 // Import base CSS tokens
 import '@infomaniak-design-system/tokens/dist/web/css/tokens.root.css';
 
-// Import fonts dynamically from remote storage (URL configurable via VITE_FONTS_CSS_URL)
-loadFontsCss().catch((error: unknown): void => {
+// Import fonts dynamically from remote storage
+Promise.all([loadBaseFontCss(), loadMonoFontCss()]).catch((error: unknown): void => {
   console.error(error);
 });
 
@@ -308,13 +309,9 @@ const preview: Preview = {
         order: [
           'Welcome',
           'Playground',
+          'AI & LLMs',
           'Designers Guide',
-          [
-            'Getting Started',
-            ['Starting a project', 'Kits', 'Install the Font'],
-            'Figma Plugins',
-            'Components',
-          ],
+          ['Getting Started', ['Starting a project', 'Kits'], 'Figma Plugins', 'Components'],
           'Design Tokens',
           [
             'Getting Started',
@@ -322,11 +319,10 @@ const preview: Preview = {
             '*',
             'CHANGELOG',
           ],
+          'Typography',
+          ['Getting Started', 'Infomaniak Sans', 'Infomaniak Mono', '*'],
           'Icons',
           ['Getting Started', '*'],
-          'Typography',
-          ['*'],
-          'AI & LLMs',
           'Components',
           ['Getting Started', '*', 'CHANGELOG'],
           '*',
