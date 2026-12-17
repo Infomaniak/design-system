@@ -1,1 +1,0 @@
-import{n as e}from"./rolldown-runtime-sJBDdmOt.js";function t(e,t,n){let r=globalThis.customElements;r!==void 0&&(r.get(e)||r.define(e,t,n))}function n(){return(n=e((()=>{})))()}export{n,t};
