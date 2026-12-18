@@ -2,6 +2,7 @@ import { join } from 'node:path';
 import { writeFileSafe } from '../../../../../../../../../scripts/helpers/file/write-file-safe.ts';
 import type { Logger } from '../../../../../../../../../scripts/helpers/log/logger.ts';
 import { mapGetOrInsert } from '../../../../../../../../../scripts/helpers/misc/map/upsert.ts';
+import { dedent } from '../../../../../../../../../scripts/helpers/misc/string/dedent/dedent.ts';
 import { DesignTokensCollection } from '../../../../../../shared/dtcg/resolver/design-tokens-collection.ts';
 import type { DesignTokenModifiers } from '../../../../../../shared/dtcg/resolver/modifiers/design-token-modifiers.ts';
 import { createCssVariableNameGenerator } from '../../../../../../shared/dtcg/resolver/to/css/token/name/create-css-variable-name-generator.ts';
@@ -183,12 +184,17 @@ export function renderTokenToRow(
       return numberDesignTokensCollectionTokenToMarkdown(tokenWithType, context);
     }
 
+    const cssVariable = createCssVariableNameGenerator({
+      prefix: CSS_VARIABLE_PREFIX,
+    })(token.name);
+
     return {
-      preview: genericDesignTokensCollectionTokenWithTypeToHtmlPreview(tokenWithType),
+      preview: dedent`
+        ${genericDesignTokensCollectionTokenWithTypeToHtmlPreview(tokenWithType)}
+        <div data-preview-value="${cssVariable}"></div>
+      `,
       name: tokenName,
-      cssVariable: createCssVariableNameGenerator({
-        prefix: CSS_VARIABLE_PREFIX,
-      })(token.name),
+      cssVariable,
       description: token.description ?? '',
     };
   })();
