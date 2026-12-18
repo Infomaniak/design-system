@@ -6,8 +6,7 @@
   color: rgb(107 114 128);
 }
 
-/* Duration token previews: the bar fills from 0% to 100% in exactly the token's duration. */
-@keyframes esds-duration-preview {
+@keyframes esds-transition-preview {
   from {
     left: 0;
   }

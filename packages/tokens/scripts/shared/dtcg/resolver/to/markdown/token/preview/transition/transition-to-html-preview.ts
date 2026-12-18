@@ -1,6 +1,6 @@
 import { dedent } from '../../../../../../../../../../../scripts/helpers/misc/string/dedent/dedent.ts';
 
-export function durationDesignTokensCollectionTokenToHtmlPreview(cssVariableName: string): string {
+export function transitionToHtmlPreview(value: string): string {
   const height: string = '8px';
 
   return dedent`
@@ -25,10 +25,7 @@ export function durationDesignTokensCollectionTokenToHtmlPreview(cssVariableName
           transform: translateX(calc(${height} * -0.5));
           border-radius: calc(${height} * 0.5);
           background: #60a5fa;
-          animation-name: esds-duration-preview;
-          animation-duration: var(${cssVariableName});
-          animation-timing-function: linear;
-          animation-iteration-count: infinite;
+          animation: ${value} infinite esds-transition-preview;
         "
       ></div>
     </div>
