@@ -2,7 +2,7 @@
   "prefix": "esds",
   "info": {
     "name": "Infomaniak \"esds\" icons",
-    "version": "0.0.40",
+    "version": "0.0.41",
     "author": {
       "name": "Infomaniak"
     },
@@ -10,9 +10,9 @@
       "title": "GPL-3.0-only",
       "spdx": "GPL-3.0-only"
     },
-    "total": 284
+    "total": 285
   },
-  "lastModified": 1797514255,
+  "lastModified": 1797586090,
   "icons": {
     "a-large-small": {
       "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"calc((1em / 32) + 1px)\" d=\"m15 16 2.536-7.328a1.02 1.02 0 011.928 0L22 16m-6.303-2h5.606M2 16l4.039-9.69a.5.5 0 01.923 0L11 16m-7.696-3h6.392\" vector-effect=\"non-scaling-stroke\"/>"
@@ -133,6 +133,9 @@
     },
     "calendar-user": {
       "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"calc((1em / 32) + 1px)\" d=\"M16 2v2M7 22v-2a2 2 0 012-2h6a2 2 0 012 2v2M8 2v2m7 7a3 3 0 11-6 0 3 3 0 016 0M5 4h14a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V6a2 2 0 012-2\" vector-effect=\"non-scaling-stroke\"/>"
+    },
+    "camera": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"calc((1em / 32) + 1px)\" d=\"M13.997 4a2 2 0 011.76 1.05l.486.9A2 2 0 0018.003 7H20a2 2 0 012 2v9a2 2 0 01-2 2H4a2 2 0 01-2-2V9a2 2 0 012-2h1.997a2 2 0 001.759-1.048l.489-.904A2 2 0 0110.004 4zM15 13a3 3 0 11-6 0 3 3 0 016 0\" vector-effect=\"non-scaling-stroke\"/>"
     },
     "card-user": {
       "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"calc((1em / 32) + 1px)\" d=\"M16 2v2m1.915 18a6 6 0 10-12 0M8 2v2m8 8a4 4 0 11-8 0 4 4 0 018 0M5 4h14a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V6a2 2 0 012-2\" vector-effect=\"non-scaling-stroke\"/>"
@@ -956,6 +959,7 @@
       "calendar-number-one",
       "calendar-plus",
       "calendar-user",
+      "camera",
       "card-user",
       "check",
       "checks-lines",
@@ -1878,6 +1882,7 @@
       "toggle-case"
     ],
     "#capture": [
+      "camera",
       "square-corners",
       "video-camera"
     ],
@@ -2536,6 +2541,7 @@
       "file-braces"
     ],
     "#device": [
+      "camera",
       "hard-drive",
       "hard-drive-filled",
       "monitor",
@@ -2910,6 +2916,7 @@
       "waveform"
     ],
     "#equipment": [
+      "camera",
       "tool-case"
     ],
     "#erase": [
@@ -3132,6 +3139,7 @@
       "paper-plane"
     ],
     "#focus": [
+      "camera",
       "concentric-circles",
       "corner-brackets",
       "square-corners"
@@ -3555,6 +3563,7 @@
       "bell-slash"
     ],
     "#image": [
+      "camera",
       "file-sun-mountain",
       "frame-sun-mountain"
     ],
@@ -3827,6 +3836,9 @@
       "lines-align-left",
       "sidebar-left-chevron-left",
       "square-arrow-down-left"
+    ],
+    "#lens": [
+      "camera"
     ],
     "#less": [
       "chevron-up",
@@ -4698,6 +4710,7 @@
       "smartphone-tablet"
     ],
     "#photo": [
+      "camera",
       "file-sun-mountain",
       "frame-sun-mountain"
     ],
@@ -4710,7 +4723,11 @@
     "#photograph": [
       "frame-sun-mountain"
     ],
+    "#photography": [
+      "camera"
+    ],
     "#picture": [
+      "camera",
       "file-sun-mountain",
       "frame-sun-mountain"
     ],
@@ -5519,6 +5536,9 @@
       "key-option-apple",
       "looped-square"
     ],
+    "#shot": [
+      "camera"
+    ],
     "#shout": [
       "megaphone"
     ],
@@ -5596,6 +5616,9 @@
     ],
     "#smile": [
       "smile"
+    ],
+    "#snapshot": [
+      "camera"
     ],
     "#snip": [
       "scissors"
@@ -6399,6 +6422,7 @@
       "eye"
     ],
     "#visual": [
+      "camera",
       "file-sun-mountain"
     ],
     "#voice": [
