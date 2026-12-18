@@ -36,13 +36,13 @@ function createMockUnmappedColorToken(fileTier: string): GenericDesignTokensColl
   };
 }
 
-function createMockDurationToken(fileTier: string): GenericDesignTokensCollectionToken {
+function createMockCubicBezierToken(fileTier: string): GenericDesignTokensCollectionToken {
   return {
-    files: [`/tokens/${fileTier}/duration.tokens.json`],
-    name: ['duration', 'fast'],
-    type: 'duration',
-    value: { value: '100', unit: 'ms' },
-    description: 'Fast transition duration',
+    files: [`/tokens/${fileTier}/cubic-bezier.tokens.json`],
+    name: ['timing-function', 'ease'],
+    type: 'cubic-bezier',
+    value: [0.25, 0.1, 0.25, 1],
+    description: 'Ease timing function',
   };
 }
 
@@ -115,7 +115,7 @@ describe('renderTokenToRow', () => {
 
   describe('unsupported token types', () => {
     it('should return undefined for token types with no markdown renderer', () => {
-      const token = createMockDurationToken(T2_DIRECTORY_NAME);
+      const token = createMockCubicBezierToken(T2_DIRECTORY_NAME);
       const context = createContextWithTokens('t2', [token]);
       const row = renderTokenToRow(token, context);
       expect(row).toBeUndefined();

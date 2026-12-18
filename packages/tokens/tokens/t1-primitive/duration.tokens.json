@@ -1,0 +1,14 @@
+{
+  "$type": "duration",
+  "duration": {
+    "150": {
+      "$value": {
+        "value": 150,
+        "unit": "ms"
+      },
+      "$extensions": {
+        "scopes": []
+      }
+    }
+  }
+}

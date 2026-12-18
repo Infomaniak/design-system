@@ -1,0 +1,10 @@
+{
+  "duration": {
+    "fast": {
+      "$value": "{duration.150}",
+      "$extensions": {
+        "scopes": []
+      }
+    }
+  }
+}

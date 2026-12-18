@@ -1,0 +1,10 @@
+{
+  "delay": {
+    "none": {
+      "$value": "{delay.0}",
+      "$extensions": {
+        "scopes": []
+      }
+    }
+  }
+}

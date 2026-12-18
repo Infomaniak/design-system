@@ -1,0 +1,14 @@
+{
+  "$type": "duration",
+  "delay": {
+    "0": {
+      "$value": {
+        "value": 0,
+        "unit": "ms"
+      },
+      "$extensions": {
+        "scopes": []
+      }
+    }
+  }
+}

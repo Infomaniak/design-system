@@ -2,11 +2,14 @@ import { join } from 'node:path';
 import { writeFileSafe } from '../../../../../../../../../scripts/helpers/file/write-file-safe.ts';
 import type { Logger } from '../../../../../../../../../scripts/helpers/log/logger.ts';
 import { mapGetOrInsert } from '../../../../../../../../../scripts/helpers/misc/map/upsert.ts';
+import { dedent } from '../../../../../../../../../scripts/helpers/misc/string/dedent/dedent.ts';
 import { DesignTokensCollection } from '../../../../../../shared/dtcg/resolver/design-tokens-collection.ts';
 import type { DesignTokenModifiers } from '../../../../../../shared/dtcg/resolver/modifiers/design-token-modifiers.ts';
+import { createCssVariableNameGenerator } from '../../../../../../shared/dtcg/resolver/to/css/token/name/create-css-variable-name-generator.ts';
 import { getTokenCategory } from '../../../../../../shared/dtcg/resolver/to/markdown/token-category.ts';
 import type { MarkdownRenderContext } from '../../../../../../shared/dtcg/resolver/to/markdown/token/markdown-render-context.ts';
 import type { MarkdownTokenRow } from '../../../../../../shared/dtcg/resolver/to/markdown/token/markdown-token-row.ts';
+import { genericDesignTokensCollectionTokenWithTypeToHtmlPreview } from '../../../../../../shared/dtcg/resolver/to/markdown/token/preview/generic-design-tokens-collection-token-with-type-to-html-preview.ts';
 import { borderWidthDesignTokensCollectionTokenToMarkdown } from '../../../../../../shared/dtcg/resolver/to/markdown/token/types/border-width/border-width-design-tokens-collection-token-to-markdown.ts';
 import { breakpointDesignTokensCollectionTokenToMarkdown } from '../../../../../../shared/dtcg/resolver/to/markdown/token/types/breakpoint/breakpoint-design-tokens-collection-token-to-markdown.ts';
 import { colorDesignTokensCollectionTokenToMarkdown } from '../../../../../../shared/dtcg/resolver/to/markdown/token/types/color/color-design-tokens-collection-token-to-markdown.ts';
@@ -33,6 +36,7 @@ import { isFontWeightDesignTokensCollectionToken } from '../../../../../../share
 import { isNumberDesignTokensCollectionToken } from '../../../../../../shared/dtcg/resolver/token/types/base/number/is-number-design-tokens-collection-token.ts';
 import { isShadowDesignTokensCollectionToken } from '../../../../../../shared/dtcg/resolver/token/types/composite/shadow/is-shadow-design-tokens-collection-token.ts';
 import { isTypographyDesignTokensCollectionToken } from '../../../../../../shared/dtcg/resolver/token/types/composite/typography/is-typography-design-tokens-collection-token.ts';
+import { CSS_VARIABLE_PREFIX } from '../../../constants/css-variable-prefix.ts';
 import {
   T1_DIRECTORY_NAME,
   T2_DIRECTORY_NAME,
@@ -180,8 +184,19 @@ export function renderTokenToRow(
       return numberDesignTokensCollectionTokenToMarkdown(tokenWithType, context);
     }
 
-    // Skip token types without meaningful visual previews
-    return undefined;
+    const cssVariable = createCssVariableNameGenerator({
+      prefix: CSS_VARIABLE_PREFIX,
+    })(token.name);
+
+    return {
+      preview: dedent`
+        ${genericDesignTokensCollectionTokenWithTypeToHtmlPreview(tokenWithType)}
+        <div data-preview-value="${cssVariable}"></div>
+      `,
+      name: tokenName,
+      cssVariable,
+      description: token.description ?? '',
+    };
   })();
 
   if (!row) {

@@ -13,6 +13,7 @@ import { isShadowDesignTokensCollectionToken } from '../../types/composite/shado
 import { isShadowDesignTokensCollectionTokenValueReferencing } from '../../types/composite/shadow/value/is-referencing/is-shadow-design-tokens-collection-token-value-referencing.ts';
 import { isStrokeStyleDesignTokensCollectionToken } from '../../types/composite/stroke-style/is-stroke-style-design-tokens-collection-token.ts';
 import { isTransitionDesignTokensCollectionToken } from '../../types/composite/transition/is-transition-design-tokens-collection-token.ts';
+import { isTransitionDesignTokensCollectionTokenValueReferencing } from '../../types/composite/transition/value/is-referencing/is-transition-design-tokens-collection-token-value-referencing.ts';
 import { isTypographyDesignTokensCollectionToken } from '../../types/composite/typography/is-typography-design-tokens-collection-token.ts';
 import { isTypographyDesignTokensCollectionTokenValueReferencing } from '../../types/composite/typography/value/is-referencing/is-typography-design-tokens-collection-token-value-referencing.ts';
 
@@ -38,7 +39,7 @@ export function isDesignTokensCollectionTokenReferencing(
     } else if (isStrokeStyleDesignTokensCollectionToken(token)) {
       throw 'TODO: implement'; // TODO
     } else if (isTransitionDesignTokensCollectionToken(token)) {
-      throw 'TODO: implement'; // TODO
+      return isTransitionDesignTokensCollectionTokenValueReferencing(token.value, target);
     } else if (isTypographyDesignTokensCollectionToken(token)) {
       return isTypographyDesignTokensCollectionTokenValueReferencing(token.value, target);
     } else {

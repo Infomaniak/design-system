@@ -31,7 +31,7 @@ export function tokenToSwiftEnum(
     isTransitionDesignTokensCollectionToken(token) ||
     isTypographyDesignTokensCollectionToken(token)
   ) {
-    throw new Error('Not implemented.');
+    throw new Error(`Not implemented: ${token.type}`);
   } else if (isColorDesignTokensCollectionToken(token)) {
     throw new Error('Color needs its own builder (buildSwiftEnumColor)');
   } else if (isDimensionDesignTokensCollectionToken(token)) {
