@@ -99,25 +99,30 @@ export function buildKotlinTokens({
         for (const [prefix, tokens] of Object.entries(grouped)) {
           const fileName: string = `${toPascalCase(prefix)}Tokens`;
 
-          await writeTextFileSafe(
-            `${foundationCoreDirectory}/tokens/${fileName}.kt`,
-            kotlinVariableDeclarationsToFoundationKotlinTokenFileContent({
-              packageName: foundationTokensPackageName,
-              className: fileName,
-              declarations: tokens.map(
-                (token: GenericDesignTokensCollectionToken): KotlinVariableDeclaration => {
-                  return removePrefixFromKotlinVariableDeclaration(
-                    resolveDesignTokensCollectionTokenToKotlinVariableDeclaration(
-                      baseCollection,
-                      token,
-                      kotlinTokensCollectionOptions,
-                    ),
-                    prefix,
-                  );
-                },
-              ),
-            }),
+          const declarations: readonly KotlinVariableDeclaration[] = tokens.map(
+            (token: GenericDesignTokensCollectionToken): KotlinVariableDeclaration => {
+              return removePrefixFromKotlinVariableDeclaration(
+                resolveDesignTokensCollectionTokenToKotlinVariableDeclaration(
+                  baseCollection,
+                  token,
+                  kotlinTokensCollectionOptions,
+                ),
+                prefix,
+              );
+            },
           );
+
+          let content: string = kotlinVariableDeclarationsToFoundationKotlinTokenFileContent({
+            packageName: foundationTokensPackageName,
+            className: fileName,
+            declarations,
+          });
+
+          if (prefix === 'transition') {
+            content = createAndAppendKotlinTransitionScheme(content, declarations);
+          }
+
+          await writeTextFileSafe(`${foundationCoreDirectory}/tokens/${fileName}.kt`, content);
         }
       });
 
@@ -368,6 +373,35 @@ async function createKotlinGradleFile({
           }
       }
     ` + '\n',
+  );
+}
+
+/*--*/
+
+function createAndAppendKotlinTransitionScheme(
+  content: string,
+  declarations: readonly KotlinVariableDeclaration[],
+): string {
+  return (
+    content.trimEnd() +
+    ' ' +
+    dedent`
+      : TransitionScheme {
+        ${declarations
+          .map((declaration: KotlinVariableDeclaration): string => {
+            return `override fun <T> ${declaration.name}(): FiniteAnimationSpec<T> = ${declaration.name}.toTween()`;
+          })
+          .join('\n')}    
+      }
+      
+      interface TransitionScheme {
+        ${declarations
+          .map((declaration: KotlinVariableDeclaration): string => {
+            return `fun <T> ${declaration.name}(): FiniteAnimationSpec<T>`;
+          })
+          .join('\n')}
+      }
+    `
   );
 }
 
