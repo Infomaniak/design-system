@@ -5,3 +5,20 @@
   min-height: 24px;
   color: rgb(107 114 128);
 }
+
+/* Duration token previews: the bar fills from 0% to 100% in exactly the token's duration. */
+@keyframes esds-duration-preview {
+  from {
+    width: 0%;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .esds-duration-preview-bar {
+    animation: none;
+    width: 50%;
+  }
+}
