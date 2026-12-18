@@ -2538,12 +2538,18 @@ T1 tokens are the foundational design tokens that define the raw values of your 
       'Responsive breakpoints',
     ],
     [<a href="llms/design-tokens/t1/color.md">Color</a>, 'Color palette'],
+    [<a href="llms/design-tokens/t1/delay.md">Delay</a>, 'Delay tokens'],
     [<a href="llms/design-tokens/t1/dimension.md">Dimension</a>, 'Dimension values'],
+    [<a href="llms/design-tokens/t1/duration.md">Duration</a>, 'Duration tokens'],
     [<a href="llms/design-tokens/t1/font.md">Font</a>, 'Typography tokens'],
     [<a href="llms/design-tokens/t1/opacity.md">Opacity</a>, 'Opacity values'],
     [<a href="llms/design-tokens/t1/radius.md">Radius</a>, 'Border radius values'],
     [<a href="llms/design-tokens/t1/ratio.md">Ratio</a>, 'Aspect ratios'],
     [<a href="llms/design-tokens/t1/spacing.md">Spacing</a>, 'Spacing values'],
+    [
+      <a href="llms/design-tokens/t1/timing-function.md">Timing Function</a>,
+      'Timing functions',
+    ],
   ]}
 />
 
@@ -5711,6 +5717,36 @@ T1 tokens are the foundational design tokens that define the raw values of your 
 
 ---
 
+# Design Tokens/T1/Delay
+
+<!-- Do not edit directly, this file was auto-generated. -->
+
+<table class="token-table">
+  <thead>
+    <tr>
+      <th style="width: 20%;">Preview</th>
+      <th style="width: 80%;">Details</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><div style=" position: relative; width: 120px; height: 8px; background: #f3f4f6; border: 1px solid #e5e7eb; border-radius: calc(8px * 0.5); overflow: hidden; " > <div style=" position: absolute; left: 0; top: 0; height: 8px; width: 8px; transform: translateX(calc(8px * -0.5)); border-radius: calc(8px * 0.5); background: #60a5fa; animation: 1s linear var(--esds-delay-0) infinite esds-transition-preview; " ></div> </div> <div data-preview-value="--esds-delay-0"></div></td>
+      <td>
+        <div class="token-row">
+          <button class="token-value" data-clipboard="delay.0" type="button">delay.0</button>
+        </div>
+        <div class="token-row">
+          CSS: <button class="token-value" data-clipboard="var(--esds-delay-0)" type="button">var(--esds-delay-0)</button>
+        </div>
+
+        <div class="token-row token-description"></div>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+---
+
 # Design Tokens/T1/Dimension
 
 <!-- Do not edit directly, this file was auto-generated. -->
@@ -6251,6 +6287,36 @@ T1 tokens are the foundational design tokens that define the raw values of your 
         </div>
         <div class="token-row">
           CSS: <button class="token-value" data-clipboard="var(--esds-dimension-minus-1)" type="button">var(--esds-dimension-minus-1)</button>
+        </div>
+
+        <div class="token-row token-description"></div>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+---
+
+# Design Tokens/T1/Duration
+
+<!-- Do not edit directly, this file was auto-generated. -->
+
+<table class="token-table">
+  <thead>
+    <tr>
+      <th style="width: 20%;">Preview</th>
+      <th style="width: 80%;">Details</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><div style=" position: relative; width: 120px; height: 8px; background: #f3f4f6; border: 1px solid #e5e7eb; border-radius: calc(8px * 0.5); overflow: hidden; " > <div style=" position: absolute; left: 0; top: 0; height: 8px; width: 8px; transform: translateX(calc(8px * -0.5)); border-radius: calc(8px * 0.5); background: #60a5fa; animation: var(--esds-duration-150) linear 0s infinite esds-transition-preview; " ></div> </div> <div data-preview-value="--esds-duration-150"></div></td>
+      <td>
+        <div class="token-row">
+          <button class="token-value" data-clipboard="duration.150" type="button">duration.150</button>
+        </div>
+        <div class="token-row">
+          CSS: <button class="token-value" data-clipboard="var(--esds-duration-150)" type="button">var(--esds-duration-150)</button>
         </div>
 
         <div class="token-row token-description"></div>
@@ -7373,6 +7439,88 @@ T1 tokens are the foundational design tokens that define the raw values of your 
 
 ---
 
+# Design Tokens/T1/Timing Function
+
+<!-- Do not edit directly, this file was auto-generated. -->
+
+<table class="token-table">
+  <thead>
+    <tr>
+      <th style="width: 20%;">Preview</th>
+      <th style="width: 80%;">Details</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><div style=" position: relative; width: 120px; height: 8px; background: #f3f4f6; border: 1px solid #e5e7eb; border-radius: calc(8px * 0.5); overflow: hidden; " > <div style=" position: absolute; left: 0; top: 0; height: 8px; width: 8px; transform: translateX(calc(8px * -0.5)); border-radius: calc(8px * 0.5); background: #60a5fa; animation: 1s var(--esds-timing-function-linear) 0s infinite esds-transition-preview; " ></div> </div> <div data-preview-value="--esds-timing-function-linear"></div></td>
+      <td>
+        <div class="token-row">
+          <button class="token-value" data-clipboard="timing-function.linear" type="button">timing-function.linear</button>
+        </div>
+        <div class="token-row">
+          CSS: <button class="token-value" data-clipboard="var(--esds-timing-function-linear)" type="button">var(--esds-timing-function-linear)</button>
+        </div>
+
+        <div class="token-row token-description"></div>
+      </td>
+    </tr>
+    <tr>
+      <td><div style=" position: relative; width: 120px; height: 8px; background: #f3f4f6; border: 1px solid #e5e7eb; border-radius: calc(8px * 0.5); overflow: hidden; " > <div style=" position: absolute; left: 0; top: 0; height: 8px; width: 8px; transform: translateX(calc(8px * -0.5)); border-radius: calc(8px * 0.5); background: #60a5fa; animation: 1s var(--esds-timing-function-ease) 0s infinite esds-transition-preview; " ></div> </div> <div data-preview-value="--esds-timing-function-ease"></div></td>
+      <td>
+        <div class="token-row">
+          <button class="token-value" data-clipboard="timing-function.ease" type="button">timing-function.ease</button>
+        </div>
+        <div class="token-row">
+          CSS: <button class="token-value" data-clipboard="var(--esds-timing-function-ease)" type="button">var(--esds-timing-function-ease)</button>
+        </div>
+
+        <div class="token-row token-description"></div>
+      </td>
+    </tr>
+    <tr>
+      <td><div style=" position: relative; width: 120px; height: 8px; background: #f3f4f6; border: 1px solid #e5e7eb; border-radius: calc(8px * 0.5); overflow: hidden; " > <div style=" position: absolute; left: 0; top: 0; height: 8px; width: 8px; transform: translateX(calc(8px * -0.5)); border-radius: calc(8px * 0.5); background: #60a5fa; animation: 1s var(--esds-timing-function-ease-in) 0s infinite esds-transition-preview; " ></div> </div> <div data-preview-value="--esds-timing-function-ease-in"></div></td>
+      <td>
+        <div class="token-row">
+          <button class="token-value" data-clipboard="timing-function.ease-in" type="button">timing-function.ease-in</button>
+        </div>
+        <div class="token-row">
+          CSS: <button class="token-value" data-clipboard="var(--esds-timing-function-ease-in)" type="button">var(--esds-timing-function-ease-in)</button>
+        </div>
+
+        <div class="token-row token-description"></div>
+      </td>
+    </tr>
+    <tr>
+      <td><div style=" position: relative; width: 120px; height: 8px; background: #f3f4f6; border: 1px solid #e5e7eb; border-radius: calc(8px * 0.5); overflow: hidden; " > <div style=" position: absolute; left: 0; top: 0; height: 8px; width: 8px; transform: translateX(calc(8px * -0.5)); border-radius: calc(8px * 0.5); background: #60a5fa; animation: 1s var(--esds-timing-function-ease-out) 0s infinite esds-transition-preview; " ></div> </div> <div data-preview-value="--esds-timing-function-ease-out"></div></td>
+      <td>
+        <div class="token-row">
+          <button class="token-value" data-clipboard="timing-function.ease-out" type="button">timing-function.ease-out</button>
+        </div>
+        <div class="token-row">
+          CSS: <button class="token-value" data-clipboard="var(--esds-timing-function-ease-out)" type="button">var(--esds-timing-function-ease-out)</button>
+        </div>
+
+        <div class="token-row token-description"></div>
+      </td>
+    </tr>
+    <tr>
+      <td><div style=" position: relative; width: 120px; height: 8px; background: #f3f4f6; border: 1px solid #e5e7eb; border-radius: calc(8px * 0.5); overflow: hidden; " > <div style=" position: absolute; left: 0; top: 0; height: 8px; width: 8px; transform: translateX(calc(8px * -0.5)); border-radius: calc(8px * 0.5); background: #60a5fa; animation: 1s var(--esds-timing-function-ease-in-out) 0s infinite esds-transition-preview; " ></div> </div> <div data-preview-value="--esds-timing-function-ease-in-out"></div></td>
+      <td>
+        <div class="token-row">
+          <button class="token-value" data-clipboard="timing-function.ease-in-out" type="button">timing-function.ease-in-out</button>
+        </div>
+        <div class="token-row">
+          CSS: <button class="token-value" data-clipboard="var(--esds-timing-function-ease-in-out)" type="button">var(--esds-timing-function-ease-in-out)</button>
+        </div>
+
+        <div class="token-row token-description"></div>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+---
+
 # Design Tokens/T2
 
 > T2 tokens are semantic design tokens that reference T1 (primitive) values. They define aliases and common names to ab...
@@ -7402,6 +7550,8 @@ T2 tokens are semantic design tokens that reference T1 (primitive) values. They 
     [<a href="llms/design-tokens/t2/blur.md">Blur</a>, 'Semantic blur styles'],
     [<a href="llms/design-tokens/t2/border.md">Border</a>, 'Semantic border styles'],
     [<a href="llms/design-tokens/t2/color.md">Color</a>, 'Semantic color aliases'],
+    [<a href="llms/design-tokens/t2/delay.md">Delay</a>, 'Semantic delays'],
+    [<a href="llms/design-tokens/t2/duration.md">Duration</a>, 'Semantic durations'],
     [<a href="llms/design-tokens/t2/font.md">Font</a>, 'Semantic typography'],
     [<a href="llms/design-tokens/t2/icon.md">Icon</a>, 'Icon-related tokens'],
     [<a href="llms/design-tokens/t2/opacity.md">Opacity</a>, 'Semantic opacity tokens'],
@@ -7416,6 +7566,7 @@ T2 tokens are semantic design tokens that reference T1 (primitive) values. They 
     ],
     [<a href="llms/design-tokens/t2/spacing.md">Spacing</a>, 'Semantic spacing'],
     [<a href="llms/design-tokens/t2/text.md">Text</a>, 'Text styling tokens'],
+    [<a href="llms/design-tokens/t2/transition.md">Transition</a>, 'Transition tokens'],
     [<a href="llms/design-tokens/t2/typography.md">Typography</a>, 'Typography tokens'],
   ]}
 />
@@ -11892,6 +12043,66 @@ T2 Color tokens provide semantic color definitions for backgrounds, text, border
 
 ---
 
+# Design Tokens/T2/Delay
+
+<!-- Do not edit directly, this file was auto-generated. -->
+
+<table class="token-table">
+  <thead>
+    <tr>
+      <th style="width: 20%;">Preview</th>
+      <th style="width: 80%;">Details</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><div style=" position: relative; width: 120px; height: 8px; background: #f3f4f6; border: 1px solid #e5e7eb; border-radius: calc(8px * 0.5); overflow: hidden; " > <div style=" position: absolute; left: 0; top: 0; height: 8px; width: 8px; transform: translateX(calc(8px * -0.5)); border-radius: calc(8px * 0.5); background: #60a5fa; animation: 1s linear var(--esds-delay-none) infinite esds-transition-preview; " ></div> </div> <div data-preview-value="--esds-delay-none"></div></td>
+      <td>
+        <div class="token-row">
+          <button class="token-value" data-clipboard="delay.none" type="button">delay.none</button>
+        </div>
+        <div class="token-row">
+          CSS: <button class="token-value" data-clipboard="var(--esds-delay-none)" type="button">var(--esds-delay-none)</button>
+        </div>
+
+        <div class="token-row token-description"></div>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+---
+
+# Design Tokens/T2/Duration
+
+<!-- Do not edit directly, this file was auto-generated. -->
+
+<table class="token-table">
+  <thead>
+    <tr>
+      <th style="width: 20%;">Preview</th>
+      <th style="width: 80%;">Details</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><div style=" position: relative; width: 120px; height: 8px; background: #f3f4f6; border: 1px solid #e5e7eb; border-radius: calc(8px * 0.5); overflow: hidden; " > <div style=" position: absolute; left: 0; top: 0; height: 8px; width: 8px; transform: translateX(calc(8px * -0.5)); border-radius: calc(8px * 0.5); background: #60a5fa; animation: var(--esds-duration-fast) linear 0s infinite esds-transition-preview; " ></div> </div> <div data-preview-value="--esds-duration-fast"></div></td>
+      <td>
+        <div class="token-row">
+          <button class="token-value" data-clipboard="duration.fast" type="button">duration.fast</button>
+        </div>
+        <div class="token-row">
+          CSS: <button class="token-value" data-clipboard="var(--esds-duration-fast)" type="button">var(--esds-duration-fast)</button>
+        </div>
+
+        <div class="token-row token-description"></div>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+---
+
 # Design Tokens/T2/Font
 
 > T2 Font tokens provide semantic typography definitions for fonts and typefaces.
@@ -13432,6 +13643,36 @@ T2 Text tokens provide text styling definitions for typography elements.
         </div>
         <div class="token-row">Tailwind: <button class="token-value" data-clipboard="tracking-6xl" type="button">tracking-6xl</button></div>
         <div class="token-row token-description">Letter spacing for 6x-large text.</div>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+---
+
+# Design Tokens/T2/Transition
+
+<!-- Do not edit directly, this file was auto-generated. -->
+
+<table class="token-table">
+  <thead>
+    <tr>
+      <th style="width: 20%;">Preview</th>
+      <th style="width: 80%;">Details</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><div style=" position: relative; width: 120px; height: 8px; background: #f3f4f6; border: 1px solid #e5e7eb; border-radius: calc(8px * 0.5); overflow: hidden; " > <div style=" position: absolute; left: 0; top: 0; height: 8px; width: 8px; transform: translateX(calc(8px * -0.5)); border-radius: calc(8px * 0.5); background: #60a5fa; animation: var(--esds-transition-fast) infinite esds-transition-preview; " ></div> </div> <div data-preview-value="--esds-transition-fast"></div></td>
+      <td>
+        <div class="token-row">
+          <button class="token-value" data-clipboard="transition.fast" type="button">transition.fast</button>
+        </div>
+        <div class="token-row">
+          CSS: <button class="token-value" data-clipboard="var(--esds-transition-fast)" type="button">var(--esds-transition-fast)</button>
+        </div>
+
+        <div class="token-row token-description"></div>
       </td>
     </tr>
   </tbody>

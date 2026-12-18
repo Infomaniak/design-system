@@ -38,16 +38,21 @@ For complete single-file context ingestion, see [Full Design System Documentatio
 - [Design Tokens/T1/Border Width](llms/design-tokens/t1/border-width.md)
 - [Design Tokens/T1/Breakpoint](llms/design-tokens/t1/breakpoint.md)
 - [Design Tokens/T1/Color](llms/design-tokens/t1/color.md)
+- [Design Tokens/T1/Delay](llms/design-tokens/t1/delay.md)
 - [Design Tokens/T1/Dimension](llms/design-tokens/t1/dimension.md)
+- [Design Tokens/T1/Duration](llms/design-tokens/t1/duration.md)
 - [Design Tokens/T1/Font](llms/design-tokens/t1/font.md)
 - [Design Tokens/T1/Opacity](llms/design-tokens/t1/opacity.md)
 - [Design Tokens/T1/Radius](llms/design-tokens/t1/radius.md)
 - [Design Tokens/T1/Ratio](llms/design-tokens/t1/ratio.md)
 - [Design Tokens/T1/Spacing](llms/design-tokens/t1/spacing.md)
+- [Design Tokens/T1/Timing Function](llms/design-tokens/t1/timing-function.md)
 - [Design Tokens/T2](llms/design-tokens/t2.md): T2 tokens are semantic design tokens that reference T1 (primitive) values. They define aliases and common names to ab...
 - [Design Tokens/T2/Blur](llms/design-tokens/t2/blur.md): T2 Blur tokens provide semantic blur style definitions for elements and components.
 - [Design Tokens/T2/Border](llms/design-tokens/t2/border.md): T2 Border tokens provide semantic border style definitions for elements and components.
 - [Design Tokens/T2/Color](llms/design-tokens/t2/color.md): T2 Color tokens provide semantic color definitions for backgrounds, text, borders, and interactive states. Use the to...
+- [Design Tokens/T2/Delay](llms/design-tokens/t2/delay.md)
+- [Design Tokens/T2/Duration](llms/design-tokens/t2/duration.md)
 - [Design Tokens/T2/Font](llms/design-tokens/t2/font.md): T2 Font tokens provide semantic typography definitions for fonts and typefaces.
 - [Design Tokens/T2/Icon](llms/design-tokens/t2/icon.md): T2 Icon tokens provide icon-related definitions for sizing and styling icons.
 - [Design Tokens/T2/Opacity](llms/design-tokens/t2/opacity.md): T2 Opacity tokens provide semantic opacities for elements and components.
@@ -56,6 +61,7 @@ For complete single-file context ingestion, see [Full Design System Documentatio
 - [Design Tokens/T2/Sizing](llms/design-tokens/t2/sizing.md): The Design System intentionally does not expose general-purpose dimension tokens (widths and heights). This page expl...
 - [Design Tokens/T2/Spacing](llms/design-tokens/t2/spacing.md): T2 Spacing tokens provide semantic spacing definitions for margins, padding, and gaps.
 - [Design Tokens/T2/Text](llms/design-tokens/t2/text.md): T2 Text tokens provide text styling definitions for typography elements.
+- [Design Tokens/T2/Transition](llms/design-tokens/t2/transition.md)
 - [Design Tokens/T2/Typography](llms/design-tokens/t2/typography.md)
 - [Design Tokens/T3](llms/design-tokens/t3.md): T3 tokens are component-specific design tokens that reference T1 (primitive) and T2 (semantic) values. They define vi...
 - [Design Tokens/T3/Avatar](llms/design-tokens/t3/avatar.md)
