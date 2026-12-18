@@ -1,5 +1,41 @@
 # Changelog
 
+## 0.8.2 (2026-12-16)
+
+### Patch Changes
+
+- [#584](https://github.com/Infomaniak/design-system/pull/584) [`ce06a36`](https://github.com/Infomaniak/design-system/commit/ce06a36866b5a417457aea9aca2d543340dbbdbd): Fix the installation of the published package under every package manager. The 0.8.1 release declared a Yarn-only `patch:` dependency protocol: npm could not parse it and pnpm (>= 11.28.5 / 12.10.0) failed the install outright with `ERR_PNPM_UNSUPPORTED_PROTOCOL`, and even Yarn could not resolve it because the referenced patch folder was missing from the tarball. If you pinned 0.8.1, upgrade directly to 0.8.2.
+
+  The `@lit-labs/signals` memory-leak fix is now vendored inside the package instead of being applied through a dependency patch, so it ships in every build with no reliance on the (still leaky) upstream package, and the published manifest no longer declares `@lit-labs/signals` at all — consumer type-checking is fully self-contained.
+
+## 0.8.1 (2026-12-14)
+
+### Patch Changes
+
+- [#576](https://github.com/Infomaniak/design-system/pull/576) [`cb39b51`](https://github.com/Infomaniak/design-system/commit/cb39b51de99f5d637be0da4198c5cb7eb81da6c3): Fixed a memory leak where components relying on `SignalWatcher` (including `esds-avatar` and `esds-icon`) were never garbage collected after being removed from the DOM: every mounted instance was permanently retained along with its whole DOM tree, causing unbounded memory growth in views that remount components (wizards, tab switching, pagination, virtualized lists).
+
+  The leak came from a `FinalizationRegistry` ↔ `WeakMap` retention cycle inside `@lit-labs/signals`; the dependency is now patched to release its cleanup cell when a component disconnects (reported upstream as [lit/lit#5364](https://github.com/lit/lit/issues/5364)).
+
+- [#580](https://github.com/Infomaniak/design-system/pull/580) [`7cd7d1a`](https://github.com/Infomaniak/design-system/commit/7cd7d1a099d3c67b9e3b2ab86f28e345de9922c5): Vendored the `@lit-labs/signals` patch inside the package (`patches/`, relative `patch:` URL, shipped via `files`) so the memory-leak fix actually reaches consumers: the previous repo-root patch path only resolved inside this monorepo, making published builds of `0.8.x` fail to install outside of it.
+
+## 0.8.0 (2026-12-08)
+
+### Minor Changes
+
+- [#545](https://github.com/Infomaniak/design-system/pull/545) [`53e8301`](https://github.com/Infomaniak/design-system/commit/53e83013d77e577d3f536b08393948f96ecc3b14): Typed the custom attributes in JSX on their native host elements instead of as custom element tags:
+
+  - The custom attributes now typecheck in React on their native host elements: `<button esds-button="" square="">`, `<a esds-text-link="">`, `<kbd esds-kbd="">`, … Presence attributes are typed as `'' | undefined` — pass them as empty strings in JSX, because React 19 drops boolean-valued unknown attributes (the JSX shorthand form would silently never reach the DOM). `disabled` keeps its native boolean form where it is natively supported (`<button disabled={…}>`) and also accepts the empty-string form on other hosts.
+  - The `esds-button` CSS-modifier attributes (`data-esds-button-type`, `data-esds-button-size`) are typed through the new `EsdsButtonType` and `EsdsButtonSize` unions. Each attribute is restricted to the elements its custom attribute accepts at runtime (e.g. `esds-button` only on `<button>` and `<a>`).
+  - `<esds-button>`, `<esds-avatar-button>`, `<esds-body>`, `<esds-heading>`, `<esds-kbd>` and `<esds-text-link>` are no longer typed as custom element tags — they are attributes, not elements, and never rendered as tags.
+  - Removed the spurious `undefined?: unknown` property the JSX type generator emitted for attributes without a backing class property (visible in `EsdsAvatarComponentProps`).
+  - The `square`, `data-esds-button-type` and `data-esds-button-size` attributes of `esds-button` are now documented in the IDE contributions (JetBrains `web-types.json` and VS Code `vscode.html-custom-data.json`).
+
+### Patch Changes
+
+- [#544](https://github.com/Infomaniak/design-system/pull/544) [`7e4ad02`](https://github.com/Infomaniak/design-system/commit/7e4ad02a86e37ac2ba1c54b38d38d722c9edc107): `<a esds-button>` no longer forces `role="button"` on anchors: styled links keep their implicit `link` role, remain announced as links and stay in links navigation (screen-reader links list, VoiceOver rotor). Activation is native — Enter activates, Space scrolls the page (the Space→click override was removed). `disabled`/`loading` handling on anchors (`aria-disabled`, `aria-busy`, `tabindex="-1"`) and `<button esds-button>` are unchanged.
+
+- [#527](https://github.com/Infomaniak/design-system/pull/527) [`b2bf5a5`](https://github.com/Infomaniak/design-system/commit/b2bf5a5508ee3ef725f9632ea9f24d252b484066): Add `kbd-size` modifiers (`medium`, `large`) to scale the `esds-kbd` key cap — typography, padding and gap — applied with the new `data-esds-kbd-size` attribute. `medium` is the default and can also be set explicitly. The default key gap is tightened from 4px to 2px.
+
 ## 0.7.1 (2026-11-18)
 
 ### Patch Changes

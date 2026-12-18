@@ -54,7 +54,11 @@ design-system/
 │   │   ├── manifest.json        # Points to dist/ (built locally, imported as dev plugin)
 │   │   └── dist/                # Build output (gitignored)
 │   └── components/              # Web components library
-│       ├── src/                 # Component source + stories
+│       ├── src/                 # Component source + stories (public-api.ts and custom-attributes-jsx.generated.ts are gitignored, generated)
+│       │   └── vendors/         # Vendored upstream packages, verbatim bytes + patches (see the README inside — lit-labs-signals)
+│       ├── cem/                 # Custom elements manifest plugins (custom-attribute sources scanner, IDE contributions)
+│       ├── tooling/             # Source generators (public-api, custom-attributes JSX typings) + ensure-generated-sources guard
+│       ├── scripts/scripts/     # build-components, publish-components
 │       └── tests/visual-regression/      # Playwright visual regression suite
 │           ├── visual-regression.spec.ts # Orchestrator (loops manifest, diffs per story)
 │           └── helpers.ts                # URL builder, manifest fetcher, story filter
@@ -79,6 +83,8 @@ design-system/
 │   ├── convert-figma-tokens/    # SKILL.md — sync a TokensBrücke export into the repo DTCG files
 │   ├── draft-release-announcement/  # SKILL.md — draft the release announcement message
 │   └── generate-changeset/      # SKILL.md — analyzes diff, writes changeset file
+├── vitest.config.ts             # Vitest configuration (root)
+├── vitest.global-setup.ts       # Vitest global setup: regenerates the components sources when missing
 └── index.js                     # Root entry point
 ```
 
@@ -88,26 +94,27 @@ design-system/
 
 ### Command Patterns
 
-| Task                         | Command                                                         |
-| ---------------------------- | --------------------------------------------------------------- |
-| Install deps                 | `yarn install`                                                  |
-| Dev server (docs)            | `cd apps/docs && yarn dev`                                      |
-| Dev server (Storybook)       | `cd apps/docs && yarn storybook`                                |
-| Build all packages           | `yarn build`                                                    |
-| Build tokens only            | `yarn build:tokens` (validates the tokens as part of the build) |
-| Build SF Symbols (iOS)       | `yarn build:sf-symbols`                                         |
-| Build Android icons          | `yarn build:android-icons`                                      |
-| Build Figma plugin (icons)   | `yarn build:figma-plugin-icons`                                 |
-| Dev Figma plugin (watch)     | `yarn dev:figma-plugin-icons`                                   |
-| Run tests                    | `yarn test`                                                     |
-| Test coverage                | `yarn test:coverage`                                            |
-| Visual regression tests      | `yarn test:vrt`                                                 |
-| Format code                  | `yarn format`                                                   |
-| PR validation                | `yarn ci:on-pull-request`                                       |
-| CI publish (manual)          | `GITHUB_REF_NAME=develop yarn ci:publish`                       |
-| CI visual regression comment | `yarn ci:visual-regression --mode=comment`                      |
-| Create changeset             | `yarn changeset`                                                |
-| Version + changelog (manual) | `yarn changeset:version`                                        |
+| Task                          | Command                                                                                |
+| ----------------------------- | -------------------------------------------------------------------------------------- |
+| Install deps                  | `yarn install`                                                                         |
+| Dev server (docs)             | `cd apps/docs && yarn dev`                                                             |
+| Dev server (Storybook)        | `cd apps/docs && yarn storybook`                                                       |
+| Build all packages            | `yarn build`                                                                           |
+| Regenerate components sources | `cd packages/components && yarn generate:sources` (auto: install, build, tests, check) |
+| Build tokens only             | `yarn build:tokens` (validates the tokens as part of the build)                        |
+| Build SF Symbols (iOS)        | `yarn build:sf-symbols`                                                                |
+| Build Android icons           | `yarn build:android-icons`                                                             |
+| Build Figma plugin (icons)    | `yarn build:figma-plugin-icons`                                                        |
+| Dev Figma plugin (watch)      | `yarn dev:figma-plugin-icons`                                                          |
+| Run tests                     | `yarn test`                                                                            |
+| Test coverage                 | `yarn test:coverage`                                                                   |
+| Visual regression tests       | `yarn test:vrt`                                                                        |
+| Format code                   | `yarn format`                                                                          |
+| PR validation                 | `yarn ci:on-pull-request`                                                              |
+| CI publish (manual)           | `GITHUB_REF_NAME=develop yarn ci:publish`                                              |
+| CI visual regression comment  | `yarn ci:visual-regression --mode=comment`                                             |
+| Create changeset              | `yarn changeset`                                                                       |
+| Version + changelog (manual)  | `yarn changeset:version`                                                               |
 
 ### Code Style
 
@@ -151,6 +158,20 @@ Tokens follow Design Tokens Community Group format (v3 tiers):
 - **t1-primitive/**: Base values (colors, spacing, etc.)
 - **t2-semantic/**: Contextual meanings (bg-primary)
 - **t3-component/**: Component-specific tokens
+
+### Vendored Dependencies (packages/components/src/vendors)
+
+- Some upstream packages are **vendored** (verbatim copies with a patch applied) instead of being
+  declared as dependencies — currently `@lit-labs/signals` (memory-leak fix, upstream
+  [lit/lit#5364](https://github.com/lit/lit/issues/5364)). See the README inside the vendor
+  directory for the rationale, the patch, and the upgrade/removal procedure.
+- **Never** reformat, lint, or hand-edit vendored files (prettier and eslint ignore them). The only
+  legitimate diff is re-applying/adjusting the documented patch.
+- Source imports must point at the vendored module (`.../vendors/lit-labs-signals/index.js`), never
+  at the npm package name; the build fails if the published manifest re-declares the dependency or
+  if the artifact loses the patch (`verifyBuiltArtifact` in `build-components.script.ts`).
+- Never ship a manifest using a dependency protocol (`patch:`, `link:`, …) that another package
+  manager cannot resolve: the build guard rejects `patch:` specs and `patches` files entries.
 
 ### Component Documentation (CEM)
 

@@ -69,6 +69,12 @@ describe('getTailwindClass', () => {
     });
   });
 
+  describe('icon tokens', () => {
+    it('should map icon size to text-icon-{rest}', () => {
+      expect(getTailwindClass(['icon', 'size', 'xs'])).toStrictEqual(['text-icon-xs']);
+    });
+  });
+
   describe('radius tokens', () => {
     it('should map radius to rounded-{rest}', () => {
       expect(getTailwindClass(['radius', 'sm'])).toStrictEqual(['rounded-sm']);

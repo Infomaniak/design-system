@@ -46,13 +46,17 @@ function createMockDurationToken(fileTier: string): GenericDesignTokensCollectio
   };
 }
 
-function createMockNumberToken(fileTier: string): GenericDesignTokensCollectionToken {
+function createMockNumberToken(
+  fileTier: string,
+  name: string[] = ['opacity', 'medium'],
+  value: number = 0.5,
+): GenericDesignTokensCollectionToken {
   return {
     files: [`/tokens/${fileTier}/number.tokens.json`],
-    name: ['opacity', 'medium'],
+    name,
     type: 'number',
-    value: { value: '0.5', unit: '' },
-    description: 'Medium opacity',
+    value,
+    description: 'Number token',
   };
 }
 
@@ -126,6 +130,31 @@ describe('renderTokenToRow', () => {
       expect(row).toBeDefined();
       expect(row!.tailwindClasses).toStrictEqual(['opacity-medium']);
       expect(row!.name).toBe('opacity.medium');
+    });
+
+    it('should render number tokens containing opacity anywhere in their name with the opacity preview', () => {
+      const token = createMockNumberToken(T3_DIRECTORY_NAME, ['avatar', 'opacity', 'disabled']);
+      const context = createContextWithTokens('t3', [token]);
+      const row = renderTokenToRow(token, context);
+      expect(row).toBeDefined();
+      expect(row!.preview).toContain('opacity: var(--esds-avatar-opacity-disabled)');
+    });
+
+    it('should render font line-height number tokens with the line-height preview', () => {
+      const token = createMockNumberToken(T1_DIRECTORY_NAME, ['font', 'line-height', '16'], 1.4);
+      const context = createContextWithTokens('t1', [token]);
+      const row = renderTokenToRow(token, context);
+      expect(row).toBeDefined();
+      expect(row!.preview).toContain('line-height: var(--esds-font-line-height-16)');
+    });
+
+    it('should keep non-font line-height number tokens on the generic number preview', () => {
+      const token = createMockNumberToken(T2_DIRECTORY_NAME, ['text', 'md', 'line-height'], 1.4);
+      const context = createContextWithTokens('t2', [token]);
+      const row = renderTokenToRow(token, context);
+      expect(row).toBeDefined();
+      expect(row!.preview).toContain('font-family: monospace');
+      expect(row!.preview).not.toContain('line-height: var(');
     });
   });
 });

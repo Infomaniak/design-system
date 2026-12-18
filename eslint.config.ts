@@ -21,6 +21,9 @@ export default defineConfig([
       '**/playwright-vr-results.json',
       '**/playwright-vr-results-metadata.json',
       '**/__screenshots__/**',
+      // Vendored upstream packages: verbatim bytes that must never be linted or reformatted
+      // (see packages/components/src/vendors/lit-labs-signals/README.md).
+      'packages/components/src/vendors/**',
     ],
   },
   {
