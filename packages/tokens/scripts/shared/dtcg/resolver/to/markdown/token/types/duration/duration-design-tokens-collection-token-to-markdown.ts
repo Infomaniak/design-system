@@ -3,29 +3,7 @@ import type { DurationDesignTokensCollectionToken } from '../../../../../token/t
 import { createCssVariableNameGenerator } from '../../../../css/token/name/create-css-variable-name-generator.ts';
 import type { MarkdownRenderContext } from '../../markdown-render-context.ts';
 import type { MarkdownTokenRow } from '../../markdown-token-row.ts';
-
-/**
- * Configuration options for duration markdown rendering
- */
-export interface DurationMarkdownRenderOptions {
-  /**
-   * Width of the duration preview track in CSS units
-   * @default "120px"
-   */
-  readonly previewWidth?: string;
-
-  /**
-   * Height of the duration preview track in CSS units
-   * @default "8px"
-   */
-  readonly previewHeight?: string;
-
-  /**
-   * Color of the animated bar (CSS color value)
-   * @default "#60a5fa" (blue-400)
-   */
-  readonly barColor?: string;
-}
+import { durationDesignTokensCollectionTokenToHtmlPreview } from '../../preview/duration/duration-design-tokens-collection-token-to-html-preview.ts';
 
 /**
  * Renders a duration design token to a markdown table row.
@@ -37,7 +15,6 @@ export interface DurationMarkdownRenderOptions {
  *
  * @param token - The duration design token to render
  * @param _context - The render context (unused for simple duration tokens)
- * @param options - Rendering options for customizing the preview
  * @returns A markdown table row with duration preview
  *
  * @example
@@ -52,44 +29,17 @@ export interface DurationMarkdownRenderOptions {
 export function durationDesignTokensCollectionTokenToMarkdown(
   token: DurationDesignTokensCollectionToken,
   _context: MarkdownRenderContext,
-  options: DurationMarkdownRenderOptions = {},
 ): MarkdownTokenRow {
   // Generate the CSS variable name for this token
   const cssVariable = createCssVariableNameGenerator({
     prefix: CSS_VARIABLE_PREFIX,
   })(token.name);
 
-  const { previewWidth = '120px', previewHeight = '8px', barColor = '#60a5fa' } = options;
-
   // Create the duration preview HTML using CSS variable directly
   // The browser resolves var(--esds-*) via the CSS cascade
   // The esds-duration-preview keyframes live in apps/docs/src/styles/data-preview-value.css
   const preview = /* HTML */ `
-    <div
-      style="
-      width: ${previewWidth};
-      height: ${previewHeight};
-      background: #f3f4f6;
-      border: 1px solid #e5e7eb;
-      border-radius: 999px;
-      overflow: hidden;
-      position: relative;
-    "
-    >
-      <div
-        class="esds-duration-preview-bar"
-        style="
-        height: 100%;
-        width: 40%;
-        background: ${barColor};
-        border-radius: inherit;
-        animation-name: esds-duration-preview;
-        animation-duration: var(${cssVariable});
-        animation-timing-function: linear;
-        animation-iteration-count: infinite;
-      "
-      ></div>
-    </div>
+    ${durationDesignTokensCollectionTokenToHtmlPreview(cssVariable)}
     <div data-preview-value="${cssVariable}"></div>
   `;
 
