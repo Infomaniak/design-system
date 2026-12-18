@@ -489,6 +489,9 @@ function isExcludedToken(token: GenericDesignTokensCollectionToken): boolean {
     /^color\./.test(name) ||
     // TODO: Kotlin does not requires some tokens, thus, we skip them -> remove in the future
     /^breakpoint\./.test(name) ||
+    /^delay\./.test(name) ||
+    /^duration\./.test(name) ||
+    /^timing-function\./.test(name) ||
     /^font\./.test(name) ||
     /^text\./.test(name) ||
     /^border\./.test(name) ||
@@ -496,6 +499,7 @@ function isExcludedToken(token: GenericDesignTokensCollectionToken): boolean {
     /^blur\./.test(name) ||
     /^ratio\./.test(name) ||
     /^shadow\./.test(name) ||
+    /^transition\./.test(name) ||
     /^typography\./.test(name)
   );
 }
